@@ -44,8 +44,10 @@ Quer ver isso no seu próximo evento? Me chama no WhatsApp pelo link da bio.
 
 ## Carrosséis (segunda e sexta)
 Seguem a agenda do lote 1 já no Buffer. Carrosséis novos só quando o lote acabar.
-Quando um carrossel do lote cai numa quarta (dia de Reel), ele vai para a primeira segunda
-ou sexta livre depois do último post agendado.
+**Regra de datas (Matheus, 29/11):** quarta é sempre do Reel. Carrossel agendado numa quarta vai
+para a primeira segunda ou sexta livre (19:00) depois do último post agendado, e nunca para uma
+semana cujo Reel seja do mesmo assunto (nem a semana anterior a ele). Se a data livre repetir o
+assunto, pule para a próxima.
 
 ### Lote 1 (`posts/2026-11/lote-1/`)
 | Post | Data | Status |
@@ -53,14 +55,17 @@ ou sexta livre depois do último post agendado.
 | 01 Prazer, Vorinn | 27/11 | publicado |
 | 02 Conheça o Unnar | 27/11 | publicado |
 | 04 Do orçamento à entrega | seg 30/11 | agendado |
-| 05 Automação | sex 18/12 | agendado; saiu da qua 02/12 para dar lugar ao Reel 2 (aprovado em 29/11) |
 | 06 Freelancer: agenda única | sex 04/12 | agendado |
 | 07 Dados separados | seg 07/12 | agendado |
-| 08 IA para advocacia | qua 09/12 | agendado; cai no dia do Reel 3, mover na semana de 07/12 |
 | 09 Despesas e avisos | sex 11/12 | agendado |
-| 03 Quem já confirmou? | seg 14/12 | agendado |
+| 08 IA para advocacia | seg 14/12 | agendado (saiu da qua 09/12, dia do Reel 3; fica antes do recesso forense de 20/12) |
+| 05 Automação | sex 18/12 | agendado (saiu da qua 02/12, dia do Reel 2) |
+| 03 Quem já confirmou? | seg 04/01 | agendado (saiu de 14/12: repetia o gancho do Reel 1 e caía na semana do Reel 4, Confirmação; também evita as semanas dos Reels 5, Check-in, e 6, Despesas) |
 
-O lote acaba em 18/12: os carrosséis novos começam na segunda 21/12.
+Dias de carrossel ainda sem post: seg 21/12, sex 25/12, seg 28/12 e sex 01/01 (os carrosséis
+novos começam aí; 25/12 e 01/01 são feriados, então pergunte ao Matheus se quer post nesses dias).
+Agenda das quartas: 02/12 Reel 2 (agendado), 09/12 Reel 3, 16/12 Reel 4, 23/12 Reel 5,
+30/12 Reel 6, 06/01 Reel 7.
 
 ### Temas ainda não usados (usar com as telas de `assets/unnar/gravacoes/` e conferir cada frase no `PROJETO.md`)
 - Ficha do cliente: contatos, origem do contato, anotações datadas e histórico de eventos.
