@@ -77,6 +77,7 @@ body{font-family:'Inter',sans-serif;color:#EDE8DF;position:relative}
 .phone{position:absolute;border-radius:56px;overflow:hidden;background:#0A090D;border:10px solid #19181F;box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 0 1px rgba(200,152,46,.3);transform-origin:50% 60%}
 .phone video,.card video{position:absolute}
 .tag{position:absolute;font:600 30px 'Inter';color:#C8982E;letter-spacing:.08em;text-transform:uppercase}
+.nota{position:absolute;text-align:center;font:400 26px 'Inter';color:#B3ABC2;text-shadow:0 2px 12px rgba(0,0,0,.95)}
 .hl{position:absolute;border:5px solid #F3C862;border-radius:999px;box-shadow:0 0 24px rgba(243,200,98,.6)}
 .cap{position:absolute;left:50px;right:50px;top:1300px;text-align:center;font:600 58px/1.35 'Inter';color:#F4F0E8;text-shadow:0 3px 18px rgba(0,0,0,.85);z-index:6}
 .w{display:inline-block;margin:0 .13em;animation:wordin .32s both paused;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
@@ -138,6 +139,7 @@ em{font-style:italic;color:#C8982E}
 
 <div class="dim a" style="animation:fadein .5s {{ card.t_in }}s both paused;z-index:3"></div>
 <div class="tag a" style="left:{{ card.tag_x }}px;top:{{ card.tag_y }}px;animation:fadein .4s {{ card.t_in + 0.4 }}s both paused;z-index:4">{{ card.rotulo }}</div>
+<div class="nota a" style="left:{{ card.x }}px;top:{{ card.nota_y }}px;width:{{ card.w }}px;animation:fadein .4s {{ card.t_in + 0.4 }}s both paused;z-index:4">{{ card.nota }}</div>
 {% if card.tipo == 'imagem' %}<div class="card a" style="left:{{ card.x }}px;top:{{ card.y }}px;width:{{ card.w }}px;animation:emerge .6s {{ card.t_in }}s both paused;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:4">
  <div class="zin a" style="animation:zin 1.6s {{ card.t_in + 0.6 }}s both paused;animation-timing-function:cubic-bezier(.45,0,.55,1)">
   <img src="{{ card.src }}">

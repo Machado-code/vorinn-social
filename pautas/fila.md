@@ -10,8 +10,8 @@ mesmo console; o episódio começa com os cartuchos anteriores já encaixados.
 
 | Quarta | Reel | Peça | Telas reais (assets/unnar/gravacoes) | Status |
 |---|---|---|---|---|
-| 02/12 | Reel 2 | Visão geral: as 4 peças | `painel-08-despesas-recorte-*` | pronto (`reels/2026-12/reel-02-mesa-de-controle.mp4`), aguarda "aprovo" |
-| 09/12 | Reel 3 | 1 · Escala | `portal-05-aviso-de-escala-no-sino` | pronto pela ficha (`reels/2026-12/reel-03-escala.yaml` e `.mp4`), aguarda "aprovo" |
+| 02/12 | Reel 2 | Visão geral: as 4 peças | `painel-08-despesas-recorte-*` | agendado no Buffer para qua 02/12 19:00 (aprovado em 29/11), refeito pela ficha com o aviso completo |
+| 09/12 | Reel 3 | 1 · Escala | `portal-05-aviso-de-escala-no-sino` | pronto pela ficha (`reels/2026-12/reel-03-escala.yaml` e `.mp4`, refeito em 29/11 com o aviso completo), aguarda "aprovo" |
 | 16/12 | Reel 4 | 2 · Confirmação | `portal-02-confirmar-presenca`, `painel-08-presenca-no-painel` | a fazer |
 | 23/12 | Reel 5 | 3 · Check-in | `portal-03-check-in`, `painel-08-presenca-no-painel` | a fazer |
 | 30/12 | Reel 6 | 4 · Despesas | `portal-04-lancar-despesa`, `painel-08-despesas-no-painel` | a fazer |
@@ -44,3 +44,28 @@ Quer ver isso no seu próximo evento? Me chama no WhatsApp pelo link da bio.
 
 ## Carrosséis (segunda e sexta)
 Seguem a agenda do lote 1 já no Buffer. Carrosséis novos só quando o lote acabar.
+Quando um carrossel do lote cai numa quarta (dia de Reel), ele vai para a primeira segunda
+ou sexta livre depois do último post agendado.
+
+### Lote 1 (`posts/2026-11/lote-1/`)
+| Post | Data | Status |
+|---|---|---|
+| 01 Prazer, Vorinn | 27/11 | publicado |
+| 02 Conheça o Unnar | 27/11 | publicado |
+| 04 Do orçamento à entrega | seg 30/11 | agendado |
+| 05 Automação | sex 18/12 | agendado; saiu da qua 02/12 para dar lugar ao Reel 2 (aprovado em 29/11) |
+| 06 Freelancer: agenda única | sex 04/12 | agendado |
+| 07 Dados separados | seg 07/12 | agendado |
+| 08 IA para advocacia | qua 09/12 | agendado; cai no dia do Reel 3, mover na semana de 07/12 |
+| 09 Despesas e avisos | sex 11/12 | agendado |
+| 03 Quem já confirmou? | seg 14/12 | agendado |
+
+O lote acaba em 18/12: os carrosséis novos começam na segunda 21/12.
+
+### Temas ainda não usados (usar com as telas de `assets/unnar/gravacoes/` e conferir cada frase no `PROJETO.md`)
+- Ficha do cliente: contatos, origem do contato, anotações datadas e histórico de eventos.
+- Convite da equipe por e-mail, com o papel de cada um.
+- Agenda de várias empresas no portal, vista pelo lado da empresa que contrata freelancer.
+- Checklist de preparação do evento: "nada esquecido na véspera" (aprofundar o que o post 04 só cita).
+- Painel inicial: "sua empresa num relance" (`painel-06-dashboard`).
+- Vorinn: como eu trabalho, do diagnóstico ao sistema rodando (sem citar cliente).
