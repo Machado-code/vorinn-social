@@ -10,7 +10,7 @@ mesmo console; o episódio começa com os cartuchos anteriores já encaixados.
 
 | Quarta | Reel | Peça | Telas reais (assets/unnar/gravacoes) | Status |
 |---|---|---|---|---|
-| 02/12 | Reel 2 | Visão geral: as 4 peças | `painel-08-despesas-recorte-*` | rascunho no Buffer para qua 02/12 19:00 (semana de 30/11), refeito pela ficha em 29/11 com o aviso completo; aguarda "aprovo" |
+| 02/12 | Reel 2 | Visão geral: as 4 peças | `painel-08-despesas-recorte-*` | agendado no Buffer para qua 02/12 19:00 (aprovado em 29/11), refeito pela ficha com o aviso completo |
 | 09/12 | Reel 3 | 1 · Escala | `portal-05-aviso-de-escala-no-sino` | pronto pela ficha (`reels/2026-12/reel-03-escala.yaml` e `.mp4`, refeito em 29/11 com o aviso completo), aguarda "aprovo" |
 | 16/12 | Reel 4 | 2 · Confirmação | `portal-02-confirmar-presenca`, `painel-08-presenca-no-painel` | a fazer |
 | 23/12 | Reel 5 | 3 · Check-in | `portal-03-check-in`, `painel-08-presenca-no-painel` | a fazer |
@@ -53,7 +53,7 @@ ou sexta livre depois do último post agendado.
 | 01 Prazer, Vorinn | 27/11 | publicado |
 | 02 Conheça o Unnar | 27/11 | publicado |
 | 04 Do orçamento à entrega | seg 30/11 | agendado |
-| 05 Automação | qua 02/12 → sex 18/12 | agendado; mudança de data proposta na semana de 30/11 (a quarta é do Reel 2) |
+| 05 Automação | sex 18/12 | agendado; saiu da qua 02/12 para dar lugar ao Reel 2 (aprovado em 29/11) |
 | 06 Freelancer: agenda única | sex 04/12 | agendado |
 | 07 Dados separados | seg 07/12 | agendado |
 | 08 IA para advocacia | qua 09/12 | agendado; cai no dia do Reel 3, mover na semana de 07/12 |
