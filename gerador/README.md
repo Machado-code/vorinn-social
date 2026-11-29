@@ -43,6 +43,7 @@ tela:
   destaques:                   # em pixels da imagem ou do vídeo original
     - {x: 150, y: 465, w: 780, h: 150, raio: 24, aos: 1.1}       # aos = segundos depois da tela aparecer
   rotulo: Tela real do Unnar   # opcional
+  nota: "Tela real do Unnar, com dados de exemplo."   # opcional; aviso sob a tela (padrão)
 fecho: {linha1: "Gerencie menos.", linha2: "*Crie mais.*", botao: "Conheça o Unnar · link na bio"}  # opcional
 legenda: |                     # texto do post (passa pelas regras também)
   ...

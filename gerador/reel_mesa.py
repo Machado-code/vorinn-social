@@ -176,10 +176,13 @@ def montar(ficha, ficha_path, html_dir):
             h, w = 860, 860 * iw / ih
         x = (1080 - w) / 2
         esc_ = w / iw
-        card.update(tipo="imagem", x=round(x), y=330, w=round(w))
+        card.update(tipo="imagem", x=round(x), y=330, w=round(w), h=round(h))
         def fx(d): return d["x"] * esc_
         def fy(d): return d["y"] * esc_
     card["tag_x"], card["tag_y"] = card["x"], card["y"] - 68
+    # aviso obrigatório (PROJETO.md): logo abaixo da tela real, acima da legenda
+    card["nota"] = esc(tela.get("nota", "Tela real do Unnar, com dados de exemplo."))
+    card["nota_y"] = card["y"] + card["h"] + 18
     k_ = esc_
     for j, d in enumerate(tela.get("destaques") or []):
         pad = 8
@@ -217,6 +220,8 @@ JS_CHECAR = """() => {
     if (r.left < 12 || r.right > 1068 || r.top < 200) p.push(`etiqueta fora do quadro: "${e.innerText.trim()}"`); });
   document.querySelectorAll('.card,.phone').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect();
     if (r.left < 0 || r.right > 1080 || r.top < 180 || r.bottom > 1290) p.push('tela real fora da área segura'); });
+  document.querySelectorAll('.nota').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect();
+    if (r.bottom > 1296) p.push('aviso "com dados de exemplo" encosta na legenda; corte menos altura da tela'); });
   return p;
 }"""
 
