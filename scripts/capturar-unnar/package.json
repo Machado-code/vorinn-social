@@ -1,0 +1,14 @@
+{
+  "name": "capturar-unnar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Captura telas reais do Unnar local (dados de demonstração) por ficha YAML, para os posts e Reels.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "playwright": "1.63.0",
+    "yaml": "2.9.1"
+  }
+}

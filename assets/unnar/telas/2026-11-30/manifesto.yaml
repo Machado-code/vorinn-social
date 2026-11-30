@@ -1,0 +1,362 @@
+# Gerado por scripts/capturar-unnar/capturar.mjs — não editar à mão.
+gerado_em: 2026-11-30T14:14:53.368Z
+ficha: scripts/capturar-unnar/fichas/2026-11-30-telas-do-pedido.yaml
+tema: escuro
+nota: Tela real do Unnar, com dados de exemplo.
+a_captura_esconde:
+  - o indicador do modo de desenvolvimento do Next e o seletor de ambiente da API (só existem na máquina)
+  - os avisos flutuantes (toasts) e as barras de rolagem
+  - o cursor de texto
+  - os botões de excluir e remover
+toques_desenhados: true
+arquivos:
+  - arquivo: assets/unnar/telas/2026-11-30/portal-agenda.png
+    formato: png
+    lado: portal
+    tela: Portal · Agenda
+    aparece: A agenda de Carla no celular, com eventos de duas empresas (Aurora Fotografia e Bruma Eventos); o evento de hoje vem primeiro.
+    dimensoes: [ 1170, 2532 ]
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      pagina_inteira: false
+    caixas:
+      saudacao: { x: 48, y: 339, w: 1074, h: 144 }
+      filtros: { x: 48, y: 763, w: 1074, h: 105 }
+      sino: { x: 714, y: 24, w: 120, h: 120 }
+      hoje: { x: 48, y: 1114, w: 1074, h: 675 }
+    avisos: []
+    bytes: 213656
+  - arquivo: assets/unnar/telas/2026-11-30/portal-agenda.mp4
+    formato: mp4
+    lado: portal
+    tela: Portal · Agenda
+    aparece: A agenda de Carla no celular, com eventos de duas empresas (Aurora Fotografia e Bruma Eventos); o evento de hoje vem primeiro. A tela rola devagar até o fim.
+    dimensoes: [ 1080, 1920 ]
+    duracao: 6.03
+    fps: 30
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      quadro_capturado: [ 1170, 2532 ]
+      quadros: 96
+    area_da_tela: [ 96, 0, 888, 1920 ]
+    corte_sugerido: [ 96, 0, 888, 1417 ]
+    corte_sugerido_formato: celular
+    corte_sugerido_cartao: [ 96, 0, 888, 865 ]
+    momentos: { rolagem: 1.2, fim: 4.44 }
+    caixas:
+      sino: { x: 638, y: 18, w: 91, h: 91 }
+      outraEmpresa: { x: 132, y: 1242, w: 816, h: 461 }
+    caixas_no_inicio:
+      saudacao: { x: 132, y: 257, w: 816, h: 109 }
+      filtros: { x: 132, y: 579, w: 816, h: 79 }
+      sino: { x: 638, y: 18, w: 91, h: 91 }
+      hoje: { x: 132, y: 845, w: 816, h: 511 }
+    avisos: []
+    bytes: 1185955
+  - arquivo: assets/unnar/telas/2026-11-30/portal-confirmar-presenca-antes.png
+    formato: png
+    lado: portal
+    tela: Portal · Evento da agenda · Sua presença (antes)
+    aparece: 'Antes do toque: o botão "Confirmar presença".'
+    dimensoes: [ 1170, 2532 ]
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      pagina_inteira: false
+    caixas:
+      secao: { x: 48, y: 430, w: 1074, h: 1624 }
+      etapas: { x: 111, y: 775, w: 948, h: 925 }
+      botao: { x: 111, y: 1847, w: 948, h: 144 }
+    avisos: []
+    bytes: 174602
+  - arquivo: assets/unnar/telas/2026-11-30/portal-confirmar-presenca.mp4
+    formato: mp4
+    lado: portal
+    tela: Portal · Evento da agenda · Sua presença
+    aparece: Carla abre um evento da agenda e toca em "Confirmar presença"; a etapa Confirmado fica marcada com data e hora e o botão vira "Fazer check-in".
+    dimensoes: [ 1080, 1920 ]
+    duracao: 2.83
+    fps: 30
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      quadro_capturado: [ 1170, 2532 ]
+      quadros: 16
+    area_da_tela: [ 96, 0, 888, 1920 ]
+    corte_sugerido: [ 96, 286, 888, 1417 ]
+    corte_sugerido_formato: celular
+    corte_sugerido_cartao: [ 96, 286, 888, 865 ]
+    momentos: { toque: 1.01, mudou: 1.16 }
+    caixas:
+      secao: { x: 132, y: 326, w: 816, h: 1411 }
+      etapas: { x: 180, y: 587, w: 720, h: 702 }
+    caixas_no_inicio:
+      secao: { x: 132, y: 326, w: 816, h: 1231 }
+      etapas: { x: 180, y: 587, w: 720, h: 702 }
+    avisos: [ gps ]
+    bytes: 157736
+  - arquivo: assets/unnar/telas/2026-11-30/portal-confirmar-presenca.png
+    formato: png
+    lado: portal
+    tela: Portal · Evento da agenda · Sua presença (depois)
+    aparece: Carla abre um evento da agenda e toca em "Confirmar presença"; a etapa Confirmado fica marcada com data e hora e o botão vira "Fazer check-in".
+    dimensoes: [ 1170, 2532 ]
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      pagina_inteira: false
+    caixas:
+      secao: { x: 48, y: 430, w: 1074, h: 1861 }
+      etapas: { x: 111, y: 775, w: 948, h: 925 }
+    avisos: [ gps ]
+    bytes: 187758
+  - arquivo: assets/unnar/telas/2026-11-30/portal-check-in-antes.png
+    formato: png
+    lado: portal
+    tela: Portal · Evento de hoje · Sua presença (antes)
+    aparece: 'Antes do toque: o botão "Fazer check-in".'
+    dimensoes: [ 1170, 2532 ]
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      pagina_inteira: false
+    caixas:
+      secao: { x: 48, y: 311, w: 1074, h: 1862 }
+      etapas: { x: 111, y: 656, w: 948, h: 925 }
+      botao: { x: 111, y: 1728, w: 948, h: 144 }
+    avisos: [ gps ]
+    bytes: 177454
+  - arquivo: assets/unnar/telas/2026-11-30/portal-check-in.mp4
+    formato: mp4
+    lado: portal
+    tela: Portal · Evento de hoje · Sua presença
+    aparece: Carla toca em "Fazer check-in"; a etapa Check-in fica marcada com o horário e o botão vira "Fazer check-out".
+    dimensoes: [ 1080, 1920 ]
+    duracao: 2.93
+    fps: 30
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      quadro_capturado: [ 1170, 2532 ]
+      quadros: 16
+    area_da_tela: [ 96, 0, 888, 1920 ]
+    corte_sugerido: [ 96, 196, 888, 1311 ]
+    corte_sugerido_formato: celular
+    corte_sugerido_cartao: [ 96, 196, 888, 865 ]
+    momentos: { toque: 1.01, mudou: 1.27 }
+    caixas:
+      secao: { x: 132, y: 236, w: 816, h: 1231 }
+      etapas: { x: 180, y: 498, w: 720, h: 701 }
+    caixas_no_inicio:
+      secao: { x: 132, y: 236, w: 816, h: 1412 }
+      etapas: { x: 180, y: 498, w: 720, h: 701 }
+    avisos: [ gps ]
+    bytes: 152480
+  - arquivo: assets/unnar/telas/2026-11-30/portal-check-in.png
+    formato: png
+    lado: portal
+    tela: Portal · Evento de hoje · Sua presença (depois)
+    aparece: Carla toca em "Fazer check-in"; a etapa Check-in fica marcada com o horário e o botão vira "Fazer check-out".
+    dimensoes: [ 1170, 2532 ]
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      pagina_inteira: false
+    caixas:
+      secao: { x: 48, y: 311, w: 1074, h: 1624 }
+      etapas: { x: 111, y: 656, w: 948, h: 925 }
+    avisos: []
+    bytes: 152182
+  - arquivo: assets/unnar/telas/2026-11-30/painel-presenca.png
+    formato: png
+    lado: painel
+    tela: Painel · Evento de hoje · Equipe
+    aparece: 'A equipe do evento de hoje no painel da empresa, com a situação de cada um: Carla Mendes (a situação da captura, por exemplo "Check-in feito"), Diego Rocha "Confirmado" e Beatriz Alves "Aguardando confirmação".'
+    dimensoes: [ 2880, 1800 ]
+    origem:
+      viewport: [ 1440, 900 ]
+      escala: 2
+      pagina_inteira: false
+    caixas:
+      equipe: { x: 608, y: 839, w: 1437, h: 709 }
+      portal: { x: 666, y: 1200, w: 1321, h: 135 }
+      confirmado: { x: 666, y: 1355, w: 1321, h: 135 }
+      aguardando: { x: 666, y: 1045, w: 1321, h: 135 }
+    avisos: []
+    bytes: 273019
+  - arquivo: assets/unnar/telas/2026-11-30/portal-lancar-despesa-formulario.png
+    formato: png
+    lado: portal
+    tela: Portal · Registrar despesa (formulário)
+    aparece: 'O formulário preenchido: "Estacionamento na visita técnica", R$ 25,00 e a data de hoje.'
+    dimensoes: [ 1170, 2532 ]
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      pagina_inteira: false
+    caixas:
+      titulo: { x: 48, y: 501, w: 1074, h: 131 }
+      descricao: { x: 111, y: 1461, w: 948, h: 240 }
+      valor: { x: 111, y: 2017, w: 948, h: 120 }
+    avisos: [ comprovante ]
+    bytes: 181171
+  - arquivo: assets/unnar/telas/2026-11-30/portal-lancar-despesa.mp4
+    formato: mp4
+    lado: portal
+    tela: Portal · Registrar despesa
+    aparece: Carla abre "Registrar despesa", escreve "Estacionamento na visita técnica" e R$ 25,00, envia, e a despesa entra na lista dela como "Registrada".
+    dimensoes: [ 1080, 1920 ]
+    duracao: 9.33
+    fps: 30
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      quadro_capturado: [ 1170, 2532 ]
+      quadros: 122
+    area_da_tela: [ 96, 0, 888, 1920 ]
+    corte_sugerido: [ 96, 372, 888, 1370 ]
+    corte_sugerido_formato: celular
+    corte_sugerido_cartao: [ 96, 372, 888, 865 ]
+    momentos: { toque: 0.91, formulario: 1.87, enviar: 5.44, na-lista: 7.6 }
+    caixas:
+      secao: { x: 132, y: 412, w: 816, h: 1290 }
+      lista: { x: 180, y: 826, w: 720, h: 577 }
+      nova: { x: 180, y: 826, w: 720, h: 193 }
+    caixas_no_inicio:
+      secao: { x: 132, y: 627, w: 816, h: 1075 }
+      lista: { x: 180, y: 1041, w: 720, h: 362 }
+    avisos: [ gps, comprovante ]
+    bytes: 1260526
+  - arquivo: assets/unnar/telas/2026-11-30/portal-lancar-despesa.png
+    formato: png
+    lado: portal
+    tela: Portal · Registrar despesa (lista)
+    aparece: A lista "Suas despesas neste evento" com "Estacionamento na visita técnica".
+    dimensoes: [ 1170, 2532 ]
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      pagina_inteira: false
+    caixas:
+      secao: { x: 48, y: 543, w: 1074, h: 1702 }
+      lista: { x: 111, y: 1089, w: 948, h: 762 }
+      nova: { x: 111, y: 1089, w: 948, h: 255 }
+    avisos: [ gps ]
+    bytes: 200071
+  - arquivo: assets/unnar/telas/2026-11-30/portal-sino.mp4
+    formato: mp4
+    lado: portal
+    tela: Portal · Sino de avisos
+    aparece: Carla toca no sino e a lista de avisos abre; o primeiro é a escala num evento da outra empresa ("Você foi escalado num evento").
+    dimensoes: [ 1080, 1920 ]
+    duracao: 3.57
+    fps: 30
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      quadro_capturado: [ 1170, 2532 ]
+      quadros: 14
+    area_da_tela: [ 96, 0, 888, 1920 ]
+    corte_sugerido: [ 96, 87, 888, 1019 ]
+    corte_sugerido_formato: celular
+    corte_sugerido_cartao: [ 96, 87, 888, 865 ]
+    momentos: { toque: 0.91, aberto: 1.14 }
+    caixas:
+      sino: { x: 638, y: 18, w: 91, h: 91 }
+      painel: { x: 132, y: 127, w: 816, h: 939 }
+      lista: { x: 132, y: 248, w: 816, h: 818 }
+      primeiro: { x: 132, y: 248, w: 816, h: 195 }
+    caixas_no_inicio:
+      sino: { x: 638, y: 18, w: 91, h: 91 }
+    avisos: []
+    bytes: 219114
+  - arquivo: assets/unnar/telas/2026-11-30/portal-sino.png
+    formato: png
+    lado: portal
+    tela: Portal · Sino de avisos
+    aparece: A lista de avisos aberta sobre a agenda.
+    dimensoes: [ 1170, 2532 ]
+    origem:
+      viewport: [ 390, 844 ]
+      escala: 3
+      pagina_inteira: false
+    caixas:
+      sino: { x: 714, y: 24, w: 120, h: 120 }
+      painel: { x: 48, y: 168, w: 1074, h: 1238 }
+      lista: { x: 48, y: 327, w: 1074, h: 1079 }
+      primeiro: { x: 48, y: 327, w: 1074, h: 257 }
+    avisos: []
+    bytes: 250161
+  - arquivo: assets/unnar/telas/2026-11-30/painel-evento-aberto.png
+    formato: png
+    lado: painel
+    tela: Painel · Evento aberto
+    aparece: "O evento aberto no painel da empresa: situação, resumo, equipe com a situação de cada um, checklist, serviços e despesas. Só a primeira tela (o topo da página)."
+    dimensoes: [ 2880, 1800 ]
+    origem:
+      viewport: [ 1440, 900 ]
+      escala: 2
+      pagina_inteira: false
+    caixas:
+      titulo: { x: 608, y: 328, w: 901, h: 122 }
+      status: { x: 608, y: 627, w: 2176, h: 164 }
+      resumo: { x: 2085, y: 839, w: 699, h: 940 }
+      equipe: { x: 608, y: 839, w: 1437, h: 709 }
+      despesas: { x: 608, y: 1588, w: 1437, h: 212 }
+    avisos: []
+    bytes: 264465
+  - arquivo: assets/unnar/telas/2026-11-30/painel-evento-aberto-inteira.png
+    formato: png
+    lado: painel
+    tela: Painel · Evento aberto (página inteira)
+    aparece: "O evento aberto no painel da empresa: situação, resumo, equipe com a situação de cada um, checklist, serviços e despesas."
+    dimensoes: [ 2880, 4858 ]
+    origem:
+      viewport: [ 1440, 900 ]
+      escala: 2
+      pagina_inteira: true
+    caixas:
+      titulo: { x: 608, y: 328, w: 901, h: 122 }
+      status: { x: 608, y: 627, w: 2176, h: 164 }
+      resumo: { x: 2085, y: 839, w: 699, h: 940 }
+      equipe: { x: 608, y: 839, w: 1437, h: 709 }
+      checklist: { x: 608, y: 2763, w: 1437, h: 1259 }
+      servicos: { x: 608, y: 4062, w: 1437, h: 732 }
+      despesas: { x: 608, y: 1588, w: 1437, h: 1135 }
+    avisos: []
+    bytes: 535665
+  - arquivo: assets/unnar/telas/2026-11-30/painel-despesas.png
+    formato: png
+    lado: painel
+    tela: Painel · Evento · Despesas
+    aparece: "As despesas do evento no painel da empresa: quem lançou, o quê, quanto e a data, com o total lançado."
+    dimensoes: [ 2880, 1800 ]
+    origem:
+      viewport: [ 1440, 900 ]
+      escala: 2
+      pagina_inteira: false
+    caixas:
+      secao: { x: 608, y: 160, w: 1437, h: 1135 }
+      lista: { x: 666, y: 366, w: 1321, h: 656 }
+      total: { x: 666, y: 1062, w: 1321, h: 82 }
+    avisos: []
+    bytes: 230560
+  - arquivo: assets/unnar/telas/2026-11-30/painel-sino.png
+    formato: png
+    lado: painel
+    tela: Painel · Sino de avisos
+    aparece: "A lista de avisos da empresa aberta: presença e despesas lançadas pela equipe."
+    dimensoes: [ 2880, 1800 ]
+    origem:
+      viewport: [ 1440, 900 ]
+      escala: 2
+      pagina_inteira: false
+    caixas:
+      sino: { x: 2528, y: 16, w: 80, h: 80 }
+      painel: { x: 1840, y: 112, w: 768, h: 1002 }
+      lista: { x: 1840, y: 218, w: 768, h: 896 }
+      primeiro: { x: 1840, y: 218, w: 768, h: 208 }
+    avisos: []
+    bytes: 345653

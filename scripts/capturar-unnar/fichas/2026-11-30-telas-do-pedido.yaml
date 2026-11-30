@@ -1,0 +1,17 @@
+# Telas do pedido inbox/2026-11-28-gerador-e-captura-de-telas.md (parte 2), mais o sino do painel.
+# Quem escreve a ficha é o claude.ai; quem roda é o escritório, com o Unnar de pé na máquina.
+tipo: captura-unnar
+data: 2026-11-30          # pasta de saída: assets/unnar/telas/2026-11-30/ (padrão: hoje)
+tema: escuro              # escuro | claro
+toques: true              # círculo no ponto tocado, nos MP4 do celular
+cenas:                    # o script roda sempre na ordem do catálogo, não na da lista
+  - cena: portal-agenda               # png + mp4 (rolagem)
+  - cena: portal-confirmar-presenca   # png antes/depois + mp4 (num evento da agenda)
+  - cena: portal-check-in             # png antes/depois + mp4 (no evento de hoje)
+  - cena: painel-presenca             # png
+  - cena: portal-lancar-despesa       # png do formulário e da lista + mp4
+    despesa: {descricao: "Estacionamento na visita técnica", valor: "25,00"}
+  - cena: portal-sino                 # png + mp4
+  - cena: painel-evento-aberto        # png do topo e da página inteira
+  - cena: painel-despesas             # png
+  - cena: painel-sino                 # png
