@@ -81,10 +81,59 @@ def _bloco(chave, valor, b, i_slide, primeiro, slide):
     raise ErroFicha(f"bloco desconhecido '{chave}'. Use: {', '.join(sorted(CHAVES))}")
 
 
+def _conferir_bloco(k, v, i):
+    """Tipo de cada bloco, antes de montar o HTML (texto onde é texto, lista onde é lista)."""
+    onde = f"slide {i + 1}: {k}"
+    texto = comum.exigir_texto
+
+    def lista(x):
+        if not isinstance(x, list):
+            raise ErroFicha(f"{onde}: precisa ser uma lista (um item por linha, começando com -)")
+        return x
+    if k in ("selo", "titulo", "h1", "h2", "grande", "nota"):
+        texto(v, onde)
+    elif k == "texto":
+        for j, x in enumerate(v if isinstance(v, list) else [v]):
+            texto(x, f"{onde}[{j}]" if isinstance(v, list) else onde)
+    elif k == "lista":
+        for j, it in enumerate(lista(v)):
+            if isinstance(it, dict):
+                for campo in ("titulo", "texto"):
+                    if campo in it:
+                        texto(it[campo], f"{onde}[{j}].{campo}")
+            else:
+                texto(it, f"{onde}[{j}]")
+    elif k == "cartoes":
+        for j, c in enumerate(lista(v)):
+            if not isinstance(c, dict):
+                raise ErroFicha(f"{onde}[{j}]: cada cartão é {{selo, titulo, texto}}")
+            for campo in ("selo", "titulo", "texto"):
+                if campo in c:
+                    texto(c[campo], f"{onde}[{j}].{campo}")
+    elif k == "passos":
+        for j, s in enumerate(lista(v)):
+            texto(s, f"{onde}[{j}]")
+    elif k == "cta":
+        if not isinstance(v, dict) or "botao" not in v:
+            raise ErroFicha(f'{onde}: {{botao: "...", sub: "..."}} (botao é obrigatório)')
+        texto(v["botao"], f"{onde}.botao")
+        if "sub" in v:
+            texto(v["sub"], f"{onde}.sub")
+    elif k == "tela":
+        if not (isinstance(v, dict) and v.get("arquivo")):
+            raise ErroFicha(f"slide {i + 1}: tela precisa de arquivo (e formato: capa, larga, corte ou celular)")
+        for campo in ("arquivo", "formato", "nota"):
+            if campo in v:
+                texto(v[campo], f"{onde}.{campo}")
+
+
 def miolo(slide, b, i):
+    if not isinstance(slide, dict):
+        raise ErroFicha(f"slide {i + 1}: cada slide é uma lista de blocos (selo, titulo, texto...)")
     for k in slide:
         if k not in CHAVES:
             raise ErroFicha(f"slide {i + 1}: bloco desconhecido '{k}'. Use: {', '.join(sorted(CHAVES))}")
+        _conferir_bloco(k, slide[k], i)
     tela = slide.get("tela")
     if tela and tela.get("formato") == "celular":
         col, primeiro = [], True
@@ -124,17 +173,18 @@ JS_CHECAR = """() => {
 
 
 def gerar(ficha_path, ficha, so_previa=False, quadros=None):
-    from playwright.sync_api import sync_playwright
+    """Com so_previa, os slides vão para uma pasta temporária e só a previa.jpg é gravada na saída
+    (os NN.png de uma geração anterior ficam como estão). `quadros` não vale para carrossel."""
+    comum.conferir_comuns(ficha)
     ficha_path = pathlib.Path(ficha_path).resolve()
     b = ficha.get("marca")
     if b not in ("u", "v"):
         raise ErroFicha("marca: 'u' (Unnar) ou 'v' (Vorinn)")
     slides = ficha.get("slides") or []
-    if not 1 <= len(slides) <= 10:
+    if not isinstance(slides, list) or not 1 <= len(slides) <= 10:
         raise ErroFicha("slides: de 1 a 10")
-    saida = pathlib.Path(ficha.get("saida") or ficha_path.with_suffix(""))
-    if not saida.is_absolute():
-        saida = comum.ROOT / saida
+    miolos = [miolo(s, b, i) for i, s in enumerate(slides)]  # erro de ficha antes de abrir o navegador
+    saida = comum.caminho_saida(ficha.get("saida"), ficha_path)
     saida.mkdir(parents=True, exist_ok=True)
 
     textos = []
@@ -150,28 +200,33 @@ def gerar(ficha_path, ficha, so_previa=False, quadros=None):
 
     post = {"brand": b}
     problemas, pngs = [], []
-    with sync_playwright() as p:
+    with tempfile.TemporaryDirectory(prefix="gerador-", ignore_cleanup_errors=True) as tmp_, comum.abrir_playwright() as p:
+        tmp = pathlib.Path(tmp_)
+        destino = tmp if so_previa else saida
         br, pg = comum.abrir(p, 1080, 1350)
-        for old in saida.glob("[0-9][0-9].png"):
-            old.unlink()
-        tmp = pathlib.Path(tempfile.mkdtemp(prefix="gerador-"))
-        fontes = ["Inter", "Sora" if b == "v" else "Gelasio"]
-        for i, s in enumerate(slides):
-            html = _render.page(post, i, len(slides), miolo(s, b, i))
-            hp = tmp / f"slide-{i + 1}.html"
-            hp.write_text(html, encoding="utf-8")
-            pg.goto(hp.as_uri())
-            pg.wait_for_load_state("networkidle")
-            pg.evaluate("document.fonts.ready")
-            if i == 0:
-                problemas += [f"fonte não instalada: {f}" for f in pg.evaluate(comum.JS_FONTES, fontes)]
-            problemas += [f"slide {i + 1}: arquivo não carregou: {f}" for f in pg.evaluate(comum.JS_IMAGENS)]
-            problemas += [f"slide {i + 1}: {x}" for x in pg.evaluate(JS_CHECAR)]
-            png = saida / f"{i + 1:02d}.png"
-            pg.screenshot(path=str(png))
-            pngs.append(png)
-        br.close()
-    if ficha.get("legenda"):
+        try:
+            css_fontes = comum.css_fontes(pg, lambda f: f.as_uri())
+            if not so_previa:
+                for old in saida.glob("[0-9][0-9].png"):
+                    old.unlink()
+            fontes = ["Inter", "Sora" if b == "v" else "Gelasio"]
+            for i, m in enumerate(miolos):
+                html = _render.page(post, i, len(slides), m).replace("<style>", "<style>" + css_fontes, 1)
+                hp = tmp / f"slide-{i + 1}.html"
+                hp.write_text(html, encoding="utf-8")
+                pg.goto(hp.as_uri())
+                pg.wait_for_load_state("networkidle")
+                pg.evaluate("document.fonts.ready")
+                if i == 0:
+                    problemas += [f"fonte não instalada: {f}" for f in pg.evaluate(comum.JS_FONTES, fontes)]
+                problemas += [f"slide {i + 1}: arquivo não carregou: {f}" for f in pg.evaluate(comum.JS_IMAGENS)]
+                problemas += [f"slide {i + 1}: {x}" for x in pg.evaluate(JS_CHECAR)]
+                png = destino / f"{i + 1:02d}.png"
+                pg.screenshot(path=str(png))
+                pngs.append(png)
+            previa = comum.folha_previa(pngs, saida / "previa.jpg", 240, [f"{i + 1}" for i in range(len(pngs))])
+        finally:
+            br.close()
+    if ficha.get("legenda") and not so_previa:
         (saida / "legenda.md").write_text(ficha["legenda"].strip() + "\n", encoding="utf-8")
-    previa = comum.folha_previa(pngs, saida / "previa.jpg", 240, [f"{i + 1}" for i in range(len(pngs))])
-    return {"pasta": saida, "pngs": pngs, "previa": previa, "problemas": problemas, "avisos": avisos}
+    return {"pasta": saida, "pngs": [] if so_previa else pngs, "previa": previa, "problemas": problemas, "avisos": avisos}

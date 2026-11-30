@@ -1,9 +1,13 @@
-"""Peças comuns do gerador: caminhos, navegador, marcação de texto, regras e prévia."""
+"""Peças comuns do gerador: caminhos, navegador, ffmpeg, fontes, marcação de texto, regras e prévia."""
+import contextlib
 import html
 import os
 import pathlib
 import re
+import shutil
+import struct
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
@@ -11,6 +15,33 @@ ASSETS = ROOT / "assets"
 
 class ErroFicha(Exception):
     """Erro de preenchimento da ficha (campo faltando, arquivo inexistente...)."""
+
+
+class ErroAmbiente(Exception):
+    """Falta algo na máquina (Chrome, ffmpeg): a peça não foi gerada."""
+
+
+# ---------------------------------------------------------------- tipos dos campos da ficha
+def numero(v):
+    """Número de verdade (o YAML lê `sim`/`true` como bool, que o Python aceita como int)."""
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def exigir_texto(valor, onde):
+    """Campo de texto da ficha. O YAML lê 42 como número e [a, b] como lista: os dois viram ErroFicha."""
+    if not isinstance(valor, str):
+        raise ErroFicha(f"{onde}: precisa ser texto (ponha entre aspas se for só número)")
+    return valor
+
+
+def conferir_comuns(ficha):
+    """Campos que valem para todo tipo: saida, legenda e regras_aceitas."""
+    for campo in ("saida", "legenda"):
+        if ficha.get(campo) is not None:
+            exigir_texto(ficha[campo], campo)
+    aceitas = ficha.get("regras_aceitas")
+    if aceitas is not None and not (isinstance(aceitas, list) and all(isinstance(x, str) for x in aceitas)):
+        raise ErroFicha("regras_aceitas: lista de nomes de regras, ex.: [gps, endereco]")
 
 
 # ---------------------------------------------------------------- caminhos
@@ -24,9 +55,58 @@ def caminho_asset(rel):
     return p
 
 
+def caminho_saida(valor, ficha_path):
+    """`saida` da ficha (ou --saida): relativo à raiz do repositório; sem valor, o nome da ficha sem extensão.
+    No Windows, '/tmp/...' (costume do Linux) vai para a pasta temporária do sistema, e não para C:\\tmp."""
+    if not valor:
+        return ficha_path.with_suffix("")
+    s = str(valor)
+    if os.name == "nt" and re.match(r"[/\\]tmp([/\\]|$)", s):
+        return pathlib.Path(tempfile.gettempdir(), s[5:])
+    p = pathlib.Path(s)
+    return p if p.is_absolute() else ROOT / p
+
+
+def tamanho_video(arq):
+    """(largura, altura) da trilha de vídeo de um MP4 ou MOV, lida do cabeçalho (caixa tkhd), sem ffmpeg.
+    None se não achar (ex.: WebM). Não considera rotação (gravação de tela não tem)."""
+    def caixas(f, ini, fim):
+        pos = ini
+        while pos + 8 <= fim:
+            f.seek(pos)
+            tam, tipo = struct.unpack(">I4s", f.read(8))
+            cab = 8
+            if tam == 1:
+                tam, cab = struct.unpack(">Q", f.read(8))[0], 16
+            elif tam == 0:
+                tam = fim - pos
+            if tam < cab:
+                return
+            yield tipo, pos + cab, min(pos + tam, fim)
+            pos += tam
+    try:
+        with open(arq, "rb") as f:
+            fim = os.fstat(f.fileno()).st_size
+            for tipo, a, b in caixas(f, 0, fim):
+                for t2, a2, b2 in (caixas(f, a, b) if tipo == b"moov" else ()):
+                    for t3, a3, _ in (caixas(f, a2, b2) if t2 == b"trak" else ()):
+                        if t3 == b"tkhd":
+                            f.seek(a3)
+                            f.seek(a3 + (88 if f.read(1)[0] == 1 else 76))
+                            w, h = struct.unpack(">II", f.read(8))
+                            if w and h:  # a trilha de áudio tem 0x0
+                                return round(w / 65536), round(h / 65536)
+    except (OSError, struct.error, IndexError):
+        pass
+    return None
+
+
 def rel_de(destino_dir, arquivo):
-    """Caminho relativo de um arquivo visto da pasta do HTML gerado."""
-    return os.path.relpath(arquivo, destino_dir).replace(os.sep, "/")
+    """Caminho relativo de um arquivo visto da pasta do HTML gerado (file:// se estiver em outra unidade)."""
+    try:
+        return os.path.relpath(arquivo, destino_dir).replace(os.sep, "/")
+    except ValueError:  # Windows: saída e repositório em unidades diferentes
+        return pathlib.Path(arquivo).resolve().as_uri()
 
 
 # ---------------------------------------------------------------- texto
@@ -89,13 +169,81 @@ def conferir_texto(textos, aceitos=()):
     return avisos
 
 
-# ---------------------------------------------------------------- navegador
+# ---------------------------------------------------------------- navegador e ffmpeg
+@contextlib.contextmanager
+def abrir_playwright():
+    """sync_playwright() em que a falha de subir o driver vira ErroAmbiente (num Linux mínimo falta, por
+    exemplo, a libatomic1). O que der errado depois, no corpo do `with`, passa como está."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as e:
+        raise ErroAmbiente("falta o pacote playwright: pip install -r gerador/requirements.txt") from e
+    gerente = sync_playwright()
+    try:
+        p = gerente.__enter__()
+    except Exception as e:
+        raise ErroAmbiente(f"o driver do Playwright não subiu. Detalhe: {(str(e).splitlines() or [type(e).__name__])[0]}") from e
+    with contextlib.ExitStack() as pilha:
+        pilha.push(gerente)  # só o __exit__: o __enter__ já foi feito acima
+        yield p
+
+
+def chrome():
+    """Google Chrome: CHROME_PATH ou o lugar padrão no Linux, no macOS e no Windows.
+    None = Chromium do Playwright (`playwright install chromium`), que não toca o MP4 H.264 das telas."""
+    exe = os.environ.get("CHROME_PATH")
+    if exe:
+        if not os.path.isfile(exe):
+            raise ErroAmbiente(f"CHROME_PATH não aponta para um arquivo: {exe}")
+        return exe
+    candidatos = ["/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/opt/google/chrome/chrome",
+                  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+    for var in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
+        if os.environ.get(var):
+            candidatos.append(os.path.join(os.environ[var], "Google", "Chrome", "Application", "chrome.exe"))
+    return next((c for c in candidatos if os.path.isfile(c)), None)
+
+
 def abrir(p, largura, altura):
-    exe = os.environ.get("CHROME_PATH") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
+    exe = chrome()
     args = ["--no-sandbox", "--allow-file-access-from-files", "--autoplay-policy=no-user-gesture-required"]
-    br = p.chromium.launch(executable_path=exe, args=args) if exe else p.chromium.launch(args=args)
+    try:
+        br = p.chromium.launch(executable_path=exe, args=args)
+    except Exception as e:  # playwright Error: executável ausente ou que não abre
+        raise ErroAmbiente(f"o navegador não abriu ({exe or 'Chromium do Playwright'}). Instale o Google Chrome ou "
+                           f"defina CHROME_PATH. Detalhe: {str(e).splitlines()[0]}") from e
     pg = br.new_page(viewport={"width": largura, "height": altura}, device_scale_factor=1)
     return br, pg
+
+
+def ffmpeg():
+    """Executável do ffmpeg: FFMPEG (caminho ou nome) ou o `ffmpeg` do PATH."""
+    nome = os.environ.get("FFMPEG") or "ffmpeg"
+    exe = shutil.which(nome)
+    if not exe:
+        raise ErroAmbiente(f"ffmpeg não encontrado ({nome}): instale ou defina FFMPEG com o caminho do executável")
+    return exe
+
+
+# Inter e Gelasio do sistema quando existem; senão, as de assets/fonts (OFL, Google Fonts). Só entra o
+# @font-face da família que falta, para não mudar a aparência onde a fonte do sistema já está instalada.
+# A Inter é a 3.19, a das peças aprovadas (a 4 quebra as linhas em outro lugar).
+FONTES = {
+    "Inter": [("Inter-slnt-wght.ttf", "normal", "100 900")],
+    "Gelasio": [("Gelasio-wght.ttf", "normal", "400 700"), ("Gelasio-Italic-wght.ttf", "italic", "400 700")],
+}
+
+
+def css_fontes(pg, url_de):
+    """@font-face das famílias de FONTES que o navegador não acha no sistema. `url_de(caminho)` dá o
+    endereço do arquivo visto pelo HTML (relativo ou file://)."""
+    css = []
+    for nome in pg.evaluate(JS_FONTES, list(FONTES)):
+        avisar(f"aviso: fonte {nome} não instalada no sistema; usando a de assets/fonts")
+        for arq, estilo, peso in FONTES[nome]:
+            css.append(f"@font-face{{font-family:'{nome}';src:url('{url_de(ASSETS / 'fonts' / arq)}') format('truetype');"
+                       f"font-weight:{peso};font-style:{estilo}}}")
+    return "".join(css)
 
 
 # Confere fontes pela largura do texto (document.fonts.check não serve para fontes do sistema).

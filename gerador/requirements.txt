@@ -1,0 +1,8 @@
+# Dependências do gerador (pip install -r gerador/requirements.txt).
+# Versões testadas em 30/11/2026 no Windows 11 com Python 3.14 e Google Chrome 157.
+# O navegador não vem daqui: o gerador usa o Google Chrome instalado (ver gerador/README.md).
+PyYAML==6.0.3
+Jinja2==3.1.6
+playwright==1.65.2
+Pillow==13.0.0
+numpy==2.5.5

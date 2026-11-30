@@ -69,12 +69,46 @@ def angulos(pts, t):
 def montar(ficha, ficha_path, html_dir):
     if ficha.get("tipo") != "reel-mesa":
         raise ErroFicha("tipo precisa ser reel-mesa")
+    if not isinstance(ficha.get("gancho"), str) or not ficha["gancho"].strip():
+        raise ErroFicha("gancho: a primeira frase do Reel é obrigatória")
     pecas = ficha.get("pecas") or []
-    if not 1 <= len(pecas) <= 4:
+    if not isinstance(pecas, list) or not 1 <= len(pecas) <= 4:
         raise ErroFicha("pecas: de 1 a 4 (um por encaixe)")
+    for i, p in enumerate(pecas):
+        if not isinstance(p, dict):
+            raise ErroFicha(f"pecas[{i}]: cada peça é {{nome, icone, frase}} ou {{nome, icone, estado}}")
+        for campo in ("nome", "icone", "frase", "estado"):
+            if campo in p:
+                comum.exigir_texto(p[campo], f"pecas[{i}].{campo}")
+        if p.get("estado", "cai") == "cai" and not p.get("nome"):
+            raise ErroFicha(f"pecas[{i}].nome: a peça que cai precisa de nome (vai na etiqueta)")
     tela = ficha.get("tela") or {}
-    if "arquivo" not in tela or not tela.get("frases"):
+    if not isinstance(tela, dict) or "arquivo" not in tela or not tela.get("frases"):
         raise ErroFicha("tela.arquivo e tela.frases são obrigatórios")
+    for campo in ("arquivo", "console", "formato", "rotulo", "nota"):
+        if campo in tela:
+            comum.exigir_texto(tela[campo], f"tela.{campo}")
+    if not isinstance(tela["frases"], list):
+        raise ErroFicha('tela.frases: uma lista de frases, ex.: ["a equipe vê no *sino*"]')
+    for k, fr in enumerate(tela["frases"]):
+        comum.exigir_texto(fr, f"tela.frases[{k}]")
+    # vai cru para o atributo data-from do <video>: só número (texto com aspas abriria o atributo)
+    if "inicio" in tela and not (comum.numero(tela["inicio"]) and tela["inicio"] >= 0):
+        raise ErroFicha("tela.inicio: segundo do vídeo em que o trecho começa (número, 0 ou mais)")
+    if not isinstance(tela.get("destaques") or [], list):
+        raise ErroFicha("tela.destaques: uma lista, ex.: - {x: 150, y: 465, w: 780, h: 150}")
+    for j, d in enumerate(tela.get("destaques") or []):
+        if not isinstance(d, dict) or not all(comum.numero(d.get(k)) for k in ("x", "y", "w", "h")):
+            raise ErroFicha(f"tela.destaques[{j}]: x, y, w e h são obrigatórios (números, em pixels da tela original)")
+        for campo in ("aos", "raio"):
+            if campo in d and not (comum.numero(d[campo]) and d[campo] >= 0):
+                raise ErroFicha(f"tela.destaques[{j}].{campo}: número, 0 ou mais")
+    f = ficha.get("fecho")
+    if f is not None and not isinstance(f, dict):
+        raise ErroFicha('fecho: {linha1: "...", linha2: "...", botao: "..."}')
+    for campo in ("linha1", "linha2", "botao"):
+        if f and campo in f:
+            comum.exigir_texto(f[campo], f"fecho.{campo}")
 
     caps, textos = [], []
 
@@ -152,8 +186,20 @@ def montar(ficha, ficha_path, html_dir):
     t_card = round(t_tela + 0.5, 2)
     card = {"t_in": t_card, "rotulo": esc(tela.get("rotulo", "Tela real do Unnar")), "src": comum.rel_de(html_dir, arq), "destaques": []}
     if arq.suffix.lower() in (".mp4", ".webm", ".mov"):
-        # vídeo do portal (1080x1920): o corte padrão esconde o cabeçalho com a logo antiga
-        cx0, cy0, cw, ch = tela.get("corte", [120, 330, 840, 1208])
+        # o vídeo pode ter qualquer tamanho (portal 1080x1920, painel 1920x1080); o corte padrão é o dos
+        # vídeos do portal e esconde o cabeçalho deles (nas gravações de 26/11, com a logo antiga)
+        tam = comum.tamanho_video(arq)
+        if not tam:
+            comum.avisar(f"aviso: não li o tamanho de {tela['arquivo']}; supondo 1080x1920")
+        vid_w, vid_h = tam or (1080, 1920)
+        corte = tela.get("corte", [120, 330, 840, 1208])
+        if not (isinstance(corte, list) and len(corte) == 4 and all(comum.numero(v) for v in corte)
+                and corte[2] > 0 and corte[3] > 0):
+            raise ErroFicha("tela.corte: [x, y, largura, altura] em pixels do vídeo original")
+        cx0, cy0, cw, ch = corte
+        if cx0 < 0 or cy0 < 0 or cx0 + cw > vid_w or cy0 + ch > vid_h:
+            raise ErroFicha(f"tela.corte {corte} passa do vídeo ({vid_w}x{vid_h})"
+                            + ("; o corte padrão é o dos vídeos do portal (1080x1920): informe tela.corte" if "corte" not in tela else ""))
         formato = tela.get("formato", "celular")
         if formato not in ("celular", "cartao"):
             raise ErroFicha("tela.formato para vídeo: celular ou cartao")
@@ -165,11 +211,15 @@ def montar(ficha, ficha_path, html_dir):
             raise ErroFicha("tela.corte alto demais para caber acima da legenda; corte menos altura")
         card.update(tipo="video", classe="phone" if formato == "celular" else "card", x=round((1080 - largura) / 2),
                     y=300 if formato == "celular" else 330, w=largura, h=altura, inicio=tela.get("inicio", 0.3),
-                    vx=round(-cx0 * esc_, 1), vy=round(-cy0 * esc_, 1), vw=round(1080 * esc_, 1), vh=round(1920 * esc_, 1))
+                    vx=round(-cx0 * esc_, 1), vy=round(-cy0 * esc_, 1), vw=round(vid_w * esc_, 1), vh=round(vid_h * esc_, 1))
         def fx(d): return (d["x"] - cx0) * esc_
         def fy(d): return (d["y"] - cy0) * esc_
     else:
-        iw, ih = Image.open(arq).size
+        try:
+            with Image.open(arq) as im:
+                iw, ih = im.size
+        except Image.UnidentifiedImageError:
+            raise ErroFicha(f"tela.arquivo: {tela['arquivo']} não é imagem (PNG, JPG, WEBP) nem vídeo (MP4, MOV, WEBM)") from None
         w = 940
         h = w * ih / iw
         if h > 860:
@@ -227,18 +277,16 @@ JS_CHECAR = """() => {
 
 
 def gerar(ficha_path, ficha, so_previa=False, quadros=None):
-    from playwright.sync_api import sync_playwright
+    comum.conferir_comuns(ficha)
+    ff_exe = None if so_previa else comum.ffmpeg()   # sem ffmpeg, para antes de abrir o navegador
     ficha_path = pathlib.Path(ficha_path).resolve()
-    saida = pathlib.Path(ficha.get("saida") or ficha_path.with_suffix(""))
-    if not saida.is_absolute():
-        saida = comum.ROOT / saida
+    saida = comum.caminho_saida(ficha.get("saida"), ficha_path)
     saida.parent.mkdir(parents=True, exist_ok=True)
     html_path = saida.with_suffix(".html")
 
     dados, tempos, ticks, textos = montar(ficha, ficha_path, html_path.parent)
     avisos = comum.conferir_texto(textos, ficha.get("regras_aceitas") or ())
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(str(pathlib.Path(__file__).parent / "modelos")), autoescape=False)
-    html_path.write_text(env.get_template("reel_mesa.html.j2").render(**dados), encoding="utf-8")
 
     total = tempos["total"]
     momentos = quadros or [0.6, tempos["pecas"] + 0.9, (tempos["pecas"] + tempos["tela"]) / 2 + 0.6,
@@ -249,45 +297,62 @@ def gerar(ficha_path, ficha, so_previa=False, quadros=None):
                        | {round(s["pill"]["t_in"] + 0.5, 2) for s in dados["slots"] if s["pill"]}
                        | {round(s["pill"]["t_out"] - 0.1, 2) for s in dados["slots"] if s["pill"]})
     problemas = []
-    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gerador-"))
-    with sync_playwright() as p:
+    mp4 = None
+    parcial = saida.parent / (saida.name + ".tmp.mp4")
+    with tempfile.TemporaryDirectory(prefix="gerador-", ignore_cleanup_errors=True) as tmp_, comum.abrir_playwright() as p:
+        tmp = pathlib.Path(tmp_)
         br, pg = comum.abrir(p, 1080, 1920)
-        pg.goto(html_path.as_uri())
-        pg.wait_for_load_state("networkidle")
-        pg.evaluate("document.fonts.ready")
-        pg.evaluate("window.ready()")
-        faltam = pg.evaluate(comum.JS_IMAGENS)
-        problemas += [f"arquivo não carregou: {f}" for f in faltam]
-        problemas += [f"fonte não instalada: {f}" for f in pg.evaluate(comum.JS_FONTES, ["Inter", "Gelasio"])]
-        for t in checar_em:
-            pg.evaluate(f"seek({t})")
-            problemas += [f"{t:.2f}s: {x}" for x in pg.evaluate(JS_CHECAR)]
-        imgs = []
-        for t in momentos:
-            pg.evaluate(f"seek({t})")
-            f = tmp / f"q{t:05.2f}.jpg"
-            pg.screenshot(path=str(f), type="jpeg", quality=80)
-            imgs.append(f)
-        previa = comum.folha_previa(imgs, saida.parent / (saida.name + "-previa.jpg"), 260, [f"{t:.1f}s" for t in momentos])
+        try:
+            dados["fontes"] = comum.css_fontes(pg, lambda f: comum.rel_de(html_path.parent, f))
+            html_path.write_text(env.get_template("reel_mesa.html.j2").render(**dados), encoding="utf-8")
+            pg.goto(html_path.as_uri())
+            pg.wait_for_load_state("networkidle")
+            pg.evaluate("document.fonts.ready")
+            pg.evaluate("window.ready()")
+            faltam = pg.evaluate(comum.JS_IMAGENS)
+            problemas += [f"arquivo não carregou: {f}" for f in faltam]
+            problemas += [f"fonte não instalada: {f}" for f in pg.evaluate(comum.JS_FONTES, ["Inter", "Gelasio"])]
+            for t in checar_em:
+                pg.evaluate(f"seek({t})")
+                problemas += [f"{t:.2f}s: {x}" for x in pg.evaluate(JS_CHECAR)]
+            imgs = []
+            for t in momentos:
+                pg.evaluate(f"seek({t})")
+                f = tmp / f"q{t:05.2f}.jpg"
+                pg.screenshot(path=str(f), type="jpeg", quality=80)
+                imgs.append(f)
+            previa = comum.folha_previa(imgs, saida.parent / (saida.name + "-previa.jpg"), 260, [f"{t:.1f}s" for t in momentos])
 
-        mp4 = None
-        if not so_previa:
-            video_tmp = tmp / "video.mp4"
-            ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
-                                   "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(video_tmp)], stdin=subprocess.PIPE)
-            for i in range(int(round(total * FPS))):
-                pg.evaluate(f"seek({i / FPS})")
-                ff.stdin.write(pg.screenshot(type="jpeg", quality=92))
-            ff.stdin.close()
-            if ff.wait() != 0:
-                raise RuntimeError("ffmpeg falhou ao montar o vídeo")
-            audio = tmp / "trilha.wav"
-            subprocess.run([sys.executable, str(comum.ROOT / "scripts" / "make_audio.py"), str(audio), str(total),
-                            ",".join(f"{x:.2f}" for x in sorted(ticks))], check=True, stdout=subprocess.DEVNULL)
-            mp4 = saida.with_suffix(".mp4")
-            parcial = saida.parent / (saida.name + ".tmp.mp4")
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video_tmp), "-i", str(audio), "-map", "0:v", "-map", "1:a",
-                            "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(parcial)], check=True)
-            parcial.replace(mp4)
-        br.close()
+            if not so_previa:
+                video_tmp = tmp / "video.mp4"
+                ff = subprocess.Popen([ff_exe, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
+                                       "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(video_tmp)], stdin=subprocess.PIPE)
+                try:
+                    for i in range(int(round(total * FPS))):
+                        pg.evaluate(f"seek({i / FPS})")
+                        ff.stdin.write(pg.screenshot(type="jpeg", quality=92))
+                except OSError:
+                    pass  # o ffmpeg parou de ler (no Windows vem como OSError, não BrokenPipeError): o código dele diz o motivo
+                finally:
+                    try:
+                        ff.stdin.close()
+                    except OSError:
+                        pass
+                    ff.wait()
+                if ff.returncode != 0:
+                    raise comum.ErroAmbiente(f"ffmpeg falhou ao montar o vídeo (código {ff.returncode}; mensagem dele acima)")
+                audio = tmp / "trilha.wav"
+                r = subprocess.run([sys.executable, str(comum.ROOT / "scripts" / "make_audio.py"), str(audio), str(total),
+                                    ",".join(f"{x:.2f}" for x in sorted(ticks))], stdout=subprocess.DEVNULL)
+                if r.returncode != 0:
+                    raise comum.ErroAmbiente(f"scripts/make_audio.py falhou ao gerar a trilha (código {r.returncode}; mensagem dele acima)")
+                r = subprocess.run([ff_exe, "-y", "-loglevel", "error", "-i", str(video_tmp), "-i", str(audio), "-map", "0:v", "-map", "1:a",
+                                    "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(parcial)])
+                if r.returncode != 0:
+                    raise comum.ErroAmbiente(f"ffmpeg falhou ao juntar o vídeo e a trilha (código {r.returncode}; mensagem dele acima)")
+                mp4 = saida.with_suffix(".mp4")
+                parcial.replace(mp4)
+        finally:
+            br.close()
+            parcial.unlink(missing_ok=True)  # sobra de uma junção que falhou
     return {"html": html_path, "mp4": mp4, "previa": previa, "duracao": total, "problemas": problemas, "avisos": avisos}
