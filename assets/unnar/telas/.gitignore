@@ -1,0 +1,4 @@
+# Pastas temporárias do scripts/capturar-unnar/capturar.mjs durante a troca do conjunto. Só sobram se o
+# processo morrer no meio da troca; podem ser apagadas.
+*.novo-*/
+*.velho-*/

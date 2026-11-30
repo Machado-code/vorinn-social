@@ -7,11 +7,21 @@ economiza tokens e mantém tudo igual entre as semanas.
 ```bash
 python3 -m gerador <ficha.yaml> --previa   # só a prévia e as checagens (segundos)
 python3 -m gerador <ficha.yaml>            # peça final (Reel de 15 s: cerca de 2 min)
+python3 -m gerador <ficha.yaml> --saida /tmp/teste/reel   # grava em outro lugar, sem mexer na peça aprovada
 ```
 
-Requisitos: Python 3 com `pyyaml`, `jinja2`, `playwright`, `Pillow` e `numpy`; Google
-Chrome (`CHROME_PATH`, padrão `/usr/bin/google-chrome`); `ffmpeg`. Fontes Inter e Gelasio
-instaladas no sistema (a Sora vem de `assets/fonts`).
+Rode na raiz do repositório. No Windows, `python` (ou `py`) no lugar de `python3`.
+
+Requisitos:
+- Python 3.10 ou mais novo: `pip install -r gerador/requirements.txt` (de preferência num
+  ambiente virtual fora do repositório; o arquivo traz as versões testadas).
+- Google Chrome. O gerador procura no lugar padrão do Linux (`/usr/bin/google-chrome`), do
+  macOS e do Windows (`Program Files`); em outro lugar, defina `CHROME_PATH`. Sem Chrome, ele
+  usa o Chromium do Playwright (`playwright install chromium`), que não toca o MP4 H.264 das
+  telas: o Reel com vídeo sai com `arquivo não carregou`.
+- `ffmpeg` (só na peça final de Reel): o do `PATH` ou o caminho em `FFMPEG`.
+- Fontes: Inter e Gelasio do sistema, se instaladas; se não, o gerador usa as de `assets/fonts`
+  (Inter 3.19 e Gelasio 1.008, licença OFL) e avisa no stderr. A Sora vem sempre de `assets/fonts`.
 
 ## Como usar para gastar pouco
 1. Escreva a ficha copiando um exemplo (`reels/2026-12/*.yaml` ou `gerador/exemplos/`).
@@ -21,7 +31,16 @@ instaladas no sistema (a Sora vem de `assets/fonts`).
 4. Corrija a ficha, não o HTML. Quando sair `OK`, rode sem `--previa`.
 
 A saída termina com `OK` (código 0) ou `REVISAR` (código 1). Ficha mal preenchida dá
-`ERRO NA FICHA` (código 2).
+`ERRO NA FICHA` (código 2). Falta de Chrome ou de ffmpeg dá `ERRO NO AMBIENTE` e outra falha
+dá `ERRO` (código 3): nesses dois casos a peça não foi gerada.
+
+`saida` (na ficha ou em `--saida`) é relativa à raiz do repositório. No Windows, `/tmp/...`
+vai para a pasta temporária do sistema. No carrossel, `saida` é uma pasta. No Reel, é o nome do
+arquivo **sem extensão**: `--saida /tmp/teste/reel` gera `reel.html`, `reel.mp4` e
+`reel-previa.jpg` em `/tmp/teste/` (uma barra no fim ou um ponto no nome mudam o resultado).
+
+Testes rápidos, sem navegador nem ffmpeg (na raiz do repositório):
+`python -B -m unittest discover -s gerador/testes`.
 
 ## Reels "Mesa de controle" (`tipo: reel-mesa`)
 
@@ -57,8 +76,11 @@ regras_aceitas: []             # nomes de regras aceitas de propósito (ver abai
 - Os tempos saem sozinhos: gancho de 2,4 a 3 s, 2 s por peça que cai, 2,3 s por frase da
   tela e 2,7 s de fechamento. A câmera, as etiquetas, as faíscas e a trilha seguem os tempos.
 - Para a série de quarta: as peças das semanas anteriores entram com `estado: encaixada`.
-- Corte padrão dos vídeos do portal: `[120, 330, 840, 1208]`, que esconde o cabeçalho com
-  a logo antiga. Se aparecer endereço, corte menos altura (como no Reel 3).
+- O vídeo pode ter qualquer tamanho (portal 1080x1920, painel 1920x1080): o gerador lê o
+  tamanho do MP4, e `corte` e `destaques` são em pixels do vídeo original. Sem `corte`, vale o
+  dos vídeos do portal, `[120, 330, 840, 1208]`, que esconde o cabeçalho deles (nas gravações
+  de 26/11, com a logo antiga); para outro tamanho, informe o `corte`. Se aparecer endereço,
+  corte menos altura (como no Reel 3).
 
 ## Carrosséis (`tipo: carrossel`)
 
@@ -90,7 +112,8 @@ Blocos de um slide, na ordem em que aparecem: `selo`, `titulo` (ou `h1`/`h2`), `
 **Cuidado com o YAML:** dentro de `{ }` a vírgula separa campos. Texto com vírgula ou com
 dois-pontos vai entre aspas.
 
-Saída: `01.png`, `02.png`... + `legenda.md` + `previa.jpg` na pasta `saida`.
+Saída: `01.png`, `02.png`... + `legenda.md` + `previa.jpg` na pasta `saida`. Com `--previa`,
+só a `previa.jpg` (os slides vão para uma pasta temporária).
 
 ## Checagens automáticas
 - **Layout:** legenda em mais de 2 linhas ou abaixo da área segura; etiqueta ou tela real
