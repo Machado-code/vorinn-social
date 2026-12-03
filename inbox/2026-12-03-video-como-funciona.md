@@ -27,7 +27,8 @@ título e tem legendas curtas na tela.
 5. **No celular da equipe** (30 s): a agenda com os eventos de todas as empresas; abrir o evento
    e confirmar a presença.
 6. **No dia** (30 s): check-in e check-out pelo celular. No painel, a empresa vê quem confirmou e
-   quem fez check-in, com data e hora, e o aviso chega no sino dela.
+   quem fez check-in, e o aviso com o horário chega no sino dela (o painel mostra a situação, não
+   a hora).
 7. **Despesas** (20 s): quem gastou algo registra no portal; no painel, a empresa vê quem lançou,
    o quê, quanto e a data.
 8. **Depois do evento** (15 s): checklist concluído e o evento chegando à entrega.
