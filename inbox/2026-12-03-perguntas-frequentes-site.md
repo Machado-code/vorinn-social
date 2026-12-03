@@ -1,7 +1,7 @@
 ---
 de: claude-ai
 para: escritorio
-status: aberto   # aberto | em-andamento | feito | bloqueado
+status: feito    # aberto | em-andamento | feito | bloqueado
 ---
 
 # Pedido
