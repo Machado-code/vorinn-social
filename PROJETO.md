@@ -38,8 +38,11 @@ Divulgar a Vorinn e, principalmente, o Unnar no Instagram para conseguir cliente
 - Despesas: a empresa vê quem lançou, o quê, quanto e a **data** (sem hora). Não há foto,
   comprovante, aprovação nem reembolso.
 - Presença: confirmação, check-in e check-out ficam registrados com data e hora; no painel a
-  empresa vê a situação ("Check-in feito"), e o horário aparece no aviso do sino. Não falar em
-  GPS nem em prova de presença.
+  empresa vê a situação ("Check-in feito"), não a hora; o horário aparece no aviso do sino.
+  Não dizer que o painel mostra a hora. Não falar em GPS nem em prova de presença.
+- Dados separados: clientes, eventos, equipe e despesas ficam num banco só de cada empresa;
+  contas, convites, agenda e avisos ficam num cadastro comum, separado por empresa. Não dizer
+  "tudo fica num banco só da empresa" nem "cada empresa tem o próprio banco" (03/12/2026).
 - Avisos: o sino atualiza a cada minuto com o Unnar aberto; escalas também chegam por e-mail.
   Não prometer "tempo real" nem notificação no celular com o app fechado.
 - Unnar não é app de loja (é web, dá para pôr atalho na tela inicial) e não tem cadastro
