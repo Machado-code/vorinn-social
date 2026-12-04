@@ -40,6 +40,8 @@ Divulgar a Vorinn e, principalmente, o Unnar no Instagram para conseguir cliente
 - Presença: confirmação, check-in e check-out ficam registrados com data e hora; no painel a
   empresa vê a situação ("Check-in feito"), não a hora; o horário aparece no aviso do sino.
   Não dizer que o painel mostra a hora. Não falar em GPS nem em prova de presença.
+  O aviso no sino da empresa está confirmado para o check-in; para o check-out, não (04/12/2026):
+  não dizer que o check-out avisa a empresa.
 - Dados separados: clientes, eventos, equipe e despesas ficam num banco só de cada empresa;
   contas, convites, agenda e avisos ficam num cadastro comum, separado por empresa. Não dizer
   "tudo fica num banco só da empresa" nem "cada empresa tem o próprio banco" (03/12/2026).
