@@ -182,6 +182,7 @@ class Regras(unittest.TestCase):
         "notificacao": "notificação no celular", "app-de-loja": "baixe o app", "teste-gratis": "teste grátis por 7 dias",
         "orcamento": "gerar o orçamento", "gravacao": "veja a gravação", "endereco": "na Rua Augusta",
         "gancho-proibido": "comente QUERO que eu mando",
+        "banco-proprio": "cada empresa tem o próprio banco de dados",
     }
 
     def test_cada_regra_pega_a_frase_ruim(self):

@@ -10,9 +10,14 @@ Alcance = pessoas únicas que viram o post. Valores do Buffer, que atualiza uma 
 
 | Data (BRT) | Formato | Tema | Alcance | Salvamentos | Compart. | Comentários | Outros |
 |---|---|---|---|---|---|---|---|
-| 27/11 18:30 | Carrossel, 4 slides | 01 Prazer, Vorinn | 7 | 0 | 0 | 0 | 13 views, 1 curtida |
-| 27/11 18:45 | Carrossel, 5 slides | 02 Conheça o Unnar | 4 | 0 | 0 | 0 | 10 views, 1 curtida |
-| 27/11 19:00 | Reel, 28,5 s (tela real) | Reel 1 Quem já confirmou? | 13 | 0 | 0 | 0 | 18 views, 1 curtida, 9,6 s assistidos em média |
+| 27/11 18:30 | Carrossel, 4 slides | 01 Prazer, Vorinn | 8 | 0 | 0 | 0 | 18 views, 2 curtidas |
+| 27/11 18:45 | Carrossel, 5 slides | 02 Conheça o Unnar | 9 | 0 | 0 | 0 | 17 views, 2 curtidas |
+| 27/11 19:00 | Reel, 28,5 s (tela real) | Reel 1 Quem já confirmou? | 16 | 0 | 0 | 0 | 24 views, 2 curtidas, 8,9 s assistidos em média |
+| 30/11 19:00 | Carrossel, 4 slides | 04 Do orçamento à entrega | 9 | 0 | 0 | 0 | 17 views, 1 curtida |
+| 02/12 19:00 | Reel, 15,9 s (Mesa de controle) | Reel 2 Visão geral: as 4 peças | 10 | 0 | 0 | 0 | 16 views, 1 curtida, 6,6 s assistidos em média |
+| 04/12 19:00 | Carrossel, 4 slides | 06 Freelancer: agenda única | 90 | 0 | 2 | 1 | 157 views, 3 curtidas, 2 seguidores novos |
+
+Números de 06/12 16:40 (BRT); as linhas de 27/11 foram atualizadas com os valores do dia.
 
 ## Semanas
 
@@ -21,3 +26,13 @@ Alcance = pessoas únicas que viram o post. Valores do Buffer, que atualiza uma 
   salvamento, compartilhamento ou comentário; nenhum seguidor novo atribuído aos posts.
 - O Reel teve o maior alcance (13) e segurou em média 9,6 s dos 28,5 s.
 - Só descrição: é a primeira semana e o perfil acabou de abrir.
+
+### Semana de 30/11 (lida em 06/12, dados de 06/12 16:40)
+- 3 posts (04, Reel 2 e 06). Alcance somado 109; 5 curtidas; 2 compartilhamentos; 1 comentário;
+  2 seguidores novos; nenhum salvamento.
+- O carrossel 06 (freelancer) teve alcance 90, os 2 compartilhamentos, o comentário e os 2
+  seguidores. É o único post até aqui que pede para mandar o post a alguém.
+- O Reel 2 (15,9 s) segurou 6,6 s em média; o Reel 1 (28,5 s), 8,9 s.
+- Acumulado em 31 dias: 6 posts, alcance somado 142, 11 curtidas, 2 compartilhamentos,
+  1 comentário, 0 salvamentos, 2 seguidores.
+- Só descrição: são 2 semanas de dados (conclusão a partir de 4 a 6).

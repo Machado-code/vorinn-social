@@ -7,11 +7,13 @@ A tarefa de domingo ("Semana da Vorinn no Buffer") lê esta fila, produz o que e
 Formato e regras: `reels/modelos/mesa-de-controle.md`. Cada episódio é uma ficha do gerador
 (`gerador/README.md`); as peças das semanas anteriores entram com `estado: encaixada`. Um recurso por semana, sempre o
 mesmo console; o episódio começa com os cartuchos anteriores já encaixados.
+Telas novas (logo nova): prefira `assets/unnar/telas/2026-11-30/`; o `manifesto.yaml` diz os cortes,
+os momentos e quais arquivos têm aviso `gps` (não usar).
 
 | Quarta | Reel | Peça | Telas reais (assets/unnar/gravacoes) | Status |
 |---|---|---|---|---|
-| 02/12 | Reel 2 | Visão geral: as 4 peças | `painel-08-despesas-recorte-*` | agendado no Buffer para qua 02/12 19:00 (aprovado em 29/11), refeito pela ficha com o aviso completo |
-| 09/12 | Reel 3 | 1 · Escala | `portal-05-aviso-de-escala-no-sino` | pronto pela ficha (`reels/2026-12/reel-03-escala.yaml` e `.mp4`, refeito em 29/11 com o aviso completo), aguarda "aprovo" |
+| 02/12 | Reel 2 | Visão geral: as 4 peças | `painel-08-despesas-recorte-*` | publicado em 02/12 |
+| 09/12 | Reel 3 | 1 · Escala | `portal-05-aviso-de-escala-no-sino` | pronto pela ficha (`reels/2026-12/reel-03-escala.yaml` e `.mp4`, 12,1 s); rascunho no Buffer para qua 09/12 19:00 desde 06/12, aguarda "aprovo" |
 | 16/12 | Reel 4 | 2 · Confirmação | `portal-02-confirmar-presenca`, `painel-08-presenca-no-painel` | a fazer |
 | 23/12 | Reel 5 | 3 · Check-in | `portal-03-check-in`, `painel-08-presenca-no-painel` | a fazer |
 | 30/12 | Reel 6 | 4 · Despesas | `portal-04-lancar-despesa`, `painel-08-despesas-no-painel` | a fazer |
@@ -54,20 +56,22 @@ assunto, pule para a próxima.
 |---|---|---|
 | 01 Prazer, Vorinn | 27/11 | publicado |
 | 02 Conheça o Unnar | 27/11 | publicado |
-| 04 Do orçamento à entrega | seg 30/11 | agendado |
-| 06 Freelancer: agenda única | sex 04/12 | agendado |
-| 07 Dados separados | seg 07/12 | agendado |
+| 04 Do orçamento à entrega | seg 30/11 | publicado |
+| 06 Freelancer: agenda única | sex 04/12 | publicado |
+| 07 Dados separados | seg 07/12 | agendado; arte 2 e legenda corrigidas em 06/12 ("próprio banco" saiu, regra de 03/12): a troca no Buffer aguarda "aprovo" |
 | 09 Despesas e avisos | sex 11/12 | agendado |
 | 08 IA para advocacia | seg 14/12 | agendado (saiu da qua 09/12, dia do Reel 3; fica antes do recesso forense de 20/12) |
 | 05 Automação | sex 18/12 | agendado (saiu da qua 02/12, dia do Reel 2) |
 | 03 Quem já confirmou? | seg 04/01 | agendado (saiu de 14/12: repetia o gancho do Reel 1 e caía na semana do Reel 4, Confirmação; também evita as semanas dos Reels 5, Check-in, e 6, Despesas) |
 
 Dias de carrossel ainda sem post: seg 21/12, sex 25/12, seg 28/12 e sex 01/01 (os carrosséis
-novos começam aí; 25/12 e 01/01 são feriados, então pergunte ao Matheus se quer post nesses dias).
-Agenda das quartas: 02/12 Reel 2 (agendado), 09/12 Reel 3, 16/12 Reel 4, 23/12 Reel 5,
+novos começam aí). Feriados: o Matheus aprovou em 30/11 post em 25/12 e 01/01, com tema leve e
+ligado à data, sem venda pesada (ex.: em 01/01, organizar a temporada de eventos de 2027). Em
+outros feriados, perguntar antes.
+Agenda das quartas: 02/12 Reel 2 (publicado), 09/12 Reel 3 (rascunho), 16/12 Reel 4, 23/12 Reel 5,
 30/12 Reel 6, 06/01 Reel 7.
 
-### Temas ainda não usados (usar com as telas de `assets/unnar/gravacoes/` e conferir cada frase no `PROJETO.md`)
+### Temas ainda não usados (usar com as telas de `assets/unnar/telas/2026-11-30/`, ou de `assets/unnar/gravacoes/` se faltar, e conferir cada frase no `PROJETO.md`)
 - Ficha do cliente: contatos, origem do contato, anotações datadas e histórico de eventos.
 - Convite da equipe por e-mail, com o papel de cada um.
 - Agenda de várias empresas no portal, vista pelo lado da empresa que contrata freelancer.

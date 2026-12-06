@@ -263,8 +263,8 @@ Conhece uma empresa que ainda escala a equipe pelo grupo do WhatsApp? Mande este
   '''<div class="eyebrow">Segurança</div>
   <h1 class="mt32">Os dados da sua empresa são <em>só da sua empresa</em>.</h1>''',
 
-  '''<h2>No Unnar, <em>cada empresa tem o próprio banco de dados</em>.</h2>
-  <p class="lead mt40">Uma empresa não acessa os dados de outra. Seus clientes, valores e equipe ficam separados.</p>
+  '''<h2>No Unnar, <em>os dados de cada empresa ficam separados</em>.</h2>
+  <p class="lead mt40">Clientes, eventos, equipe e despesas ficam num banco de dados só da sua empresa. Uma empresa não acessa os dados de outra.</p>
   <div class="list mt48">
    <div class="item"><div class="num">i.</div><div><h3>Funciona no navegador</h3><p>No computador e no celular.</p></div></div>
    <div class="item"><div class="num">ii.</div><div><h3>Tema claro ou escuro</h3><p>Do jeito que for melhor para ler.</p></div></div>
@@ -275,7 +275,7 @@ Conhece uma empresa que ainda escala a equipe pelo grupo do WhatsApp? Mande este
  ],
  "caption": """Lista de clientes, valores de pacote, cachê da equipe: são dados que você não quer misturados com os de ninguém.
 
-No Unnar, cada empresa tem o próprio banco de dados. Uma empresa não acessa os dados de outra, nem quando o mesmo profissional trabalha para as duas.
+No Unnar, clientes, eventos, equipe e despesas de cada empresa ficam num banco de dados só dela. Uma empresa não acessa os dados de outra, nem quando o mesmo profissional trabalha para as duas.
 
 E funciona no navegador, no computador e no celular, com tema claro ou escuro.
 
