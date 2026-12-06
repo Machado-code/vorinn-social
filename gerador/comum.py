@@ -152,6 +152,7 @@ REGRAS = [
     ("gravacao", r"grava[çc][ãa]o", "dizer 'tela real', não 'gravação'"),
     ("endereco", r"\brua \w|\bav\. |\bavenida\b|\bcep\b", "não mostrar nem citar endereços"),
     ("gancho-proibido", r"pedi pra ia|comente \w+ que eu|comenta \w+ que eu", "gancho de IA ou pedido de comentário com palavra-chave estão fora"),
+    ("banco-proprio", r"pr[óo]prio banco|tudo fica num banco", "não dizer 'cada empresa tem o próprio banco' nem 'tudo fica num banco só da empresa': clientes, eventos, equipe e despesas ficam num banco só de cada empresa (03/12/2026)"),
 ]
 
 

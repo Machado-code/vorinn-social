@@ -123,7 +123,7 @@ só a `previa.jpg` (os slides vão para uma pasta temporária).
   propósito, ponha o nome em `regras_aceitas`:
   `tempo-real`, `gps`, `prova-presenca`, `comprovante`, `reembolso`, `aprovacao-despesa`,
   `notificacao`, `app-de-loja`, `teste-gratis`, `orcamento`, `gravacao`, `endereco`,
-  `gancho-proibido`. Se o PROJETO.md mudar, atualize a lista em `gerador/comum.py`.
+  `gancho-proibido`, `banco-proprio`. Se o PROJETO.md mudar, atualize a lista em `gerador/comum.py`.
 
 As checagens não substituem o olho: a prévia ainda é conferida antes de pedir o "aprovo".
 
