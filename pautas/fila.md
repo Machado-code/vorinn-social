@@ -13,7 +13,7 @@ os momentos e quais arquivos têm aviso `gps` (não usar).
 | Quarta | Reel | Peça | Telas reais (assets/unnar/gravacoes) | Status |
 |---|---|---|---|---|
 | 02/12 | Reel 2 | Visão geral: as 4 peças | `painel-08-despesas-recorte-*` | publicado em 02/12 |
-| 09/12 | Reel 3 | 1 · Escala | `portal-05-aviso-de-escala-no-sino` | pronto pela ficha (`reels/2026-12/reel-03-escala.yaml` e `.mp4`, 12,1 s); rascunho no Buffer para qua 09/12 19:00 desde 06/12, aguarda "aprovo" |
+| 09/12 | Reel 3 | 1 · Escala | `portal-05-aviso-de-escala-no-sino` | pronto pela ficha (`reels/2026-12/reel-03-escala.yaml` e `.mp4`, 12,1 s); agendado no Buffer para qua 09/12 19:00 (aprovado em 06/12) |
 | 16/12 | Reel 4 | 2 · Confirmação | `portal-02-confirmar-presenca`, `painel-08-presenca-no-painel` | a fazer |
 | 23/12 | Reel 5 | 3 · Check-in | `portal-03-check-in`, `painel-08-presenca-no-painel` | a fazer |
 | 30/12 | Reel 6 | 4 · Despesas | `portal-04-lancar-despesa`, `painel-08-despesas-no-painel` | a fazer |
@@ -58,7 +58,7 @@ assunto, pule para a próxima.
 | 02 Conheça o Unnar | 27/11 | publicado |
 | 04 Do orçamento à entrega | seg 30/11 | publicado |
 | 06 Freelancer: agenda única | sex 04/12 | publicado |
-| 07 Dados separados | seg 07/12 | agendado; arte 2 e legenda corrigidas em 06/12 ("próprio banco" saiu, regra de 03/12): a troca no Buffer aguarda "aprovo" |
+| 07 Dados separados | seg 07/12 | agendado; arte 2 e legenda corrigidas em 06/12 ("próprio banco" saiu, regra de 03/12) e trocadas no Buffer depois do aprovo |
 | 09 Despesas e avisos | sex 11/12 | agendado |
 | 08 IA para advocacia | seg 14/12 | agendado (saiu da qua 09/12, dia do Reel 3; fica antes do recesso forense de 20/12) |
 | 05 Automação | sex 18/12 | agendado (saiu da qua 02/12, dia do Reel 2) |
@@ -68,7 +68,7 @@ Dias de carrossel ainda sem post: seg 21/12, sex 25/12, seg 28/12 e sex 01/01 (o
 novos começam aí). Feriados: o Matheus aprovou em 30/11 post em 25/12 e 01/01, com tema leve e
 ligado à data, sem venda pesada (ex.: em 01/01, organizar a temporada de eventos de 2027). Em
 outros feriados, perguntar antes.
-Agenda das quartas: 02/12 Reel 2 (publicado), 09/12 Reel 3 (rascunho), 16/12 Reel 4, 23/12 Reel 5,
+Agenda das quartas: 02/12 Reel 2 (publicado), 09/12 Reel 3 (agendado), 16/12 Reel 4, 23/12 Reel 5,
 30/12 Reel 6, 06/01 Reel 7.
 
 ### Temas ainda não usados (usar com as telas de `assets/unnar/telas/2026-11-30/`, ou de `assets/unnar/gravacoes/` se faltar, e conferir cada frase no `PROJETO.md`)
