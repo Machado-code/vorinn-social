@@ -10,14 +10,18 @@ Alcance = pessoas únicas que viram o post. Valores do Buffer, que atualiza uma 
 
 | Data (BRT) | Formato | Tema | Alcance | Salvamentos | Compart. | Comentários | Outros |
 |---|---|---|---|---|---|---|---|
-| 27/11 18:30 | Carrossel, 4 slides | 01 Prazer, Vorinn | 8 | 0 | 0 | 0 | 18 views, 2 curtidas |
-| 27/11 18:45 | Carrossel, 5 slides | 02 Conheça o Unnar | 9 | 0 | 0 | 0 | 17 views, 2 curtidas |
-| 27/11 19:00 | Reel, 28,5 s (tela real) | Reel 1 Quem já confirmou? | 16 | 0 | 0 | 0 | 24 views, 2 curtidas, 8,9 s assistidos em média |
-| 30/11 19:00 | Carrossel, 4 slides | 04 Do orçamento à entrega | 9 | 0 | 0 | 0 | 17 views, 1 curtida |
-| 02/12 19:00 | Reel, 15,9 s (Mesa de controle) | Reel 2 Visão geral: as 4 peças | 10 | 0 | 0 | 0 | 16 views, 1 curtida, 6,6 s assistidos em média |
-| 04/12 19:00 | Carrossel, 4 slides | 06 Freelancer: agenda única | 90 | 0 | 2 | 1 | 157 views, 3 curtidas, 2 seguidores novos |
+| 27/11 18:30 | Carrossel, 4 slides | 01 Prazer, Vorinn | 64 | 0 | 1 | 0 | 94 views, 3 curtidas |
+| 27/11 18:45 | Carrossel, 5 slides | 02 Conheça o Unnar | 12 | 0 | 0 | 0 | 29 views, 3 curtidas |
+| 27/11 19:00 | Reel, 28,5 s (tela real) | Reel 1 Quem já confirmou? | 17 | 0 | 0 | 0 | 24 views, 2 curtidas, 8,4 s assistidos em média |
+| 30/11 19:00 | Carrossel, 4 slides | 04 Do orçamento à entrega | 11 | 0 | 0 | 0 | 24 views, 2 curtidas |
+| 02/12 19:00 | Reel, 15,9 s (Mesa de controle) | Reel 2 Visão geral: as 4 peças | 67 | 0 | 1 | 0 | 87 views, 1 curtida, 2,9 s assistidos em média |
+| 04/12 19:00 | Carrossel, 4 slides | 06 Freelancer: agenda única | 91 | 0 | 2 | 1 | 165 views, 3 curtidas, 2 seguidores novos |
+| 07/12 19:00 | Carrossel, 3 slides | 07 Dados separados | 69 | 0 | 1 | 0 | 104 views, 2 curtidas |
+| 09/12 18:02 | Story (publicado direto no Instagram, fora do Buffer) | — | 5 | — | — | 0 | 5 views |
+| 09/12 19:00 | Reel, 12,1 s (Mesa de controle) | Reel 3 Escala | 5 | 0 | 0 | 0 | 9 views, 1 curtida, 5,7 s assistidos em média |
+| 11/12 19:00 | Carrossel, 3 slides | 09 Despesas e avisos | 50 | 0 | 1 | 0 | 76 views, 2 curtidas |
 
-Números de 06/12 16:40 (BRT); as linhas de 27/11 foram atualizadas com os valores do dia.
+Números de 13/12 16:53 (BRT); as linhas anteriores foram atualizadas com os valores do dia.
 
 ## Semanas
 
@@ -36,3 +40,14 @@ Números de 06/12 16:40 (BRT); as linhas de 27/11 foram atualizadas com os valor
 - Acumulado em 31 dias: 6 posts, alcance somado 142, 11 curtidas, 2 compartilhamentos,
   1 comentário, 0 salvamentos, 2 seguidores.
 - Só descrição: são 2 semanas de dados (conclusão a partir de 4 a 6).
+
+### Semana de 07/12 (lida em 13/12, dados de 13/12 16:53)
+- 3 posts (07, Reel 3 e 09) e 1 story publicado direto no Instagram (fora do Buffer). Alcance
+  somado dos 3 posts 124; 5 curtidas; 2 compartilhamentos; nenhum comentário, salvamento ou
+  seguidor novo.
+- O Reel 3 (12,1 s) teve o menor alcance até aqui (5) e segurou em média 5,7 s.
+- Posts antigos seguiram crescendo: o 01 foi de 8 para 64 de alcance e o Reel 2, de 10 para 67;
+  com mais gente, a média assistida do Reel 2 caiu de 6,6 s para 2,9 s.
+- Acumulado em 31 dias: 9 posts, alcance somado 386, 19 curtidas, 6 compartilhamentos,
+  1 comentário, 0 salvamentos, 2 seguidores.
+- Só descrição: são 3 semanas de dados (conclusão a partir de 4 a 6).
