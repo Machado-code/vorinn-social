@@ -1,0 +1,27 @@
+# Reel 4 da série "Mesa de controle": peça 2, Confirmação. Quarta 16/12.
+# Tela: recorte da equipe em assets/unnar/telas/2026-11-30/painel-presenca.png (x 592, y 823, 1469x741),
+# sem a barra lateral e sem a coluna do resumo (local do evento).
+tipo: reel-mesa
+gancho: "Quem já *confirmou*?"
+pecas:
+  - {nome: Escala, icone: calendario, estado: encaixada}
+  - {nome: Confirmação, icone: confirmado, frase: "cada um confirma pelo *portal*"}
+  - {nome: Check-in, icone: checkin, estado: vazia}
+  - {nome: Despesas, icone: despesa, estado: vazia}
+tela:
+  arquivo: assets/unnar/recortes/2026-11-30/painel-presenca-equipe.png
+  frases: ["e você vê no *painel*", "e quem ainda *falta*"]
+  destaques:              # em pixels do recorte
+    - {x: 74, y: 532, w: 1321, h: 135, raio: 24, aos: 0.6}    # Diego Rocha · Confirmado
+    - {x: 74, y: 222, w: 1321, h: 135, raio: 24, aos: 2.3}    # Beatriz Alves · Aguardando confirmação
+legenda: |
+  Quem já confirmou? Se a resposta depende de rolar o grupo do WhatsApp na véspera, a
+  conferência vira cobrança.
+
+  No Unnar, cada pessoa da equipe confirma presença pelo portal, no celular. No painel do
+  evento, você vê quem está "Confirmado" e quem ainda está "Aguardando confirmação".
+
+  Quer ver isso no seu próximo evento? Me chama no WhatsApp pelo link da bio.
+
+  #cerimonialista #fotografiadeeventos #produtoradeeventos #gestaodeeventos
+regras_aceitas: []
