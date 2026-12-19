@@ -1,0 +1,41 @@
+# Post de planos do Unnar (pedido do escritório de 19/12/2026; decisão do Matheus em 19/12:
+# só o menor preço, "a partir de", e a tabela completa no WhatsApp).
+tipo: carrossel
+marca: u
+saida: posts/2026-12/planos-unnar
+slides:
+  - selo: Para empresas de eventos e fotografia
+    titulo: "Quanto custa\no *Unnar*?"
+    texto: "A partir de **R$ 59 por mês**."
+    tela: {arquivo: assets/capturas-do-site/unnar-painel-conteudo.png, formato: capa}
+  - selo: Planos
+    titulo: O mesmo sistema *em todos os planos*.
+    cartoes:
+      - {selo: Essencial, titulo: "Até 15 pessoas"}
+      - {selo: Profissional, titulo: "Até 40 pessoas"}
+      - {selo: Studio, titulo: "Até 100 pessoas"}
+    texto: Muda só quantas pessoas usam o sistema.
+  - selo: Em qualquer plano
+    titulo: O que *todos* entregam.
+    lista:
+      - {titulo: Clientes e eventos, texto: "Ficha do cliente, agenda, checklist e valor contratado."}
+      - {titulo: Equipe e escala, texto: "Escala por evento, com cachê e aviso de conflito."}
+      - {titulo: No celular da equipe, texto: "Confirmação de presença, check-in e check-out."}
+      - {titulo: Despesas por evento, texto: "A equipe lança e a empresa vê o total."}
+  - selo: Condição Fundador
+    titulo: A partir de *R$ 59 por mês*.
+    texto:
+      - "Por 12 meses, no Pix ou boleto. As vagas são limitadas."
+      - A tabela completa dos planos eu te mando no WhatsApp.
+    cta: {botao: Link do WhatsApp na bio}
+legenda: |
+  Quanto custa o Unnar?
+
+  São três planos com o mesmo sistema completo. Muda só quantas pessoas usam: até 15, até 40 ou até 100.
+
+  Na Condição Fundador, o Unnar sai a partir de R$ 59 por mês, por 12 meses, no Pix ou boleto. As vagas são limitadas.
+
+  Quer a tabela completa? Me chame no WhatsApp pelo link da bio.
+
+  #gestaodeeventos #empresadeeventos #fotografiadeeventos #cerimonialista
+regras_aceitas: []
