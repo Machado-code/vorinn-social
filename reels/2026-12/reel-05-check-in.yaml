@@ -16,12 +16,9 @@ tela:
     - {x: 102, y: 1002, w: 960, h: 176, raio: 24, aos: 0.6}    # etapa Check-in, 30/11/2026, 11:14
     - {x: 446, y: 67, w: 351, h: 65, raio: 32, aos: 2.3}      # situação "Check-in feito"
 legenda: |
-  Quem já chegou? No dia do evento, descobrir isso por mensagem e ligação toma o tempo que
-  devia ir para a montagem.
+  Quem já chegou? No dia do evento, descobrir isso por mensagem e ligação toma o tempo que devia ir para a montagem.
 
-  No Unnar, cada pessoa da equipe faz check-in pelo portal, no celular, e o registro fica com
-  data e hora. No painel do evento, você vê quem está com "Check-in feito", e o horário chega
-  no aviso do sino.
+  No Unnar, cada pessoa da equipe faz check-in pelo portal, no celular, e o registro fica com data e hora. No painel do evento, você vê quem está com "Check-in feito", e o horário chega no aviso do sino.
 
   Quer ver isso no seu próximo evento? Me chama no WhatsApp pelo link da bio.
 
