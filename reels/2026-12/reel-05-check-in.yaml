@@ -1,0 +1,29 @@
+# Reel 5 da série "Mesa de controle": peça 3, Check-in. Quarta 23/12.
+# Tela: recorte de assets/unnar/telas/2026-11-30/portal-check-in.png (x 0, y 110, 1170x1510), só o topo
+# com a situação e as etapas de "Sua presença" (sem as informações do evento). O vídeo do check-in e a tela
+# "antes" têm aviso gps no manifesto: não usados.
+tipo: reel-mesa
+gancho: "Quem já *chegou*?"
+pecas:
+  - {nome: Escala, icone: calendario, estado: encaixada}
+  - {nome: Confirmação, icone: confirmado, estado: encaixada}
+  - {nome: Check-in, icone: checkin, frase: "check-in pelo *portal*"}
+  - {nome: Despesas, icone: despesa, estado: vazia}
+tela:
+  arquivo: assets/unnar/recortes/2026-11-30/portal-check-in-presenca.png
+  frases: ["com data e *hora* registradas", "e a empresa vê o *check-in*"]
+  destaques:              # em pixels do recorte
+    - {x: 102, y: 1002, w: 960, h: 176, raio: 24, aos: 0.6}    # etapa Check-in, 30/11/2026, 11:14
+    - {x: 446, y: 67, w: 351, h: 65, raio: 32, aos: 2.3}      # situação "Check-in feito"
+legenda: |
+  Quem já chegou? No dia do evento, descobrir isso por mensagem e ligação toma o tempo que
+  devia ir para a montagem.
+
+  No Unnar, cada pessoa da equipe faz check-in pelo portal, no celular, e o registro fica com
+  data e hora. No painel do evento, você vê quem está com "Check-in feito", e o horário chega
+  no aviso do sino.
+
+  Quer ver isso no seu próximo evento? Me chama no WhatsApp pelo link da bio.
+
+  #cerimonialista #fotografiadeeventos #produtoradeeventos #gestaodeeventos
+regras_aceitas: []
