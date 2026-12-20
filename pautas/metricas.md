@@ -12,16 +12,19 @@ Alcance = pessoas únicas que viram o post. Valores do Buffer, que atualiza uma 
 |---|---|---|---|---|---|---|---|
 | 27/11 18:30 | Carrossel, 4 slides | 01 Prazer, Vorinn | 64 | 0 | 1 | 0 | 94 views, 3 curtidas |
 | 27/11 18:45 | Carrossel, 5 slides | 02 Conheça o Unnar | 12 | 0 | 0 | 0 | 29 views, 3 curtidas |
-| 27/11 19:00 | Reel, 28,5 s (tela real) | Reel 1 Quem já confirmou? | 17 | 0 | 0 | 0 | 24 views, 2 curtidas, 8,4 s assistidos em média |
+| 27/11 19:00 | Reel, 28,5 s (tela real) | Reel 1 Quem já confirmou? | 17 | 0 | 0 | 0 | 24 views, 2 curtidas, 8,3 s assistidos em média |
 | 30/11 19:00 | Carrossel, 4 slides | 04 Do orçamento à entrega | 11 | 0 | 0 | 0 | 24 views, 2 curtidas |
-| 02/12 19:00 | Reel, 15,9 s (Mesa de controle) | Reel 2 Visão geral: as 4 peças | 67 | 0 | 1 | 0 | 87 views, 1 curtida, 2,9 s assistidos em média |
+| 02/12 19:00 | Reel, 15,9 s (Mesa de controle) | Reel 2 Visão geral: as 4 peças | 67 | 0 | 1 | 0 | 88 views, 1 curtida, 2,9 s assistidos em média |
 | 04/12 19:00 | Carrossel, 4 slides | 06 Freelancer: agenda única | 91 | 0 | 2 | 1 | 165 views, 3 curtidas, 2 seguidores novos |
 | 07/12 19:00 | Carrossel, 3 slides | 07 Dados separados | 69 | 0 | 1 | 0 | 104 views, 2 curtidas |
 | 09/12 18:02 | Story (publicado direto no Instagram, fora do Buffer) | — | 5 | — | — | 0 | 5 views |
-| 09/12 19:00 | Reel, 12,1 s (Mesa de controle) | Reel 3 Escala | 5 | 0 | 0 | 0 | 9 views, 1 curtida, 5,7 s assistidos em média |
-| 11/12 19:00 | Carrossel, 3 slides | 09 Despesas e avisos | 50 | 0 | 1 | 0 | 76 views, 2 curtidas |
+| 09/12 19:00 | Reel, 12,1 s (Mesa de controle) | Reel 3 Escala | 6 | 0 | 0 | 0 | 9 views, 1 curtida, 5,9 s assistidos em média |
+| 11/12 19:00 | Carrossel, 3 slides | 09 Despesas e avisos | 50 | 0 | 1 | 0 | 79 views, 2 curtidas |
+| 14/12 19:00 | Carrossel, 3 slides | 08 IA para advocacia | 47 | 0 | 1 | 0 | 75 views, 2 curtidas |
+| 16/12 19:00 | Reel, 12,0 s (Mesa de controle) | Reel 4 Confirmação | 34 | 0 | 1 | 0 | 36 views, 1 curtida, 4,0 s assistidos em média |
+| 18/12 19:00 | Carrossel, 3 slides | 05 Automação | 4 | 0 | 0 | 0 | 15 views, 1 curtida |
 
-Números de 13/12 16:53 (BRT); as linhas anteriores foram atualizadas com os valores do dia.
+Números de 20/12 17:07 (BRT); as linhas anteriores foram atualizadas com os valores do dia.
 
 ## Semanas
 
@@ -51,3 +54,15 @@ Números de 13/12 16:53 (BRT); as linhas anteriores foram atualizadas com os val
 - Acumulado em 31 dias: 9 posts, alcance somado 386, 19 curtidas, 6 compartilhamentos,
   1 comentário, 0 salvamentos, 2 seguidores.
 - Só descrição: são 3 semanas de dados (conclusão a partir de 4 a 6).
+
+### Semana de 14/12 (lida em 20/12, dados de 20/12 17:07)
+- 3 posts (08, Reel 4 e 05). Alcance somado 85; 4 curtidas; 2 compartilhamentos; nenhum
+  comentário, salvamento ou seguidor novo.
+- O Reel 4 (12,0 s) teve alcance 34, bem acima do Reel 3 (6), e segurou 4,0 s em média.
+- O 05 (Automação, sex 18/12) tinha alcance 4 com 2 dias no ar.
+- Acumulado em 31 dias: 12 posts, alcance somado 472, 23 curtidas, 8 compartilhamentos,
+  1 comentário, 0 salvamentos, 2 seguidores.
+- Checagem (`metricas.py`, 3,3 semanas, números ainda pequenos): melhor post é o 06 (Freelancer:
+  agenda única), com 3,3% de resultado; depois o Reel 4 (2,9%) e o 08 (2,1%).
+- **Variação da semana de 21/12, base 06 (Freelancer):** o carrossel de sex 25/12 (Natal, tema leve,
+  aprovado em 30/11) fala do fim de ano pelo lado do freelancer, com texto e arte novos.

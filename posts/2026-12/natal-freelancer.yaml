@@ -1,0 +1,36 @@
+# Carrossel de Natal, sex 25/12. Feriado aprovado em 30/11 (tema leve, ligado à data, sem venda pesada).
+# Variação da semana (checagem de 20/12, metricas.py): ângulo do post 06 (Freelancer: agenda única),
+# com texto e arte novos. Tela: o sino do portal com escalas de duas empresas (sem aviso no manifesto).
+tipo: carrossel
+marca: u
+saida: posts/2026-12/natal-freelancer
+slides:
+  - selo: Feliz Natal
+    titulo: "Dezembro é cheio de festas.\n*E alguém trabalha em todas elas.*"
+    texto: "Fotógrafo, filmmaker, assistente, equipe de apoio: este post é para você."
+  - selo: O fim de ano de quem trabalha com eventos
+    titulo: Uma semana, *três empresas*.
+    lista:
+      - {titulo: Quinta, texto: "Confraternização de fim de ano, pela produtora."}
+      - {titulo: Sábado, texto: "Casamento, pelo cerimonial."}
+      - {titulo: Domingo, texto: "Ensaio de família, pelo estúdio."}
+      - {titulo: "Dia 31", texto: "Réveillon, de novo pela produtora."}
+    texto: Cada uma com o seu grupo, o seu horário e o seu jeito de avisar.
+  - selo: No Unnar
+    titulo: Quem chamou *e quando*.
+    texto: "Cada escala chega no sino e por e-mail, com o evento, a data e a empresa que contratou."
+    tela: {arquivo: assets/unnar/telas/2026-11-30/portal-sino.png, formato: celular, nota: "Tela real do Unnar, com dados de exemplo."}
+  - selo: Boas festas
+    titulo: Feliz Natal e *obrigado* por cada evento deste ano.
+    texto: Mande este post para quem trabalhou com você neste fim de ano.
+legenda: |
+  Dezembro é cheio de festas, e alguém trabalha em todas elas. Feliz Natal para quem passa o fim de ano fazendo o evento dos outros acontecer. 🎄
+
+  Fotógrafo, filmmaker, assistente, equipe de apoio: muita gente fecha o ano com confraternização, casamento e réveillon na mesma semana, cada um por uma empresa diferente.
+
+  No Unnar, cada escala chega no sino e por e-mail, com o nome da empresa que contratou, e a agenda do portal junta os eventos de todas elas.
+
+  Mande este post para quem trabalhou com você neste fim de ano. Boas festas!
+
+  #fotografodeeventos #freelancer #fotografiadeeventos #feliznatal
+regras_aceitas: []
