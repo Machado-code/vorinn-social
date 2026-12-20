@@ -14,8 +14,8 @@ os momentos e quais arquivos têm aviso `gps` (não usar).
 |---|---|---|---|---|
 | 02/12 | Reel 2 | Visão geral: as 4 peças | `painel-08-despesas-recorte-*` | publicado em 02/12 |
 | 09/12 | Reel 3 | 1 · Escala | `portal-05-aviso-de-escala-no-sino` | publicado em 09/12 |
-| 16/12 | Reel 4 | 2 · Confirmação | recorte da equipe de `telas/2026-11-30/painel-presenca.png` (`assets/unnar/recortes/2026-11-30/painel-presenca-equipe.png`) | pronto pela ficha (`reels/2026-12/reel-04-confirmacao.yaml` e `.mp4`, 12,0 s); agendado no Buffer para qua 16/12 19:00 (aprovado em 13/12) |
-| 23/12 | Reel 5 | 3 · Check-in | recorte do topo de `telas/2026-11-30/portal-check-in.png` (`assets/unnar/recortes/2026-11-30/portal-check-in-presenca.png`; o vídeo e a tela "antes" têm aviso `gps`) | pronto pela ficha (`reels/2026-12/reel-05-check-in.yaml` e `.mp4`, 12,0 s); rascunho no Buffer para qua 23/12 19:00 (aguarda aprovo) |
+| 16/12 | Reel 4 | 2 · Confirmação | recorte da equipe de `telas/2026-11-30/painel-presenca.png` (`assets/unnar/recortes/2026-11-30/painel-presenca-equipe.png`) | pronto pela ficha (`reels/2026-12/reel-04-confirmacao.yaml` e `.mp4`, 12,0 s); publicado em 16/12 |
+| 23/12 | Reel 5 | 3 · Check-in | recorte do topo de `telas/2026-11-30/portal-check-in.png` (`assets/unnar/recortes/2026-11-30/portal-check-in-presenca.png`; o vídeo e a tela "antes" têm aviso `gps`) | pronto pela ficha (`reels/2026-12/reel-05-check-in.yaml` e `.mp4`, 12,0 s); agendado no Buffer para qua 23/12 19:00 (aprovado em 20/12, PR #21) |
 | 30/12 | Reel 6 | 4 · Despesas | `portal-04-lancar-despesa`, `painel-08-despesas-no-painel` | a fazer |
 | 06/01 | Reel 7 | Freelancer: várias empresas no mesmo portal | `portal-01-agenda-duas-empresas` | ideia |
 
@@ -60,21 +60,21 @@ assunto, pule para a próxima.
 | 06 Freelancer: agenda única | sex 04/12 | publicado |
 | 07 Dados separados | seg 07/12 | publicado (arte 2 e legenda corrigidas em 06/12, regra de 03/12) |
 | 09 Despesas e avisos | sex 11/12 | publicado |
-| 08 IA para advocacia | seg 14/12 | agendado (saiu da qua 09/12, dia do Reel 3; fica antes do recesso forense de 20/12) |
-| 05 Automação | sex 18/12 | agendado (saiu da qua 02/12, dia do Reel 2) |
+| 08 IA para advocacia | seg 14/12 | publicado (saiu da qua 09/12, dia do Reel 3; fica antes do recesso forense de 20/12) |
+| 05 Automação | sex 18/12 | publicado (saiu da qua 02/12, dia do Reel 2) |
 | 03 Quem já confirmou? | seg 04/01 | agendado (saiu de 14/12: repetia o gancho do Reel 1 e caía na semana do Reel 4, Confirmação; também evita as semanas dos Reels 5, Check-in, e 6, Despesas) |
 
 ### Carrosséis novos (`posts/2026-12/`)
 | Post | Data | Status |
 |---|---|---|
 | Planos do Unnar (`planos-unnar`) | seg 21/12 | agendado (pedido do escritório de 19/12, PR #20) |
-| Natal: freelancer (`natal-freelancer`) | sex 25/12 | rascunho no Buffer (aguarda aprovo); feriado aprovado em 30/11; variação da semana, base 06 (checagem de 20/12) |
+| Natal: freelancer (`natal-freelancer`) | sex 25/12 | agendado (aprovado em 20/12, PR #21); feriado aprovado em 30/11; variação da semana, base 06 (checagem de 20/12) |
 
 Dias de carrossel ainda sem post: seg 28/12 e sex 01/01 (21/12 e 25/12 já têm post: veja
 "Carrosséis novos"). Feriados: o Matheus aprovou em 30/11 post em 25/12 e 01/01, com tema leve e
 ligado à data, sem venda pesada (ex.: em 01/01, organizar a temporada de eventos de 2027). Em
 outros feriados, perguntar antes.
-Agenda das quartas: 02/12 Reel 2 (publicado), 09/12 Reel 3 (publicado), 16/12 Reel 4 (agendado), 23/12 Reel 5,
+Agenda das quartas: 02/12 Reel 2 (publicado), 09/12 Reel 3 (publicado), 16/12 Reel 4 (publicado), 23/12 Reel 5 (agendado),
 30/12 Reel 6, 06/01 Reel 7.
 
 ### Temas ainda não usados (usar com as telas de `assets/unnar/telas/2026-11-30/`, ou de `assets/unnar/gravacoes/` se faltar, e conferir cada frase no `PROJETO.md`)
