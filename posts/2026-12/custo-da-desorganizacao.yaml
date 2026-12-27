@@ -1,0 +1,39 @@
+# Carrossel de seg 28/12. Variação da semana (checagem de 27/12, metricas.py): o 06 (Freelancer) já foi a
+# base em 25/12, então vale o 2º do ranking, "Planos do Unnar" (21/12): mesmo ângulo (quanto custa), com
+# texto e arte novos. Preço: só o menor, "começa em", e os planos no WhatsApp (decisão do Matheus, 19/12).
+# Tela: o recorte da equipe de painel-presenca.png (o mesmo do Reel 4), sem a barra lateral e sem o resumo.
+tipo: carrossel
+marca: u
+saida: posts/2026-12/custo-da-desorganizacao
+slides:
+  - selo: Para empresas de eventos e fotografia
+    titulo: "Quanto custa um evento\n*desorganizado*?"
+    texto: "Não vem em boleto: vem em horas."
+  - selo: O custo que não aparece
+    titulo: Horas que *ninguém cobra*.
+    lista:
+      - {titulo: Na escala, texto: "Descobrir o conflito de agenda quando já é tarde."}
+      - {titulo: Na véspera, texto: "Rolar o grupo para saber quem confirmou."}
+      - {titulo: No dia, texto: "Ligar para cada um para saber quem já chegou."}
+    texto: Cada uma dessas horas sai do tempo do evento.
+  - selo: No Unnar
+    titulo: A situação de cada um, *no painel*.
+    texto: "Escala com aviso de conflito de agenda. A equipe confirma e faz check-in pelo celular."
+    tela: {arquivo: assets/unnar/recortes/2026-11-30/painel-presenca-equipe.png, formato: larga, nota: "Tela real do Unnar, com dados de exemplo."}
+  - selo: Condição Fundador
+    titulo: O Unnar começa em *R$ 59 por mês*.
+    texto:
+      - "Valor da Condição Fundador: 12 meses, no Pix ou boleto. Vagas limitadas."
+      - Os três planos e o que muda entre eles eu te mando no WhatsApp.
+    cta: {botao: Link do WhatsApp na bio}
+legenda: |
+  Quanto custa um evento desorganizado? Não vem em boleto: vem em horas.
+
+  Hora descobrindo conflito de agenda quando a escala já saiu. Hora rolando o grupo na véspera para saber quem confirmou. Hora ligando no dia para saber quem já chegou.
+
+  No Unnar, a escala tem aviso de conflito de agenda, a equipe confirma e faz check-in pelo celular, e o painel do evento mostra a situação de cada um.
+
+  O Unnar começa em R$ 59 por mês na Condição Fundador (12 meses, Pix ou boleto, vagas limitadas). Me chame no WhatsApp pelo link da bio e eu te mando os três planos.
+
+  #gestaodeeventos #empresadeeventos #fotografiadeeventos #cerimonialista
+regras_aceitas: []

@@ -22,9 +22,12 @@ Alcance = pessoas únicas que viram o post. Valores do Buffer, que atualiza uma 
 | 11/12 19:00 | Carrossel, 3 slides | 09 Despesas e avisos | 50 | 0 | 1 | 0 | 79 views, 2 curtidas |
 | 14/12 19:00 | Carrossel, 3 slides | 08 IA para advocacia | 47 | 0 | 1 | 0 | 75 views, 2 curtidas |
 | 16/12 19:00 | Reel, 12,0 s (Mesa de controle) | Reel 4 Confirmação | 34 | 0 | 1 | 0 | 36 views, 1 curtida, 4,0 s assistidos em média |
-| 18/12 19:00 | Carrossel, 3 slides | 05 Automação | 4 | 0 | 0 | 0 | 15 views, 1 curtida |
+| 18/12 19:00 | Carrossel, 3 slides | 05 Automação | 4 | 0 | 0 | 0 | 18 views, 1 curtida |
+| 21/12 19:00 | Carrossel, 4 slides | Planos do Unnar | 31 | 0 | 1 | 0 | 64 views, 1 curtida |
+| 23/12 19:00 | Reel, 12,0 s (Mesa de controle) | Reel 5 Check-in | 31 | 0 | 1 | 0 | 45 views, 1 curtida, 4,5 s assistidos em média |
+| 25/12 19:00 | Carrossel, 4 slides | Natal: freelancer (variação do 06) | 35 | 0 | 1 | 0 | 57 views, 2 curtidas |
 
-Números de 20/12 17:07 (BRT); as linhas anteriores foram atualizadas com os valores do dia.
+Números de 27/12 17:33 (BRT); as linhas anteriores foram atualizadas com os valores do dia.
 
 ## Semanas
 
@@ -66,3 +69,16 @@ Números de 20/12 17:07 (BRT); as linhas anteriores foram atualizadas com os val
   agenda única), com 3,3% de resultado; depois o Reel 4 (2,9%) e o 08 (2,1%).
 - **Variação da semana de 21/12, base 06 (Freelancer):** o carrossel de sex 25/12 (Natal, tema leve,
   aprovado em 30/11) fala do fim de ano pelo lado do freelancer, com texto e arte novos.
+
+### Semana de 21/12 (lida em 27/12, dados de 27/12 17:33)
+- 3 posts (Planos do Unnar, Reel 5 e Natal: freelancer). Alcance somado 97; 4 curtidas; 3 compartilhamentos;
+  nenhum comentário, salvamento ou seguidor novo.
+- O Reel 5 (12,0 s) teve alcance 31 e segurou 4,5 s em média. O Natal (variação do 06) teve alcance 35 com
+  2 dias no ar, o maior da semana.
+- Acumulado: 15 posts, alcance somado 569, 27 curtidas, 11 compartilhamentos, 1 comentário, 0 salvamentos,
+  2 seguidores.
+- Checagem (`metricas.py`, 4,3 semanas): melhor post segue o 06 (3,3%); depois Planos do Unnar e Reel 5
+  (3,2% cada). Nenhum salvamento até aqui.
+- **Variação da semana de 28/12, base Planos do Unnar** (o 06 já foi a base em 25/12): o carrossel de seg 28/12
+  ("Quanto custa um evento desorganizado?") fica no ângulo de quanto custa, com texto e arte novos. A sexta
+  01/01 (ano-novo, feriado aprovado) segue a fila.

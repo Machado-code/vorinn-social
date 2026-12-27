@@ -1,0 +1,27 @@
+# Reel 6 da série "Mesa de controle": peça 4, Despesas. Quarta 30/12. Fecha os 4 recursos da série
+# (depois dele, comparar a série com o Reel 1, como diz o PROJETO.md).
+# Tela: recorte da lista de despesas de assets/unnar/telas/2026-11-30/painel-despesas.png (x 592, y 144,
+# 1469x1018), sem a barra lateral, sem o resumo e sem a nota abaixo do total. As telas de despesa do portal
+# têm aviso gps ou comprovante no manifesto: não usadas.
+tipo: reel-mesa
+gancho: "E o *estacionamento*?"
+pecas:
+  - {nome: Escala, icone: calendario, estado: encaixada}
+  - {nome: Confirmação, icone: confirmado, estado: encaixada}
+  - {nome: Check-in, icone: checkin, estado: encaixada}
+  - {nome: Despesas, icone: despesa, frase: "a equipe lança a *despesa*"}
+tela:
+  arquivo: assets/unnar/recortes/2026-11-30/painel-despesas-lista.png
+  frases: ["você vê quem e o *quê*", "quanto e em que *data*"]
+  destaques:              # em pixels do recorte (o zoom da tela corta o fim do cartão: nada perto da borda de baixo)
+    - {x: 74, y: 222, w: 1321, h: 150, raio: 24, aos: 0.6}    # Estacionamento na visita técnica · Carla Mendes · 30/11/2026 · R$ 25,00
+    - {x: 74, y: 560, w: 1321, h: 150, raio: 24, aos: 2.3}    # Aluguel de lente 70-200 mm · Diego Rocha · 28/11/2026 · R$ 350,00
+legenda: |
+  E o estacionamento? Pilha, lente alugada, cartão de memória: depois do evento, cada gasto da equipe vira uma mensagem no grupo ou um papel no bolso de alguém.
+
+  No Unnar, cada pessoa da equipe lança a despesa pelo portal, no celular. No painel do evento, você vê quem lançou, o quê, quanto e a data, com o total do evento.
+
+  Quer ver isso no seu próximo evento? Me chama no WhatsApp pelo link da bio.
+
+  #cerimonialista #fotografiadeeventos #produtoradeeventos #gestaodeeventos
+regras_aceitas: []
