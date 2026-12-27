@@ -15,8 +15,8 @@ os momentos e quais arquivos têm aviso `gps` (não usar).
 | 02/12 | Reel 2 | Visão geral: as 4 peças | `painel-08-despesas-recorte-*` | publicado em 02/12 |
 | 09/12 | Reel 3 | 1 · Escala | `portal-05-aviso-de-escala-no-sino` | publicado em 09/12 |
 | 16/12 | Reel 4 | 2 · Confirmação | recorte da equipe de `telas/2026-11-30/painel-presenca.png` (`assets/unnar/recortes/2026-11-30/painel-presenca-equipe.png`) | pronto pela ficha (`reels/2026-12/reel-04-confirmacao.yaml` e `.mp4`, 12,0 s); publicado em 16/12 |
-| 23/12 | Reel 5 | 3 · Check-in | recorte do topo de `telas/2026-11-30/portal-check-in.png` (`assets/unnar/recortes/2026-11-30/portal-check-in-presenca.png`; o vídeo e a tela "antes" têm aviso `gps`) | pronto pela ficha (`reels/2026-12/reel-05-check-in.yaml` e `.mp4`, 12,0 s); agendado no Buffer para qua 23/12 19:00 (aprovado em 20/12, PR #21) |
-| 30/12 | Reel 6 | 4 · Despesas | `portal-04-lancar-despesa`, `painel-08-despesas-no-painel` | a fazer |
+| 23/12 | Reel 5 | 3 · Check-in | recorte do topo de `telas/2026-11-30/portal-check-in.png` (`assets/unnar/recortes/2026-11-30/portal-check-in-presenca.png`; o vídeo e a tela "antes" têm aviso `gps`) | pronto pela ficha (`reels/2026-12/reel-05-check-in.yaml` e `.mp4`, 12,0 s); publicado em 23/12 |
+| 30/12 | Reel 6 | 4 · Despesas | recorte da lista de `telas/2026-11-30/painel-despesas.png` (`assets/unnar/recortes/2026-11-30/painel-despesas-lista.png`; as telas de despesa do portal têm aviso `gps` ou `comprovante`) | pronto pela ficha (`reels/2026-12/reel-06-despesas.yaml` e `.mp4`, 12,0 s); agendado no Buffer para qua 30/12 19:00 (aprovado em 27/12, PR #22) |
 | 06/01 | Reel 7 | Freelancer: várias empresas no mesmo portal | `portal-01-agenda-duas-empresas` | ideia |
 
 ### Roteiros (frases na tela; palavra-chave entre asteriscos)
@@ -67,20 +67,23 @@ assunto, pule para a próxima.
 ### Carrosséis novos (`posts/2026-12/`)
 | Post | Data | Status |
 |---|---|---|
-| Planos do Unnar (`planos-unnar`) | seg 21/12 | agendado (pedido do escritório de 19/12, PR #20) |
-| Natal: freelancer (`natal-freelancer`) | sex 25/12 | agendado (aprovado em 20/12, PR #21); feriado aprovado em 30/11; variação da semana, base 06 (checagem de 20/12) |
+| Planos do Unnar (`planos-unnar`) | seg 21/12 | publicado (pedido do escritório de 19/12, PR #20) |
+| Natal: freelancer (`natal-freelancer`) | sex 25/12 | publicado (aprovado em 20/12, PR #21); feriado aprovado em 30/11; variação da semana, base 06 (checagem de 20/12) |
+| Custo da desorganização (`custo-da-desorganizacao`) | seg 28/12 | agendado (aprovado em 27/12, PR #22); variação da semana, base Planos do Unnar (checagem de 27/12) |
+| Ano-novo 2027 (`posts/2027-01/ano-novo-2027`) | sex 01/01 | agendado (aprovado em 27/12, PR #22); feriado aprovado em 30/11 |
 
-Dias de carrossel ainda sem post: seg 28/12 e sex 01/01 (21/12 e 25/12 já têm post: veja
+Dias de carrossel ainda sem post: sex 08/01 em diante (seg 04/01 tem o 03; 28/12 e 01/01 estão em
 "Carrosséis novos"). Feriados: o Matheus aprovou em 30/11 post em 25/12 e 01/01, com tema leve e
 ligado à data, sem venda pesada (ex.: em 01/01, organizar a temporada de eventos de 2027). Em
 outros feriados, perguntar antes.
-Agenda das quartas: 02/12 Reel 2 (publicado), 09/12 Reel 3 (publicado), 16/12 Reel 4 (publicado), 23/12 Reel 5 (agendado),
-30/12 Reel 6, 06/01 Reel 7.
+Agenda das quartas: 02/12 Reel 2 (publicado), 09/12 Reel 3 (publicado), 16/12 Reel 4 (publicado), 23/12 Reel 5 (publicado),
+30/12 Reel 6 (agendado), 06/01 Reel 7.
 
 ### Temas ainda não usados (usar com as telas de `assets/unnar/telas/2026-11-30/`, ou de `assets/unnar/gravacoes/` se faltar, e conferir cada frase no `PROJETO.md`)
 - Ficha do cliente: contatos, origem do contato, anotações datadas e histórico de eventos.
 - Convite da equipe por e-mail, com o papel de cada um.
 - Agenda de várias empresas no portal, vista pelo lado da empresa que contrata freelancer.
-- Checklist de preparação do evento: "nada esquecido na véspera" (aprofundar o que o post 04 só cita).
+- Checklist de preparação do evento: "nada esquecido na véspera" (aprofundar o que o post 04 só cita; a tela
+  do checklist entrou no post de 01/01: `assets/unnar/recortes/2026-11-30/painel-checklist.png`).
 - Painel inicial: "sua empresa num relance" (`painel-06-dashboard`).
 - Vorinn: como eu trabalho, do diagnóstico ao sistema rodando (sem citar cliente).

@@ -1,0 +1,36 @@
+# Carrossel de sex 01/01/2027. Feriado aprovado em 30/11 (tema leve, ligado à data, sem venda pesada):
+# organizar a temporada de eventos de 2027, como sugere a fila. Segue a fila (a variação da semana é o de 28/12).
+# Tela: recorte do checklist de assets/unnar/telas/2026-11-30/painel-evento-aberto-inteira.png
+# (x 592, y 2747, 1469x943), sem o campo "Novo item" e a nota abaixo dele.
+tipo: carrossel
+marca: u
+saida: posts/2027-01/ano-novo-2027
+slides:
+  - selo: Feliz 2027
+    titulo: "Que 2027 venha com\n*a agenda cheia*."
+    texto: E com tudo no lugar antes do primeiro evento do ano.
+  - selo: Antes do primeiro evento
+    titulo: Quatro coisas para *deixar prontas*.
+    lista:
+      - {titulo: Equipe, texto: "Quem trabalha com você, com o contato e a função de cada um."}
+      - {titulo: Eventos fechados, texto: "Data, cliente e o que foi contratado em cada um."}
+      - {titulo: Cachês, texto: "O valor de cada função combinado antes, não no dia."}
+      - {titulo: Checklist, texto: "O que não pode faltar na véspera, por escrito."}
+  - selo: No Unnar
+    titulo: Cada evento com *o seu checklist*.
+    texto: "Você vê o que já foi feito, quem marcou e quando."
+    tela: {arquivo: assets/unnar/recortes/2026-11-30/painel-checklist.png, formato: larga, nota: "Tela real do Unnar, com dados de exemplo."}
+  - selo: Boas festas
+    titulo: Feliz 2027 e *bons eventos*.
+    texto: Obrigado por acompanhar a Vorinn e o Unnar neste começo.
+legenda: |
+  Feliz 2027! Que o ano venha com a agenda cheia e com tudo no lugar antes do primeiro evento. 🎉
+
+  Quatro coisas para deixar prontas: a equipe, com o contato e a função de cada um; os eventos já fechados, com data, cliente e o que foi contratado; o cachê de cada função, combinado antes; e o checklist da véspera, por escrito.
+
+  No Unnar, cada evento tem o seu checklist, e o painel mostra o que já foi feito, quem marcou e quando.
+
+  Obrigado por acompanhar a Vorinn e o Unnar neste começo. Bons eventos em 2027!
+
+  #gestaodeeventos #fotografiadeeventos #cerimonialista #feliz2027
+regras_aceitas: []
