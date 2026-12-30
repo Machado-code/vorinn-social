@@ -603,7 +603,7 @@ class Ambiente(unittest.TestCase):
                 self.faltam = faltam
 
             def evaluate(self, js, arg):
-                assert js is comum.JS_FONTES and arg == ["Inter", "Gelasio"], (js[:20], arg)
+                assert js is comum.JS_FONTES and arg == list(comum.FONTES), (js[:20], arg)
                 return self.faltam
         url = lambda f: "U/" + f.name  # noqa: E731
         for faltam, esperado in (([], []), (["Gelasio"], ["Gelasio-wght.ttf", "Gelasio-Italic-wght.ttf"]),

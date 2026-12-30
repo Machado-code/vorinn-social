@@ -209,7 +209,7 @@ def gerar(ficha_path, ficha, so_previa=False, quadros=None):
     return gravar(ficha_path, ficha, montar, "reel_conversa.html", JS_CHECAR, so_previa, quadros)
 
 
-def gravar(ficha_path, ficha, montar, modelo_html, js_checar, so_previa, quadros):
+def gravar(ficha_path, ficha, montar, modelo_html, js_checar, so_previa, quadros, crf=19):
     """Monta, confere e grava um Reel de cena (conversa, pasta...): `montar` dá os dados e o modelo tem ready() e seek(t)."""
     comum.conferir_comuns(ficha)
     ff_exe = None if so_previa else comum.ffmpeg()
@@ -253,7 +253,7 @@ def gravar(ficha_path, ficha, montar, modelo_html, js_checar, so_previa, quadros
                 audio = tmp / "sons.wav"
                 _audio(audio, total, sons, teclas)
                 ff = subprocess.Popen([ff_exe, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
-                                       "-i", str(audio), "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p",
+                                       "-i", str(audio), "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf), "-pix_fmt", "yuv420p",
                                        "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", str(parcial)], stdin=subprocess.PIPE)
                 try:
                     for i in range(int(round(total * FPS))):

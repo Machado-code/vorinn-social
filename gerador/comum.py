@@ -232,6 +232,8 @@ def ffmpeg():
 FONTES = {
     "Inter": [("Inter-slnt-wght.ttf", "normal", "100 900")],
     "Gelasio": [("Gelasio-wght.ttf", "normal", "400 700"), ("Gelasio-Italic-wght.ttf", "italic", "400 700")],
+    # letra parecida com a do sistema do computador, para as cenas de tela (Selawik 1.01, OFL)
+    "Selawik": [("Selawik-Regular.ttf", "normal", "400"), ("Selawik-Semibold.ttf", "normal", "600")],
 }
 
 

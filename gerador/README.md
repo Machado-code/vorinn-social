@@ -55,8 +55,11 @@ tempos, o teclado, o cursor e os sons saem sozinhos. Comum aos dois:
 `{rascunho: ...}` (digitada e não enviada). Opcionais: `hora` (entre aspas), `pausa` (segundos), `foto` e
 `antes: true` (já está na tela). Fotos: `festa`, `por-do-sol`, `caixa-de-som`, `sem-foto`, `flor`, `praia`, `camera`.
 
-**Pasta:** `pasta` (nome da janela), `arquivos` (3 a 9 itens `{nome, quando: "sex 17:02", digita: true}`)
-e `aviso: {titulo, texto, botoes}`, que abre no fim.
+**Pasta:** a tela de um notebook filmada com o celular (mão, reflexo, grão e teclado saem sozinhos).
+`pasta` (nome da pasta), `dia` (data no relógio), `arquivos` (4 a 10 itens `{nome, quando: "08/01/2027 17:05"}`;
+os últimos, com `digita: true`, são copiados e renomeados na hora), `aviso: {titulo, texto, botoes}` e
+`toast: {de, texto, foto}`, a mensagem que chega no canto. O fecho aparece no mesmo notebook, com a câmera
+no `corte` da tela real. Só ícones genéricos: nada de logo de sistema, navegador ou planilha de verdade.
 
 Cenário novo: um módulo com `montar` e um modelo em `modelos/` com `ready()` e `seek(t)`; a prévia, as
 checagens, o vídeo e os sons vêm de `reel_conversa.gravar`.
