@@ -9,7 +9,7 @@ carrossel. O cenário não se repete na mesma semana nem na seguinte, e só assu
 
 | Data | Peça | Cenário e ideia | Status |
 |---|---|---|---|
-| seg 04/01 | Reel 7 (`reels/2027-01/reel-07-grupo-da-equipe`) | conversa: o grupo da equipe na véspera | agendado (aprovado em 30/12, PR #23) |
+| seg 04/01 | Reel 7 (`reels/2027-01/reel-07-grupo-da-equipe`) | conversa: o grupo da equipe na véspera | agendado (versão final aprovada em 30/12, PR #25) |
 | qua 06/01 | Carrossel (`posts/2027-01/checklist-da-vespera`) | tema escuro: 12 coisas para conferir na véspera | agendado (aprovado em 30/12, PR #23) |
 | sex 08/01 | Reel 8 (`reels/2027-01/reel-08-escala-final`) | notebook filmado com o celular: a pasta da escala; a solução vem em outra cena | agendado (versão final aprovada em 30/12, PR #24) |
 | seg 11/01 | Reel 9 | tela de bloqueio: o celular de quem organiza, às 6h do sábado do evento | a fazer (cenário novo) |
