@@ -2,19 +2,25 @@
 tipo: reel-pasta
 gancho: "a pasta da escala,\n1 dia antes do evento 🫠"
 pasta: Casamento sábado
+dia: 08/01/2027
 arquivos:
-  - {nome: escala.xlsx, quando: "seg 09:12"}
-  - {nome: escala_final.xlsx, quando: "seg 18:40"}
-  - {nome: escala_final_v2.xlsx, quando: "ter 11:05"}
-  - {nome: escala_AGORA_VAI.xlsx, quando: "qua 14:22"}
-  - {nome: escala_NAO_USAR.xlsx, quando: "qui 08:51"}
-  - {nome: escala_certa_COM_a_Bia.xlsx, quando: "sex 17:02", digita: true}
-  - {nome: escala_certa_SEM_a_Bia.xlsx, quando: "sex 17:05", digita: true}
-aviso: {titulo: Arquivo em uso, texto: "“escala_certa_SEM_a_Bia.xlsx” está aberto por Rafa em outro computador.", botoes: [Abrir assim mesmo, Cancelar]}
+  - {nome: escala.xlsx, quando: "04/01/2027 09:12"}
+  - {nome: escala_final.xlsx, quando: "04/01/2027 18:40"}
+  - {nome: escala_final_v2.xlsx, quando: "05/01/2027 11:05"}
+  - {nome: escala_final_v2 (1).xlsx, quando: "06/01/2027 14:22"}
+  - {nome: escala_NAO_USAR.xlsx, quando: "07/01/2027 08:51"}
+  - {nome: escala_AGORA_VAI.xlsx, quando: "08/01/2027 16:58", digita: true}
+  - {nome: escala_certa_COM_a_Bia.xlsx, quando: "08/01/2027 17:02", digita: true}
+  - {nome: escala_certa_SEM_a_Bia.xlsx, quando: "08/01/2027 17:05", digita: true}
+aviso: {titulo: Arquivo em uso, texto: "“escala_certa_SEM_a_Bia.xlsx” está sendo editado por Rafa. Tente de novo mais tarde.", botoes: [Somente leitura, Cancelar]}
+toast: {de: Bia, texto: "oii, amanhã tá confirmado né? 😊", foto: por-do-sol}
 fecho:
-  titulo: "A escala do evento\npode ser *uma só*."
+  titulo: "No Unnar,\na escala é *uma só*."
   fundo: claro
   tela: {arquivo: assets/unnar/telas/2026-11-30/painel-evento-aberto-inteira.png, corte: [604, 836, 1446, 716]}
+  passos:
+    - {texto: "quem vai, a função e o cachê", area: [682, 1056, 660, 424], enquadra: [640, 1010, 800, 490]}
+    - {texto: "e quem já confirmou", area: [1490, 1056, 400, 424], enquadra: [1200, 1010, 800, 490]}
 legenda: |
   escala_final_v2_AGORA_VAI.xlsx. Se você já abriu uma dessas, eu te entendo. 😅
 
