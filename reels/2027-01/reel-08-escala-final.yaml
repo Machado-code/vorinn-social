@@ -16,7 +16,6 @@ aviso: {titulo: Arquivo em uso, texto: "“escala_certa_SEM_a_Bia.xlsx” está 
 toast: {de: Bia, texto: "oii, amanhã tá confirmado né? 😊", foto: por-do-sol}
 fecho:
   titulo: "No Unnar,\na escala é *uma só*."
-  fundo: claro
   tela: {arquivo: assets/unnar/telas/2026-11-30/painel-evento-aberto-inteira.png, corte: [604, 836, 1446, 716]}
   passos:
     - {texto: "quem vai, a função e o cachê", area: [682, 1056, 660, 424], enquadra: [640, 1010, 800, 490]}

@@ -28,18 +28,15 @@
 #hook span{background:#111;color:#fff;padding:9px 26px 13px;border-radius:20px;white-space:nowrap}
 .bn{position:absolute;z-index:12;left:24px;right:24px;top:96px;background:#fffffff2;border-radius:44px;padding:28px 34px;display:flex;gap:26px;align-items:center;box-shadow:0 18px 60px #1118}
 .bn .a{width:96px;height:96px}.bn b{font-size:39px;font-weight:700;display:block}.bn p{font-size:41px;line-height:1.25;letter-spacing:-.5px}.bn small{position:absolute;right:38px;top:32px;font-size:28px;color:#8a8c98}
-#fim{position:absolute;inset:0;z-index:20;background:#0E0D12;color:#EDE8DF;padding:330px 70px 0}
-#fim h1{font-size:82px;line-height:1.12;font-weight:800;letter-spacing:-2.5px}#fim h1 em{font-family:Gelasio,Georgia,serif;font-style:italic;font-weight:600;color:#E0B84A;letter-spacing:0}
-#t{position:relative;overflow:hidden;margin-top:58px}#t img{position:absolute;max-width:none}#hl{position:absolute;border:5px solid #E0B84A;border-radius:36px}
-#fim.claro{background:#F5EFE3;color:#1A1720}#fim.claro h1 em{color:#94690F}#fim.claro p{color:#6F6777}
-#fim p{font-size:28px;color:#9088A0;margin-top:22px}#logo{height:66px;margin-top:48px;display:block}
+#apaga{position:absolute;inset:0;z-index:15;background:#050506;visibility:hidden}
+/*SOLUCAO_CSS*/
 </style><div id="wall"></div>
 <div id="top"><div id="st"><span id="ck"></span><svg width="190" height="40" fill="#1b1b1f"><path d="M0 32h8V22H0zM13 32h8V16h-8zM26 32h8V9h-8zM39 32h8V2h-8z"/><path d="M66 12c12-11 30-11 42 0l-21 22z"/><rect x="128" y="5" width="50" height="27" rx="7" fill="none" stroke="#1b1b1f" stroke-width="3"/><rect x="133" y="10" width="12" height="17" rx="3" fill="#d6402f"/><rect x="181" y="13" width="4" height="11" rx="2"/></svg></div>
 <div id="hd"><div class="bk"></div><div id="gp"></div><div><h2></h2><p id="sub"></p></div></div></div>
 <div id="area"><div id="list"></div></div>
 <div id="bar"><div id="in"></div><div id="snd"><svg width="50" height="50" fill="#fff"><path d="M4 4l44 21L4 46l6-18 22-3-22-3z"/></svg></div></div><div id="kb"></div>
 <div id="hook"></div><div id="bns"></div>
-<div id="fim"><h1></h1><div id="t"><img><div id="hl"></div></div><p></p><img id="logo"></div>
+<div id="apaga"></div><!--SOLUCAO-->
 <script>
 const D=/*DADOS*/;
 const $=i=>document.getElementById(i),q=s=>document.querySelector(s),X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -52,13 +49,10 @@ const L=D.itens.filter(m=>!m.banner),N=D.itens.filter(m=>m.banner);
 $('list').innerHTML=L.map(m=>m.aviso?`<div class="day">${X(m.aviso)}</div>`:`<div class="r ${m.eu?'me':''}">${m.eu||!m.de?'':`<div class="a" style="background:${m.fundo}"></div>`}<div class="b">${m.de?`<i style="color:${m.cor}">${X(m.de)}</i>`:''}${m.audio?`<div class="au"><s></s><div class="bars">${bars}</div></div><span style="font-size:27px;color:#7b7e8b">${X(m.audio)}</span>`:X(m.x)}<span class="h">${m.h}${m.eu?ck:''}</span></div></div>`).join('');
 $('bns').innerHTML=N.map(m=>`<div class="bn"><div class="a" style="background:${m.fundo}"></div><div><b>${X(m.de)}</b><p>${X(m.x)}</p></div><small>agora</small></div>`).join('');
 $('kb').innerHTML=['qwertyuiop','asdfghjklç','zxcvbnm'].map((r,i)=>`<div class="kr">${i==2?'<div class="k w" style="width:140px">⇧</div>':''}${[...r].map(k=>`<div class="k" data-k="${k}">${k}</div>`).join('')}${i==2?'<div class="k w" style="width:140px">⌫</div>':''}</div>`).join('')+'<div class="kr"><div class="k w" style="width:150px">123</div><div class="k" data-k=" " style="width:640px;font-size:34px;color:#777">português</div><div class="k w" style="width:210px">enviar</div></div>';
-$('fim').className=D.fecho.claro?'claro':'';q('#fim h1').innerHTML=D.fecho.titulo;q('#fim p').textContent=D.fecho.nota;$('logo').src=D.logo;const T=q('#t img');T.src=D.fecho.img;
+/*SOLUCAO_JS*/
 const E=[...$('list').children],BN=[...$('bns').children],K=[...document.querySelectorAll('.k')];let bot=[];
 const sem=c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),tecla=c=>c==='ç'?'ç':sem(c);
-window.ready=()=>{bot=E.map(e=>e.offsetTop+e.offsetHeight+24);
- const c=D.fecho.corte||[0,0,T.naturalWidth,T.naturalHeight];let w=940,s=w/c[2];if(c[3]*s>720){s=720/c[3];w=c[2]*s}
- Object.assign($('t').style,{width:w+'px',height:c[3]*s+'px',borderRadius:'24px'});Object.assign(T.style,{width:T.naturalWidth*s+'px',left:-c[0]*s+'px',top:-c[1]*s+'px'});
- const d=D.fecho.destaque;if(d)Object.assign($('hl').style,{left:(d[0]-c[0])*s-5+'px',top:(d[1]-c[1])*s-5+'px',width:d[2]*s+10+'px',height:d[3]*s+10+'px'});else $('hl').style.display='none'};
+window.ready=()=>{bot=E.map(e=>e.offsetTop+e.offsetHeight+24);};
 window.seek=t=>{
  const H=898,pos=i=>Math.min(250,H-bot[i]);let y=0,hora='';
  E.forEach((e,i)=>{const p=(t-L[i].t)/.2;e.style.opacity=p<=0?0:cl(p*2.5);e.style.transform=`translateY(${(1-out(p))*26}px)`;
@@ -71,5 +65,5 @@ window.seek=t=>{
  const env=L.some(m=>m.eu&&m.t>0&&Math.abs(t-m.t)<.1);$('snd').style.transform=`scale(${env?.86:1})`;
  const w=D.digitando.find(a=>t>=a.ini&&t<a.fim),s=D.subs.filter(a=>t>=a.t).pop();$('sub').className=w?'on':'';$('sub').textContent=w?w.x:(s?s.x:D.conversa.sub);
  BN.forEach((e,i)=>{const m=N[i],a=out((t-m.t)/.28)-out((t-m.ate)/.25);e.style.transform=`translateY(${-(1-a)*420}px)`;e.style.visibility=a<=0?'hidden':'visible'});
- $('fim').style.opacity=t>=D.fim?1:0;$('hl').style.opacity=cl((t-D.fim-.5)/.25)};
+ $('apaga').style.visibility=t>=D.fecha?'visible':'hidden';solucao(t)};
 </script>

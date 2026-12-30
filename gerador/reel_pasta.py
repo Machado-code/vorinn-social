@@ -4,16 +4,16 @@ Refeito em 30/12/2026: o Matheus achou a primeira versão (janela desenhada, cha
 "filmada": perspectiva, mão, reflexo e grão. A solução vem em outra cena (o notebook fecha e entra o fundo claro):
 com o Unnar no mesmo notebook, ela parecia parte do problema. A gravação e os sons
 são os do reel_conversa. Guia dos campos: gerador/README.md."""
-from . import comum
+from . import comum, solucao
 from .comum import ErroFicha
-from .reel_conversa import FUNDOS, _teclas, gravar, montar_fecho
+from .reel_conversa import FUNDOS, _teclas, gravar
 
 LINHA, TOPO = 62, 196 + 78 + 84 + 80 + 58   # altura da linha e começo da lista, em pixels da tela do notebook
 
 JS_CHECAR = """() => { const p = [], b = e => e.getBoundingClientRect();
-  document.querySelectorAll('#hook span, #sol h1').forEach(e => { if (b(e).width > 960) p.push('linha de texto larga demais: quebre com \\\\n'); });
+  document.querySelectorAll('#hook span').forEach(e => { if (b(e).width > 960) p.push('linha de texto larga demais: quebre com \\\\n'); });
   document.querySelectorAll('.f').forEach(e => { const n = e.querySelector('.n'); if (n.scrollWidth > 532 && !e.classList.contains('ed')) p.push('nome de arquivo longo demais: ' + n.textContent); });
-  if (document.getElementById('leg').scrollHeight > 80) p.push('texto de passo com mais de uma linha');
+  """ + solucao.JS_CHECAR + """
   if (!document.fonts.check('30px Selawik')) p.push('fonte Selawik não carregou');
   return p; }"""
 
@@ -69,22 +69,14 @@ def montar(ficha, html_dir):
     sons += [(clique - .02, "clique"), (abre, "aviso"), (chega, "banner"), (fim - .06, "tampa"), (fim + .25, "chega")]
     camera = [[0, 650, 830, .9], [1.7, 742, 872, 1.13], [t, 748, 890, 1.16], [abre, 700, 880, 1.12], [abre + .9, 655, 870, 1.08], [chega + .22, 657, 872, 1.08],
               [chega + .85, 1890, 1090, 1.08], [fecha, 1900, 1100, 1.13], [fim, 1800, 1250, .98]]
-    fecho = montar_fecho(ficha, html_dir, textos)
-    passos, area = [], lambda v: isinstance(v, list) and len(v) == 4 and all(comum.numero(x) for x in v)
-    for i, p in enumerate(ficha["fecho"].get("passos") or []):
-        if not isinstance(p, dict) or not area(p.get("area")) or not area(p.get("enquadra")):
-            raise ErroFicha(f"fecho.passos[{i + 1}]: {{texto, area: [x, y, w, h], enquadra: [x, y, w, h]}} em pixels da imagem")
-        textos.append((f"fecho.passos[{i + 1}]", texto(p.get("texto"), f"fecho.passos[{i + 1}].texto")))
-        passos.append({"t": round(fim + 1.6 + 1.9 * i, 2), "texto": p["texto"], "area": p["area"], "enquadra": p["enquadra"]})
-    if not passos or not fecho["fecho"]["corte"]:
-        raise ErroFicha("fecho: precisa de tela.corte e de passos")
+    sol, marcos, total = solucao.montar(ficha, html_dir, textos, fim)
     if ficha.get("legenda"):
         textos.append(("legenda", ficha["legenda"]))
     return ({"gancho": [comum.esc(x) for x in ficha["gancho"].strip().split("\n")], "pasta": ficha["pasta"], "dia": texto(ficha["dia"], "dia"),
              "itens": itens, "clique": clique, "aviso": {"titulo": av["titulo"], "texto": av["texto"], "botoes": av["botoes"], "t": abre},
              "toast": {"de": to["de"], "texto": to["texto"], "fundo": FUNDOS[to.get("foto", "flor")], "t": chega},
-             "cursor": cursor, "camera": camera, "fecha": fecha, "passos": passos,
-             "marcos": [abre + .8, chega + 1.5, fecha + .25, fim + .9] + [p["t"] + .8 for p in passos], "fim": fim, "total": round(passos[-1]["t"] + 2.5, 2), **fecho},
+             "cursor": cursor, "camera": camera, "fecha": fecha, "fim": fim, "total": total,
+             "marcos": [abre + .8, chega + 1.5, fecha + .25] + marcos, "solucao": sol},
             sons, teclas, textos)
 
 
