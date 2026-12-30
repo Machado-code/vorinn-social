@@ -1,10 +1,11 @@
-# Carrossel de qua 06/01/2027: feito para salvar (folha de papel na prancheta, letra grande). Tema da fila: "nada esquecido na véspera".
+# Carrossel de qua 06/01/2027: feito para salvar (checklist com a cara do Unnar, letra grande). Tema da fila: "nada esquecido na véspera".
 tipo: carrossel
 marca: u
-tema: papel
+tema: escuro
 saida: posts/2027-01/checklist-da-vespera
 slides:
-  - titulo: "12 coisas para conferir *na véspera* do evento."
+  - selo: Dia de evento
+    titulo: "12 coisas para conferir *na véspera*."
     checklist: ["[x] Equipe", "[x] Local", "[x] Equipamento", "Cliente"]
   - selo: Equipe
     titulo: Quem *vai mesmo*?

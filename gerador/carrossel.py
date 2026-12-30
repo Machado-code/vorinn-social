@@ -23,25 +23,24 @@ CSS_CLARO = """
 .u em,.u .eyebrow,.u .swipe{color:#94690F}.u .eyebrow{font-size:28px;letter-spacing:.12em}
 .u .list .item p,.u .card p{color:#57505F}.u .lead{color:#57505F;font-size:42px}.u .lead strong{color:#1A1720}
 .u .count,.u .bottom,.u .note{color:#6F6777}
+.u .barra{background:#E2D8C4}.u .ck{background:#fff;box-shadow:0 2px 10px rgba(60,40,10,.08)}.u .ck i{border-color:#B9AF9C}.u .ck.ok i{border-color:#C8982E}.u .ck.ok span{color:#857C8E}
 .u .shot{border:0;box-shadow:0 24px 60px rgba(60,40,10,.28)}
 """
-# `tema: papel`: folha de papel presa numa prancheta (06/01/2027)
-CSS_PAPEL = """
-.u{background:#E3A92F;color:#1A1720;padding:120px 112px 92px}
-.u .bg{inset:64px 48px 44px;background:repeating-linear-gradient(#fff 0 58px,#EEF1F6 58px 60px);border-radius:14px;box-shadow:0 26px 60px rgba(70,40,0,.38)}
-.u .bg::before{content:'';position:absolute;left:50%;top:-44px;width:330px;height:86px;margin-left:-165px;border-radius:20px 20px 12px 12px;background:linear-gradient(#5b5f69,#2f323a);box-shadow:0 8px 16px rgba(0,0,0,.3)}
-.u .bg::after{content:'';position:absolute;left:50%;top:-30px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#E3A92F}
-.u h1,.u h2{font-family:'Inter';font-weight:800;letter-spacing:-.035em;word-spacing:.06em;color:#1A1720}.u h1{font-size:124px;line-height:1.0}.u h2{font-size:84px;line-height:1.04}
-.u em{font-style:normal;color:inherit;background:linear-gradient(transparent 14%,#FFE27A 14% 92%,transparent 92%);padding:0 .1em;margin:0 -.1em}
-.u .eyebrow,.u .swipe{color:#8A5A00}.u .eyebrow{font-size:30px;letter-spacing:.1em}
-.u .lead{color:#4B4654;font-size:44px}.u .lead strong{color:#1A1720}.u .count,.u .bottom,.u .cta-sub{color:#6F6777}
-.u .wm-u{display:none}.ck i{border-color:#1A1720}.ck.ok i{background:#2E8B57;border-color:#2E8B57}
+# `tema: escuro` escrito na ficha: o fundo de sempre com a mesma letra grande do claro (os dois se revezam)
+CSS_ESCURO = """
+.u h1{font-size:120px;line-height:1.02;font-weight:500}.u h2{font-size:84px;font-weight:500}
+.u .eyebrow{font-size:28px;letter-spacing:.12em;color:#E0B84A}.u em,.u .swipe{color:#E0B84A}
+.u .lead{color:#B4ACC2;font-size:42px}.u .lead strong{color:#EDE8DF}.u .count,.u .bottom,.u .note,.u .cta-sub{color:#9088A0}
+.u .wm-u{opacity:.05}
 """
+# Checklist com a cara do checklist do Unnar: barra dourada, linhas em cartão, item feito riscado
 CSS_CHECKLIST = """
-.ck{display:flex;gap:28px;align-items:flex-start;font:500 48px/1.25 'Inter';padding:26px 0;border-top:2px solid rgba(144,136,160,.3)}
-.ck i{flex:0 0 54px;height:54px;border:5px solid #C8982E;border-radius:14px;margin-top:3px;display:grid;place-items:center}
-.ck.ok i{background:#C8982E}.ck.ok i::after{content:'';width:24px;height:12px;border:solid #fff;border-width:0 0 6px 6px;transform:rotate(-45deg) translate(2px,-3px)}
-.compacto .ck{font-size:36px;padding:13px 0;gap:22px}.compacto .ck i{flex-basis:38px;height:38px;border-width:4px;border-radius:10px}
+.barra{height:12px;border-radius:9px;background:#2A2733;margin-bottom:30px;overflow:hidden}.barra b{display:block;height:100%;border-radius:9px;background:#C8982E}
+.ck{display:flex;gap:28px;align-items:center;font:500 46px/1.22 'Inter';padding:28px 32px;border-radius:22px;background:#211E29;margin-bottom:18px}
+.ck i{flex:0 0 54px;height:54px;border:4px solid #5E5870;border-radius:14px;display:grid;place-items:center}
+.ck.ok i{background:#C8982E;border-color:#C8982E}.ck.ok i::after{content:'';width:24px;height:12px;border:solid #141008;border-width:0 0 6px 6px;transform:rotate(-45deg) translate(2px,-3px)}
+.ck.ok span{color:#9088A0;text-decoration:line-through;text-decoration-thickness:3px}
+.compacto .ck{font-size:35px;padding:12px 24px;gap:22px;margin-bottom:9px;border-radius:14px}.compacto .ck i{flex-basis:36px;height:36px;border-width:3px;border-radius:9px}
 """
 CHAVES = set(MARGEM) | {"monograma", "lado_a_lado"}
 
@@ -91,7 +90,9 @@ def _bloco(chave, valor, b, i_slide, primeiro, slide):
         return f'<div class="{mt}">{"".join(cards)}</div>'
     if chave == "checklist":
         linhas = [(x[4:], " ok") if x.startswith("[x] ") else (x, "") for x in valor]
-        return (f'<div class="{cls("compacto" if len(valor) > 6 else "")}">'
+        feitos = sum(1 for _, ok in linhas if ok)
+        barra = f'<div class="barra"><b style="width:{100 * feitos // len(linhas)}%"></b></div>' if feitos else ""
+        return (f'<div class="{cls("compacto" if len(valor) > 6 else "")}">{barra}'
                 + "".join(f'<div class="ck{ok}"><i></i><span>{_marca(x, b)}</span></div>' for x, ok in linhas) + "</div>")
     if chave == "passos":
         return f'<div class="{cls("steps")}">' + "".join(f'<div class="step"><span>{k}</span>{_marca(s, b)}</div>' for k, s in enumerate(valor, 1)) + "</div>"
@@ -212,9 +213,9 @@ def gerar(ficha_path, ficha, so_previa=False, quadros=None):
     b = ficha.get("marca")
     if b not in ("u", "v"):
         raise ErroFicha("marca: 'u' (Unnar) ou 'v' (Vorinn)")
-    tema = ficha.get("tema", "escuro")
-    if tema not in ("escuro", "claro", "papel") or (tema != "escuro" and b != "u"):
-        raise ErroFicha("tema: escuro, claro ou papel (claro e papel só com marca: u)")
+    tema = ficha.get("tema")
+    if tema not in (None, "escuro", "claro") or (tema and b != "u"):
+        raise ErroFicha("tema: escuro ou claro (só com marca: u; sem o campo, vale a letra antiga)")
     slides = ficha.get("slides") or []
     if not isinstance(slides, list) or not 1 <= len(slides) <= 10:
         raise ErroFicha("slides: de 1 a 10")
@@ -247,8 +248,8 @@ def gerar(ficha_path, ficha, so_previa=False, quadros=None):
             fontes = ["Inter", "Sora" if b == "v" else "Gelasio"]
             for i, m in enumerate(miolos):
                 html = _render.page(post, i, len(slides), m).replace("<style>", "<style>" + css_fontes, 1)
-                html = html.replace("</style>", CSS_CHECKLIST + {"claro": CSS_CLARO, "papel": CSS_PAPEL}.get(tema, "") + "</style>", 1)
-                if tema != "escuro":
+                html = html.replace("</style>", CSS_CHECKLIST + {"claro": CSS_CLARO, "escuro": CSS_ESCURO}.get(tema, "") + "</style>", 1)
+                if tema == "claro":
                     html = html.replace("-fundo-escuro.svg", "-fundo-claro.svg")
                 hp = tmp / f"slide-{i + 1}.html"
                 hp.write_text(html, encoding="utf-8")

@@ -122,9 +122,9 @@ legenda: |
   ...
 ```
 
-`tema` (só com `marca: u`): `escuro` (padrão), `claro` (creme, letra grande) ou `papel` (folha na prancheta).
+`tema` (só com `marca: u`): `escuro` ou `claro`, os dois com letra grande; revezam de um carrossel para o outro. Sem o campo, sai a letra menor dos posts antigos.
 
-Blocos de um slide, na ordem em que aparecem: `checklist` (itens com caixinha; `[x] ` na frente marca;
+Blocos de um slide, na ordem em que aparecem: `checklist` (itens com caixinha; `[x] ` na frente marca, risca e mostra a barra;
 acima de 6 itens a letra diminui), `selo`, `titulo` (ou `h1`/`h2`), `texto`
 (texto ou lista de parágrafos; `**negrito**`), `grande`, `lista` (itens com `titulo` e
 `texto`, ou só frases), `cartoes` (com `lado_a_lado: true` ficam em 2 colunas), `passos`,

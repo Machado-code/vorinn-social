@@ -75,8 +75,9 @@ Divulgar a Vorinn e, principalmente, o Unnar no Instagram para conseguir cliente
   - o gancho está inteiro no primeiro quadro, como cena, nunca como pergunta;
   - toda peça tem motivo para mandar a alguém (Reel) ou guardar (carrossel), e a legenda diz qual;
   - nomes, conversas e arquivos são inventados; nada de marca de aplicativo real na tela.
-- **Capas de carrossel** (30/12/2026): fundo claro ou colorido e letra grande (`tema: claro` ou `papel` na
-  ficha), e duas capas seguidas nunca com o mesmo tema. Nunca tela do sistema cortada na capa.
+- **Capas de carrossel** (30/12/2026): letra grande e só as cores do Unnar, **intercalando escuro e
+  claro** (`tema: escuro` e `tema: claro` na ficha), para seguir o sistema e o que já foi postado. Nada de
+  fundo colorido (o Matheus recusou a prancheta amarela). Nunca tela do sistema cortada na capa.
 - Não usar: pedido de comentário com palavra-chave ("Comente UNNAR…"), gancho sobre IA
   ("Pedi pra IA criar…"), avatar ou voz. A chamada é o WhatsApp pelo link da bio.
 - Sem skill de vídeo de terceiros por enquanto: os Reels saem dos scripts deste
