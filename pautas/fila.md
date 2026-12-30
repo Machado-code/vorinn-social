@@ -9,9 +9,9 @@ carrossel. O cenário não se repete na mesma semana nem na seguinte, e só assu
 
 | Data | Peça | Cenário e ideia | Status |
 |---|---|---|---|
-| seg 04/01 | Reel 7 (`reels/2027-01/reel-07-grupo-da-equipe`) | conversa: o grupo da equipe na véspera | pronto, aguardando aprovo |
-| qua 06/01 | Carrossel (`posts/2027-01/checklist-da-vespera`) | tema escuro: 12 coisas para conferir na véspera | pronto, aguardando aprovo |
-| sex 08/01 | Reel 8 (`reels/2027-01/reel-08-escala-final`) | pasta do computador: escala_final_v2_AGORA_VAI | pronto, aguardando aprovo |
+| seg 04/01 | Reel 7 (`reels/2027-01/reel-07-grupo-da-equipe`) | conversa: o grupo da equipe na véspera | agendado (aprovado em 30/12, PR #23) |
+| qua 06/01 | Carrossel (`posts/2027-01/checklist-da-vespera`) | tema escuro: 12 coisas para conferir na véspera | agendado (aprovado em 30/12, PR #23) |
+| sex 08/01 | Reel 8 (`reels/2027-01/reel-08-escala-final`) | pasta do computador: escala_final_v2_AGORA_VAI | agendado (aprovado em 30/12, PR #23) |
 | seg 11/01 | Reel 9 | tela de bloqueio: o celular de quem organiza, às 6h do sábado do evento | a fazer (cenário novo) |
 | qua 13/01 | Carrossel | tema claro, para guardar: o que combinar com o freelancer antes de escalar | a fazer |
 | sex 15/01 | Reel 10 | lado a lado: o que o cliente vê x o que a equipe vê | a fazer (cenário novo) |
@@ -79,7 +79,7 @@ assunto, pule para a próxima.
 | 09 Despesas e avisos | sex 11/12 | publicado |
 | 08 IA para advocacia | seg 14/12 | publicado (saiu da qua 09/12, dia do Reel 3; fica antes do recesso forense de 20/12) |
 | 05 Automação | sex 18/12 | publicado (saiu da qua 02/12, dia do Reel 2) |
-| 03 Quem já confirmou? | sem data | sai da agenda com o aprovo da semana de 04/01 (mesmo assunto do Reel 7; antes, saiu de 14/12: repetia o gancho do Reel 1 e caía na semana do Reel 4, Confirmação; também evita as semanas dos Reels 5, Check-in, e 6, Despesas) |
+| 03 Quem já confirmou? | sem data | virou rascunho no Buffer em 30/12 (mesmo assunto do Reel 7; antes, saiu de 14/12: repetia o gancho do Reel 1 e caía na semana do Reel 4, Confirmação; também evita as semanas dos Reels 5, Check-in, e 6, Despesas) |
 
 ### Carrosséis novos (`posts/2026-12/`)
 | Post | Data | Status |
