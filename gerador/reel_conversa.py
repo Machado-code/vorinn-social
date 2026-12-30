@@ -181,6 +181,10 @@ def _audio(arq, total, sons, teclas):
             for d in (0, .07):
                 n = int(sr * .012)
                 por(t + d, rng.normal(0, 1, n) * np.exp(-np.arange(n) / sr * 500) * .4)
+        elif s == "tampa":
+            tom(t, 120, 52, .22, .9, 20)
+            n = int(sr * .05)
+            por(t, rng.normal(0, 1, n) * np.exp(-np.arange(n) / sr * 90) * .35)
         elif s == "banner":
             tom(t, 1320, 1320, .16, .4, 16)
             tom(t + .11, 1760, 1760, .3, .4, 12)

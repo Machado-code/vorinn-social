@@ -76,6 +76,8 @@ Divulgar a Vorinn e, principalmente, o Unnar no Instagram para conseguir cliente
   - toda peça tem motivo para mandar a alguém (Reel) ou guardar (carrossel), e a legenda diz qual;
   - a cena precisa parecer gravada, não desenhada: interface completa, letra e detalhes de sistema de
     verdade, tela filmada ou gravação de tela (o Matheus recusou a primeira pasta, chapada, como amadora);
+  - problema e solução são cenas separadas: a do Unnar tem outro fundo (claro e limpo) e diz em uma ou duas
+    frases o que resolve. No mesmo cenário do caos, ela parece parte do problema (Matheus, 30/12);
   - nomes, conversas e arquivos são inventados; nada de marca de aplicativo real na tela.
 - **Capas de carrossel** (30/12/2026): letra grande e só as cores do Unnar, **intercalando escuro e
   claro** (`tema: escuro` e `tema: claro` na ficha), para seguir o sistema e o que já foi postado. Nada de

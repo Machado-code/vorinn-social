@@ -715,7 +715,7 @@ class TestReelsDeCena(unittest.TestCase):
                 self.assertEqual(tempos, sorted(tempos))
                 self.assertLess(dados["fim"], dados["total"])
                 self.assertLess(dados["total"], 22)
-                self.assertTrue(all(t < dados["fim"] for t, _ in sons))
+                self.assertTrue(all(t < dados["total"] for t, _ in sons))
                 self.assertEqual(comum.conferir_texto(textos), [])
 
     def test_erros_da_ficha(self):
