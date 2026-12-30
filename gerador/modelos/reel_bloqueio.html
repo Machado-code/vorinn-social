@@ -1,0 +1,79 @@
+<!doctype html><meta charset="utf-8"><style>
+/*FONTES*/
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#050506;position:relative;font-family:Inter,"Noto Color Emoji",sans-serif;color:#fff}
+#cam{position:absolute;left:0;top:0;transform-origin:0 0}
+#mesa{position:absolute;left:-360px;top:-440px;width:1800px;height:2800px;background-size:100% 100%;filter:brightness(.66) saturate(.85)}
+#noite{position:absolute;left:-360px;top:-440px;width:1800px;height:2800px;background:radial-gradient(circle 900px at 88% 10%,#ffb45e55,transparent),linear-gradient(200deg,#0000 30%,#02040ccc)}
+#luz{position:absolute;left:-360px;top:-440px;width:1800px;height:2800px;background:radial-gradient(ellipse 760px 1130px at 900px 1430px,#9dbcff40 40%,#86a8ff1c 70%,transparent);mix-blend-mode:screen}
+#cad{position:absolute;left:-330px;top:1240px;width:470px;height:900px;background:linear-gradient(90deg,#d9d3c4,#f1ece0);transform:rotate(-13deg);filter:blur(7px) brightness(.42);border-radius:10px}#cad i{position:absolute;left:40px;right:30px;height:5px;background:#5b6a8c}
+#can{position:absolute;left:880px;top:-60px;width:34px;height:520px;border-radius:17px;background:linear-gradient(90deg,#10131a,#3c4557,#0c0e13);transform:rotate(24deg);filter:blur(8px)}
+#som{position:absolute;left:92px;top:104px;width:900px;height:1880px;border-radius:120px;background:#000;filter:blur(34px);opacity:.85}
+#fone{position:absolute;left:84px;top:84px;width:912px;height:1890px;border-radius:124px;background:#08090b;box-shadow:inset 0 0 0 4px #6d7078,inset 0 0 0 9px #26282d,inset 0 0 0 22px #000}
+#bt{position:absolute;right:-7px;top:470px;width:9px;height:190px;border-radius:4px;background:#44474e}
+#costas{position:absolute;inset:0;border-radius:124px;background:linear-gradient(140deg,#30343c,#15171b 60%);box-shadow:inset 0 0 0 4px #6d7078;visibility:hidden}
+#costas b{position:absolute;right:64px;top:64px;width:300px;height:310px;border-radius:84px;background:#1d2025;box-shadow:0 0 0 3px #43474f,0 8px 20px #0008}#costas u{position:absolute;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#4c5f86 0 9%,#0d1016 24% 52%,#26292f 54%)}
+#tela{position:absolute;inset:22px;border-radius:102px;overflow:hidden;background:#0d1a30}
+#wp{position:absolute;inset:-30px;background:radial-gradient(circle 210px at 71% 27%,#ffe8c4,#ffd29a55 46%,transparent 72%),radial-gradient(ellipse 900px 330px at 20% 68%,#22395f,transparent 72%),radial-gradient(ellipse 800px 260px at 92% 76%,#142a4c,transparent 74%),linear-gradient(#22345e,#7c6a93 30%,#d98f7f 48%,#33507c 62%,#0c1830);filter:blur(9px)}
+#ilha{position:absolute;left:50%;top:24px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:#000}
+#st{position:absolute;left:66px;right:58px;top:26px;font-size:32px;font-weight:600;display:flex;align-items:center}#st span:last-child{margin-left:auto;display:flex;gap:14px;align-items:center;font-size:28px}
+#bat{width:52px;height:25px;border:3px solid #fff;border-radius:8px;padding:2px;opacity:.95}#bat i{display:block;width:6px;height:100%;border-radius:2px;background:#ff4b3e}
+#dia{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:38px;font-weight:500}
+#hr{position:absolute;left:0;right:0;top:366px;text-align:center;font-size:196px;font-weight:600;letter-spacing:-9px;line-height:1.1;font-variant-numeric:tabular-nums}
+#ns{position:absolute;left:26px;right:26px;top:604px}
+.n{position:absolute;left:0;right:0;height:142px;border-radius:44px;background:#e9edf5d9;color:#14161b;padding:0 30px 0 26px;display:flex;align-items:center;gap:24px;box-shadow:0 8px 26px #0002}
+.n .av{width:92px;height:92px;border-radius:50%;flex:none;position:relative}.n .av svg{position:absolute;right:-8px;bottom:-6px}
+.n b{font-size:35px;font-weight:650;letter-spacing:-.6px;display:block;white-space:nowrap}.n p{font-size:38px;letter-spacing:-.6px;line-height:1.24;white-space:nowrap}.n small{position:absolute;right:32px;top:25px;font-size:26px;color:#4d525e}
+#rp{position:absolute;left:70px;right:70px;bottom:60px;display:flex;justify-content:space-between}#rp i{width:104px;height:104px;border-radius:50%;background:#0006;display:grid;place-items:center}
+#veu{z-index:40;position:absolute;inset:0;background:#0008}
+#al{z-index:41;position:absolute;left:112px;right:112px;top:760px;border-radius:52px;background:#f2f3f7f5;color:#14161b;text-align:center;box-shadow:0 40px 100px #000a;overflow:hidden}
+#al h3{font-size:43px;padding:50px 30px 8px;letter-spacing:-.8px}#al p{font-size:36px;padding:0 30px 42px}#al div{border-top:2px solid #c9ccd5;font-size:40px;color:#0a63d8;padding:28px;font-weight:500}
+#vid{position:absolute;inset:0;border-radius:102px;background:linear-gradient(118deg,#fff1 0,#ffffff17 22%,#0000 23% 61%,#ffffff0d 62% 70%,#0000 71%)}
+.tela{position:absolute;inset:0;pointer-events:none}
+#vig{background:radial-gradient(ellipse 84% 76% at 50% 47%,#0000 55%,#000000b8);z-index:3}
+#foco{backdrop-filter:blur(3px);-webkit-mask:linear-gradient(#000,#0000 10%,#0000 80%,#000);z-index:2}
+#grao{position:absolute;left:-300px;top:-300px;width:1700px;height:2560px;z-index:4;opacity:.2;mix-blend-mode:overlay}
+#clar{background:#000;z-index:5}
+#hook{position:absolute;z-index:8;left:0;right:0;top:238px;text-align:center;font-weight:750;font-size:60px;line-height:1.46;letter-spacing:-1.6px}
+#hook span{background:#fff;color:#0d0d0f;padding:8px 26px 12px;border-radius:18px;white-space:nowrap}
+/*SOLUCAO_CSS*/
+</style>
+<div id="cam"><div id="mesa"></div><div id="cad"></div><div id="noite"></div><div id="can"></div><div id="luz"></div><div id="som"></div>
+<div id="fone"><div id="bt"></div><div id="tela"><div id="wp"></div><div id="st"><span id="op"></span><span><svg width="38" height="28" fill="#fff"><path d="M0 28h7V19H0zM10 28h7V13h-7zM20 28h7V7h-7zM30 28h7V0h-7z"/></svg><em style="font-style:normal" id="pc"></em><div id="bat"><i></i></div></span></div><div id="ilha"></div>
+<div id="dia"></div><div id="hr"></div><div id="ns"></div>
+<div id="rp"><i><svg width="46" height="46" fill="#fff"><path d="M15 3h16v8l-4 6v26h-8V17l-4-6z"/></svg></i><i><svg width="50" height="46" fill="none" stroke="#fff" stroke-width="4"><path d="M4 12h10l5-7h12l5 7h10v28H4z"/><circle cx="25" cy="25" r="8"/></svg></i></div>
+<div id="veu"></div><div id="al"><h3></h3><p></p><div></div></div><div id="vid"></div></div><div id="costas"><b><u style="left:28px;top:28px"></u><u style="left:28px;top:164px"></u><u style="right:28px;top:96px"></u></b></div></div></div>
+<div class="tela" id="foco"></div><div class="tela" id="vig"></div><canvas id="grao" width="850" height="1280"></canvas><div class="tela" id="clar"></div>
+<div id="hook"></div><!--SOLUCAO-->
+<script>
+const D=/*DADOS*/;
+const $=i=>document.getElementById(i),q=s=>document.querySelector(s),X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)};
+$('hook').innerHTML=D.gancho.map(l=>`<span>${l}</span>`).join('<br>');$('dia').textContent=D.dia;$('op').textContent='';$('pc').textContent=D.bateria+'%';$('mesa').style.backgroundImage=`url("${D.madeira}")`;
+const selo={mensagem:'<svg width="42" height="42"><circle cx="21" cy="21" r="20" fill="#2f8f63" stroke="#e9edf5" stroke-width="3"/><path d="M11 13h20v13H19l-5 5v-5h-3z" fill="#fff"/></svg>',chamada:'<svg width="42" height="42"><circle cx="21" cy="21" r="20" fill="#d9473c" stroke="#e9edf5" stroke-width="3"/><path d="M14 11l5 5-2 3c1 3 3 5 6 6l3-2 5 5c-2 4-6 4-10 2-6-3-9-7-11-12-1-4 1-6 4-7z" fill="#fff"/></svg>'};
+$('ns').innerHTML=D.itens.map(m=>`<div class="n"><div class="av" style="background:${m.fundo}">${selo[m.tipo]}</div><div><b>${X(m.de)}</b><p>${X(m.x)}</p></div><small>${m.h}</small></div>`).join('');
+q('#al h3').textContent=D.alerta.titulo;q('#al p').textContent=D.alerta.texto;q('#al div').textContent=D.alerta.botao;
+(()=>{const g=$('grao').getContext('2d'),d=g.createImageData(850,1280);let s=7;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=80+s%150;d.data[i]=v+(s>>8)%16;d.data[i+1]=v;d.data[i+2]=v+(s>>12)%22;d.data[i+3]=255}g.putImageData(d,0,0)})();
+/*SOLUCAO_JS*/
+const E=[...document.querySelectorAll('.n')],PASSO=156;
+window.ready=()=>{};
+const mao=(t,a,f)=>a*(Math.sin(t*f)+.6*Math.sin(t*f*1.73+1.3)+.35*Math.sin(t*f*3.1+.7));
+window.seek=t=>{
+ let hora=D.hora;
+ E.forEach((e,i)=>{const m=D.itens[i];if(t>=m.t&&m.t>0)hora=m.h;
+  let y=0;for(let j=i+1;j<E.length;j++)y+=PASSO*out((t-D.itens[j].t)/.34);
+  const p=(t-m.t)/.34,a=out(p);e.style.visibility=t>=m.t?'visible':'hidden';e.style.opacity=cl(p*3)*(1-.9*cl((y-1010)/120));e.style.transform=`translateY(${y-(1-a)*70}px) scale(${.9+.1*a})`;e.style.zIndex=i});
+ $('hr').textContent=hora;
+ const al=cl((t-D.alerta.t)/.14);$('veu').style.opacity=al;$('al').style.visibility=al?'visible':'hidden';$('al').style.opacity=al;$('al').style.transform=`scale(${1.12-.12*out(al)})`;
+ // vibração: o aparelho treme e escorrega um pouco na madeira a cada aviso
+ let vx=0,vr=0,desl=0;D.vibra.forEach((v,i)=>{const d=t-v;if(d>=0){desl+=out(d/.4)*(i%2?-3.2:2.4);[0,.24].forEach(o=>{const k=d-o;if(k>=0&&k<.17){vx+=5*Math.sin(k*190);vr+=.13*Math.sin(k*230+1)}})}});
+ // virar o celular para baixo
+ const u=cl((t-D.vira)/.46),an=Math.PI*io(u),sobe=Math.sin(Math.PI*u);
+ $('fone').style.transform=`translate(${vx+desl}px,${-46*sobe}px) rotate(${-2.2+vr+desl*.05}deg) scale(${(1+.07*sobe)*Math.max(.012,Math.abs(Math.cos(an)))},${1+.07*sobe})`;
+ const vir=Math.cos(an)<0;$('costas').style.visibility=vir?'visible':'hidden';$('tela').style.display=vir?'none':'block';
+ $('som').style.transform=`translate(${desl}px,${50*sobe}px) rotate(-2.2deg) scale(${Math.max(.1,Math.abs(Math.cos(an)))},1)`;$('som').style.opacity=.85-.4*sobe;$('luz').style.opacity=vir?.05:.85+.15*al;
+ const z=t<D.alerta.t?.85+.16*io((t-.5)/3.2)+.02*cl(t/D.alerta.t):1.03-.12*io((t-D.alerta.t-.9)/1);
+ $('cam').style.transform=`translate(540px,960px) perspective(3600px) rotateX(${5+mao(t,.12,1.1)}deg) rotateY(${2.4+mao(t+5,.18,.9)}deg) rotate(${mao(t+2,.12,1.2)}deg) scale(${z*(1+mao(t+4,.0018,1.4))}) translate(${-540+mao(t,3.2,2)}px,${-960+mao(t+9,4,1.7)}px)`;
+ const n=Math.round(t*30);$('grao').style.transform=`translate(${(n*137)%290}px,${(n*211)%290}px)`;
+ $('clar').style.opacity=.02+.016*Math.sin(t*6.1);$('hook').style.visibility=t>=D.vira?'hidden':'visible';solucao(t)};
+</script>
