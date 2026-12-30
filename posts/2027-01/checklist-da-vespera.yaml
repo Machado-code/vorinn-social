@@ -1,0 +1,60 @@
+# Carrossel de qua 06/01/2027: feito para salvar (folha de papel na prancheta, letra grande). Tema da fila: "nada esquecido na véspera".
+tipo: carrossel
+marca: u
+tema: papel
+saida: posts/2027-01/checklist-da-vespera
+slides:
+  - titulo: "12 coisas para conferir *na véspera* do evento."
+    checklist: ["[x] Equipe", "[x] Local", "[x] Equipamento", "Cliente"]
+  - selo: Equipe
+    titulo: Quem *vai mesmo*?
+    checklist:
+      - Cada pessoa confirmou, uma por uma
+      - Todo mundo sabe o horário de chegada
+      - Tem alguém de reserva para o imprevisto
+  - selo: Local
+    titulo: Chegar *sem susto*.
+    checklist:
+      - Nome e telefone de quem abre o espaço
+      - Onde estacionar e por onde descarregar
+      - Plano para chuva, se tiver área aberta
+  - selo: Equipamento
+    titulo: O que *trava o dia*.
+    checklist:
+      - Baterias carregadas, as reservas também
+      - Cartões vazios e separados
+      - Extensão, fita e adaptador na mala
+  - selo: Cliente
+    titulo: O que *foi combinado*.
+    checklist:
+      - Roteiro do dia com os horários
+      - Lista das fotos que não podem faltar
+      - Quem decide no dia, sem precisar ligar para os noivos
+  - titulo: Os 12 *numa página*.
+    checklist:
+      - Equipe confirmada, uma por uma
+      - Horário de chegada avisado
+      - Alguém de reserva
+      - Contato de quem abre o espaço
+      - Estacionamento e descarga
+      - Plano para chuva
+      - Baterias e reservas carregadas
+      - Cartões vazios
+      - Extensão, fita e adaptador
+      - Roteiro com horários
+      - Lista de fotos
+      - Quem decide no dia
+  - selo: No Unnar
+    titulo: "Cada evento com\n*o seu checklist*."
+    texto: "Os itens do evento, o que já foi feito, quem marcou e quando. Sem depender da memória de ninguém."
+    cta: {botao: "Conheça o Unnar", sub: "Link na bio"}
+legenda: |
+  Salve para abrir na próxima véspera de evento. ✅
+
+  São 12 itens, em quatro partes: equipe, local, equipamento e cliente. A página 6 tem todos juntos, para mandar no grupo da equipe.
+
+  O que não pode faltar na sua véspera e ficou de fora?
+
+  No Unnar, cada evento tem o seu checklist, e o painel mostra o que já foi feito, quem marcou e quando.
+
+  #cerimonialista #fotografiadeeventos #produtoradeeventos #checklistdeevento

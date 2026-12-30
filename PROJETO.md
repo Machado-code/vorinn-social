@@ -67,6 +67,16 @@ Divulgar a Vorinn e, principalmente, o Unnar no Instagram para conseguir cliente
   legenda palavra por palavra com a palavra-chave em Gelasio itálico dourado numa caixa de
   seleção; a tela do console liga e vira o cartão com a tela real; fecho padrão. 15 a 20 s,
   sem voz. Modelo e receita: `reels/modelos/mesa-de-controle.html` e `.md`.
+- **Desde 30/12/2026: Reels de cena, em rodízio** (a "Mesa de controle" terminou no Reel 6). Uma situação
+  que quem trabalha com evento reconhece, encenada de um jeito realista (tela de celular, computador,
+  papel), com fecho curto na tela real do Unnar. Sem rosto, sem voz. 12 a 18 s. Regras:
+  - o cenário não se repete na mesma semana nem na seguinte: o seguidor não pode pensar "já vi isso".
+    Cenários e datas em `pautas/fila.md`;
+  - o gancho está inteiro no primeiro quadro, como cena, nunca como pergunta;
+  - toda peça tem motivo para mandar a alguém (Reel) ou guardar (carrossel), e a legenda diz qual;
+  - nomes, conversas e arquivos são inventados; nada de marca de aplicativo real na tela.
+- **Capas de carrossel** (30/12/2026): fundo claro ou colorido e letra grande (`tema: claro` ou `papel` na
+  ficha), e duas capas seguidas nunca com o mesmo tema. Nunca tela do sistema cortada na capa.
 - Não usar: pedido de comentário com palavra-chave ("Comente UNNAR…"), gancho sobre IA
   ("Pedi pra IA criar…"), avatar ou voz. A chamada é o WhatsApp pelo link da bio.
 - Sem skill de vídeo de terceiros por enquanto: os Reels saem dos scripts deste
@@ -89,8 +99,10 @@ Divulgar a Vorinn e, principalmente, o Unnar no Instagram para conseguir cliente
 ## Conteúdo
 - Linhas: dor da operação de eventos; Unnar em uso (um recurso por post); freelancer
   (uma conta para várias empresas); Vorinn (automações, IA aplicada, sistemas sob medida).
-- Ritmo: segunda, quarta e sexta; um Reel por semana e dois carrosséis. Qualidade antes
-  de volume: nada de um vídeo por dia.
+- Ritmo (desde 30/12/2026): Reel na segunda e na sexta, carrossel para guardar na quarta. Qualidade
+  antes de volume: nada de um vídeo por dia.
+- De 04/01 a 29/01/2027, só assunto de eventos e fotografia (sem advocacia nem automação), para o
+  Instagram entender para quem mostrar o perfil.
 - Ciclo de métricas: toda semana, antes de montar o lote, o claude.ai lê no Buffer o
   alcance, os salvamentos e os compartilhamentos dos posts publicados e repete o tema ou o
   formato que funcionou. Com 3 posts por semana, só tirar conclusão depois de 4 a 6
@@ -98,7 +110,7 @@ Divulgar a Vorinn e, principalmente, o Unnar no Instagram para conseguir cliente
 - Lote 1 (aprovado em 26/11/2026): `posts/2026-11/lote-1/`, 9 carrosséis.
   Agenda: posts 1 a 3 no dia do lançamento, depois segunda, quarta e sexta.
 - Reel 1 "Quem já confirmou?": `reels/2026-11/` (abre o perfil no lançamento).
-- Reels de quarta: série "Mesa de controle", um recurso por semana (fila em
+- Reels de quarta até 30/12/2026: série "Mesa de controle", um recurso por semana (fila em
   `pautas/fila.md`). Reel 2 pronto: `reels/2026-12/reel-02-mesa-de-controle.mp4`.
   Depois de 4 episódios, comparar com o Reel 1 (tela gravada) em alcance, retenção,
   salvamentos e compartilhamentos; se a série ganhar, a sexta também pode virar Reel.

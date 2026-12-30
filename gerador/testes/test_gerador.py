@@ -22,7 +22,7 @@ sys.path.insert(0, str(RAIZ))
 import yaml  # noqa: E402
 
 from gerador import __main__ as cli  # noqa: E402
-from gerador import comum, reel_mesa  # noqa: E402
+from gerador import comum, reel_conversa, reel_mesa, reel_pasta  # noqa: E402
 from gerador.comum import ErroAmbiente, ErroFicha  # noqa: E402
 
 PORTAL = "assets/unnar/gravacoes/portal-05-aviso-de-escala-no-sino.mp4"    # 1080x1920
@@ -664,7 +664,7 @@ class LinhaDeComando(unittest.TestCase):
     def test_erros_de_ficha_dao_2(self):
         casos = [([self.ficha("# nada\n")], "a ficha está vazia"), ([self.ficha("tipo: reel\ngancho: \"x\n")], "YAML inválido"),
                  ([self.ficha("- a\n- b\n")], "a ficha está vazia ou não é uma lista de campos"),
-                 ([str(pasta() / "nao-existe.yaml")], "não consegui abrir a ficha"), ([self.ficha("tipo: post\n")], "tipo: reel-mesa ou carrossel"),
+                 ([str(pasta() / "nao-existe.yaml")], "não consegui abrir a ficha"), ([self.ficha("tipo: post\n")], "tipo: reel-conversa, reel-pasta, reel-mesa ou carrossel"),
                  ([self.ficha("tipo: reel-mesa\n"), "--quadros", "a,b"], "--quadros: segundos separados por vírgula"),
                  ([self.ficha("tipo: reel-mesa\ngancho: \"Quem trabalha no *sábado*?\"\n", enc="cp1252")], "precisa estar em UTF-8")]
         for argv, trecho in casos:
@@ -698,6 +698,35 @@ class LinhaDeComando(unittest.TestCase):
         self.assertEqual(cod, 0)
         self.assertEqual((visto["ficha"]["saida"], visto["so_previa"], visto["quadros"]), ("C:/teste/x", True, [1.0, 2.5]))
         self.assertTrue(out.strip().endswith("OK"))
+
+
+class TestReelsDeCena(unittest.TestCase):
+    """Conversa e pasta: as fichas reais montam em ordem de tempo e os erros da ficha aparecem."""
+
+    def ficha(self, nome):
+        return yaml.safe_load((RAIZ / "reels" / "2027-01" / nome).read_text(encoding="utf-8"))
+
+    def test_fichas_de_janeiro(self):
+        for mod, nome in ((reel_conversa, "reel-07-grupo-da-equipe.yaml"), (reel_conversa, "reserva-freela-no-sabado.yaml"),
+                          (reel_pasta, "reel-08-escala-final.yaml")):
+            with self.subTest(nome):
+                dados, sons, teclas, textos = mod.montar(self.ficha(nome), RAIZ / "reels" / "2027-01")
+                tempos = [i["t"] for i in dados["itens"]]
+                self.assertEqual(tempos, sorted(tempos))
+                self.assertLess(dados["fim"], dados["total"])
+                self.assertLess(dados["total"], 22)
+                self.assertTrue(all(t < dados["fim"] for t, _ in sons))
+                self.assertEqual(comum.conferir_texto(textos), [])
+
+    def test_erros_da_ficha(self):
+        f = self.ficha("reel-07-grupo-da-equipe.yaml")
+        f["mensagens"].append({"quem": "Bia"})
+        with self.assertRaises(ErroFicha):
+            reel_conversa.montar(f, RAIZ)
+        f = self.ficha("reel-08-escala-final.yaml")
+        del f["aviso"]
+        with self.assertRaises(ErroFicha):
+            reel_pasta.montar(f, RAIZ)
 
 
 if __name__ == "__main__":

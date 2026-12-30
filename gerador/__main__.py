@@ -81,10 +81,14 @@ def main(argv):
         tipo = ficha.get("tipo")
         if tipo == "reel-mesa":
             from . import reel_mesa as mod
+        elif tipo == "reel-conversa":
+            from . import reel_conversa as mod
+        elif tipo == "reel-pasta":
+            from . import reel_pasta as mod
         elif tipo == "carrossel":
             from . import carrossel as mod
         else:
-            raise ErroFicha("tipo: reel-mesa ou carrossel")
+            raise ErroFicha("tipo: reel-conversa, reel-pasta, reel-mesa ou carrossel")
         r = mod.gerar(ficha_path, ficha, so_previa=op.get("previa", False), quadros=quadros)
     except ErroFicha as e:
         print(f"ERRO NA FICHA: {e}")

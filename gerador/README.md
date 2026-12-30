@@ -42,6 +42,25 @@ arquivo **sem extensão**: `--saida /tmp/teste/reel` gera `reel.html`, `reel.mp4
 Testes rápidos, sem navegador nem ffmpeg (na raiz do repositório):
 `python -B -m unittest discover -s gerador/testes`.
 
+## Reels de cena (`tipo: reel-conversa` e `tipo: reel-pasta`)
+Cada cenário é um tipo; eles se revezam (veja `pautas/fila.md`). Exemplos: `reels/2027-01/*.yaml`. Os
+tempos, o teclado, o cursor e os sons saem sozinhos. Comum aos dois:
+- `gancho`: até 2 linhas (`\n`), inteiro no primeiro quadro; com `?` sai REVISAR;
+- `fecho`: `titulo`, `fundo` (`escuro` ou `claro`) e `tela` (`arquivo`, `corte` e `destaque` em pixels da imagem);
+- alvo de 12 a 18 s (acima de 22 s sai REVISAR).
+
+**Conversa:** `conversa: {nome, sub, foto, grupo}` e `mensagens`, na ordem. Cada item é um destes:
+`{eu: ...}` (digitada no teclado), `{de: Bia, texto: ...}` ou `{de: Bia, audio: "4:47"}`,
+`{aviso: ...}` (com `participantes`), `{banner: {de, texto, foto}}` (notificação no topo) e
+`{rascunho: ...}` (digitada e não enviada). Opcionais: `hora` (entre aspas), `pausa` (segundos), `foto` e
+`antes: true` (já está na tela). Fotos: `festa`, `por-do-sol`, `caixa-de-som`, `sem-foto`, `flor`, `praia`, `camera`.
+
+**Pasta:** `pasta` (nome da janela), `arquivos` (3 a 9 itens `{nome, quando: "sex 17:02", digita: true}`)
+e `aviso: {titulo, texto, botoes}`, que abre no fim.
+
+Cenário novo: um módulo com `montar` e um modelo em `modelos/` com `ready()` e `seek(t)`; a prévia, as
+checagens, o vídeo e os sons vêm de `reel_conversa.gravar`.
+
 ## Reels "Mesa de controle" (`tipo: reel-mesa`)
 
 ```yaml
@@ -103,7 +122,10 @@ legenda: |
   ...
 ```
 
-Blocos de um slide, na ordem em que aparecem: `selo`, `titulo` (ou `h1`/`h2`), `texto`
+`tema` (só com `marca: u`): `escuro` (padrão), `claro` (creme, letra grande) ou `papel` (folha na prancheta).
+
+Blocos de um slide, na ordem em que aparecem: `checklist` (itens com caixinha; `[x] ` na frente marca;
+acima de 6 itens a letra diminui), `selo`, `titulo` (ou `h1`/`h2`), `texto`
 (texto ou lista de parágrafos; `**negrito**`), `grande`, `lista` (itens com `titulo` e
 `texto`, ou só frases), `cartoes` (com `lado_a_lado: true` ficam em 2 colunas), `passos`,
 `tela` (`capa`, `larga`, `corte` ou `celular`, que põe o texto ao lado; `nota` opcional),

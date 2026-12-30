@@ -14,7 +14,35 @@ _render = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_render)
 
 MARGEM = {"selo": "", "titulo": "mt32", "h1": "mt32", "h2": "mt32", "texto": "mt32", "grande": "mt40", "lista": "mt48",
-          "cartoes": "mt48", "passos": "mt48", "tela": "mt56", "cta": "mt56", "nota": "mt24"}
+          "cartoes": "mt48", "checklist": "mt48", "passos": "mt48", "tela": "mt56", "cta": "mt56", "nota": "mt24"}
+# `tema: claro` (só Unnar): fundo creme e letra grande, para a capa se destacar no feed (30/12/2026)
+CSS_CLARO = """
+.u{background:#F5EFE3;color:#1A1720}
+.u .bg{background:radial-gradient(circle at 92% 0%,rgba(200,152,46,.22),transparent 42%)}
+.u h1,.u h2,.u h3{color:#1A1720}.u h1{font-size:124px;line-height:1.02;font-weight:500}.u h2{font-size:84px;font-weight:500}
+.u em,.u .eyebrow,.u .swipe{color:#94690F}.u .eyebrow{font-size:28px;letter-spacing:.12em}
+.u .list .item p,.u .card p{color:#57505F}.u .lead{color:#57505F;font-size:42px}.u .lead strong{color:#1A1720}
+.u .count,.u .bottom,.u .note{color:#6F6777}
+.u .shot{border:0;box-shadow:0 24px 60px rgba(60,40,10,.28)}
+"""
+# `tema: papel`: folha de papel presa numa prancheta (06/01/2027)
+CSS_PAPEL = """
+.u{background:#E3A92F;color:#1A1720;padding:120px 112px 92px}
+.u .bg{inset:64px 48px 44px;background:repeating-linear-gradient(#fff 0 58px,#EEF1F6 58px 60px);border-radius:14px;box-shadow:0 26px 60px rgba(70,40,0,.38)}
+.u .bg::before{content:'';position:absolute;left:50%;top:-44px;width:330px;height:86px;margin-left:-165px;border-radius:20px 20px 12px 12px;background:linear-gradient(#5b5f69,#2f323a);box-shadow:0 8px 16px rgba(0,0,0,.3)}
+.u .bg::after{content:'';position:absolute;left:50%;top:-30px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#E3A92F}
+.u h1,.u h2{font-family:'Inter';font-weight:800;letter-spacing:-.035em;word-spacing:.06em;color:#1A1720}.u h1{font-size:124px;line-height:1.0}.u h2{font-size:84px;line-height:1.04}
+.u em{font-style:normal;color:inherit;background:linear-gradient(transparent 14%,#FFE27A 14% 92%,transparent 92%);padding:0 .1em;margin:0 -.1em}
+.u .eyebrow,.u .swipe{color:#8A5A00}.u .eyebrow{font-size:30px;letter-spacing:.1em}
+.u .lead{color:#4B4654;font-size:44px}.u .lead strong{color:#1A1720}.u .count,.u .bottom,.u .cta-sub{color:#6F6777}
+.u .wm-u{display:none}.ck i{border-color:#1A1720}.ck.ok i{background:#2E8B57;border-color:#2E8B57}
+"""
+CSS_CHECKLIST = """
+.ck{display:flex;gap:28px;align-items:flex-start;font:500 48px/1.25 'Inter';padding:26px 0;border-top:2px solid rgba(144,136,160,.3)}
+.ck i{flex:0 0 54px;height:54px;border:5px solid #C8982E;border-radius:14px;margin-top:3px;display:grid;place-items:center}
+.ck.ok i{background:#C8982E}.ck.ok i::after{content:'';width:24px;height:12px;border:solid #fff;border-width:0 0 6px 6px;transform:rotate(-45deg) translate(2px,-3px)}
+.compacto .ck{font-size:36px;padding:13px 0;gap:22px}.compacto .ck i{flex-basis:38px;height:38px;border-width:4px;border-radius:10px}
+"""
 CHAVES = set(MARGEM) | {"monograma", "lado_a_lado"}
 
 
@@ -61,6 +89,10 @@ def _bloco(chave, valor, b, i_slide, primeiro, slide):
         if slide.get("lado_a_lado"):
             return f'<div class="{cls("two")}">{"".join(cards)}</div>'
         return f'<div class="{mt}">{"".join(cards)}</div>'
+    if chave == "checklist":
+        linhas = [(x[4:], " ok") if x.startswith("[x] ") else (x, "") for x in valor]
+        return (f'<div class="{cls("compacto" if len(valor) > 6 else "")}">'
+                + "".join(f'<div class="ck{ok}"><i></i><span>{_marca(x, b)}</span></div>' for x, ok in linhas) + "</div>")
     if chave == "passos":
         return f'<div class="{cls("steps")}">' + "".join(f'<div class="step"><span>{k}</span>{_marca(s, b)}</div>' for k, s in enumerate(valor, 1)) + "</div>"
     if chave == "cta":
@@ -110,7 +142,7 @@ def _conferir_bloco(k, v, i):
             for campo in ("selo", "titulo", "texto"):
                 if campo in c:
                     texto(c[campo], f"{onde}[{j}].{campo}")
-    elif k == "passos":
+    elif k in ("passos", "checklist"):
         for j, s in enumerate(lista(v)):
             texto(s, f"{onde}[{j}]")
     elif k == "cta":
@@ -180,6 +212,9 @@ def gerar(ficha_path, ficha, so_previa=False, quadros=None):
     b = ficha.get("marca")
     if b not in ("u", "v"):
         raise ErroFicha("marca: 'u' (Unnar) ou 'v' (Vorinn)")
+    tema = ficha.get("tema", "escuro")
+    if tema not in ("escuro", "claro", "papel") or (tema != "escuro" and b != "u"):
+        raise ErroFicha("tema: escuro, claro ou papel (claro e papel só com marca: u)")
     slides = ficha.get("slides") or []
     if not isinstance(slides, list) or not 1 <= len(slides) <= 10:
         raise ErroFicha("slides: de 1 a 10")
@@ -212,6 +247,9 @@ def gerar(ficha_path, ficha, so_previa=False, quadros=None):
             fontes = ["Inter", "Sora" if b == "v" else "Gelasio"]
             for i, m in enumerate(miolos):
                 html = _render.page(post, i, len(slides), m).replace("<style>", "<style>" + css_fontes, 1)
+                html = html.replace("</style>", CSS_CHECKLIST + {"claro": CSS_CLARO, "papel": CSS_PAPEL}.get(tema, "") + "</style>", 1)
+                if tema != "escuro":
+                    html = html.replace("-fundo-escuro.svg", "-fundo-claro.svg")
                 hp = tmp / f"slide-{i + 1}.html"
                 hp.write_text(html, encoding="utf-8")
                 pg.goto(hp.as_uri())

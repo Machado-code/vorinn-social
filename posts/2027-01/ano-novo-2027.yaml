@@ -4,10 +4,11 @@
 # (x 592, y 2747, 1469x943), sem o campo "Novo item" e a nota abaixo dele.
 tipo: carrossel
 marca: u
+tema: claro   # 30/12/2026: capa clara e letra grande (antes era a escura)
 saida: posts/2027-01/ano-novo-2027
 slides:
   - selo: Feliz 2027
-    titulo: "Que 2027 venha com\n*a agenda cheia*."
+    titulo: "Que 2027 venha\ncom *a agenda cheia*."
     texto: E com tudo no lugar antes do primeiro evento do ano.
   - selo: Antes do primeiro evento
     titulo: Quatro coisas para *deixar prontas*.
