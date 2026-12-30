@@ -3,7 +3,25 @@
 A tarefa de domingo ("Semana da Vorinn no Buffer") lê esta fila, produz o que estiver
 "a fazer" para a semana seguinte e atualiza o status. Nada é agendado sem o "aprovo".
 
-## Reels de quarta: série "Mesa de controle"
+## Janeiro de 2027: Reels de cena em rodízio e carrossel para guardar
+Decisão do Matheus de 30/12/2026. Regras em `PROJETO.md` (Formatos). Segunda e sexta, Reel; quarta,
+carrossel. O cenário não se repete na mesma semana nem na seguinte, e só assunto de eventos e fotografia.
+
+| Data | Peça | Cenário e ideia | Status |
+|---|---|---|---|
+| seg 04/01 | Reel 7 (`reels/2027-01/reel-07-grupo-da-equipe`) | conversa: o grupo da equipe na véspera | agendado (aprovado em 30/12, PR #23) |
+| qua 06/01 | Carrossel (`posts/2027-01/checklist-da-vespera`) | tema escuro: 12 coisas para conferir na véspera | agendado (aprovado em 30/12, PR #23) |
+| sex 08/01 | Reel 8 (`reels/2027-01/reel-08-escala-final`) | pasta do computador: escala_final_v2_AGORA_VAI | agendado (aprovado em 30/12, PR #23) |
+| seg 11/01 | Reel 9 | tela de bloqueio: o celular de quem organiza, às 6h do sábado do evento | a fazer (cenário novo) |
+| qua 13/01 | Carrossel | tema claro, para guardar: o que combinar com o freelancer antes de escalar | a fazer |
+| sex 15/01 | Reel 10 | lado a lado: o que o cliente vê x o que a equipe vê | a fazer (cenário novo) |
+| seg 18/01 | Reel 11 | bloco de notas: tipos de freelancer no grupo | a fazer (cenário novo) |
+| qua 20/01 | Carrossel | tema escuro, para guardar: roteiro do dia do evento, hora a hora | a fazer |
+| sex 22/01 | Reel 12 | conversa: o sábado do freela (`reels/2027-01/reserva-freela-no-sabado.yaml`) | ficha pronta |
+
+De 25 a 29/01: o cenário que mais foi enviado e assistido até lá, com outra história.
+
+## Reels de quarta até 30/12/2026: série "Mesa de controle" (encerrada)
 Formato e regras: `reels/modelos/mesa-de-controle.md`. Cada episódio é uma ficha do gerador
 (`gerador/README.md`); as peças das semanas anteriores entram com `estado: encaixada`. Um recurso por semana, sempre o
 mesmo console; o episódio começa com os cartuchos anteriores já encaixados.
@@ -17,7 +35,6 @@ os momentos e quais arquivos têm aviso `gps` (não usar).
 | 16/12 | Reel 4 | 2 · Confirmação | recorte da equipe de `telas/2026-11-30/painel-presenca.png` (`assets/unnar/recortes/2026-11-30/painel-presenca-equipe.png`) | pronto pela ficha (`reels/2026-12/reel-04-confirmacao.yaml` e `.mp4`, 12,0 s); publicado em 16/12 |
 | 23/12 | Reel 5 | 3 · Check-in | recorte do topo de `telas/2026-11-30/portal-check-in.png` (`assets/unnar/recortes/2026-11-30/portal-check-in-presenca.png`; o vídeo e a tela "antes" têm aviso `gps`) | pronto pela ficha (`reels/2026-12/reel-05-check-in.yaml` e `.mp4`, 12,0 s); publicado em 23/12 |
 | 30/12 | Reel 6 | 4 · Despesas | recorte da lista de `telas/2026-11-30/painel-despesas.png` (`assets/unnar/recortes/2026-11-30/painel-despesas-lista.png`; as telas de despesa do portal têm aviso `gps` ou `comprovante`) | pronto pela ficha (`reels/2026-12/reel-06-despesas.yaml` e `.mp4`, 12,0 s); agendado no Buffer para qua 30/12 19:00 (aprovado em 27/12, PR #22) |
-| 06/01 | Reel 7 | Freelancer: várias empresas no mesmo portal | `portal-01-agenda-duas-empresas` | ideia |
 
 ### Roteiros (frases na tela; palavra-chave entre asteriscos)
 - **Reel 3, Escala:** "Quem trabalha no *sábado*?" → cartucho 1 cai → "Monte a *escala* do
@@ -46,7 +63,7 @@ Quer ver isso no seu próximo evento? Me chama no WhatsApp pelo link da bio.
 
 ## Carrosséis (segunda e sexta)
 Seguem a agenda do lote 1 já no Buffer. Carrosséis novos só quando o lote acabar.
-**Regra de datas (Matheus, 29/11):** quarta é sempre do Reel. Carrossel agendado numa quarta vai
+**Regra de datas (Matheus, 29/11; valeu até 30/12/2026):** quarta é sempre do Reel. Carrossel agendado numa quarta vai
 para a primeira segunda ou sexta livre (19:00) depois do último post agendado, e nunca para uma
 semana cujo Reel seja do mesmo assunto (nem a semana anterior a ele). Se a data livre repetir o
 assunto, pule para a próxima.
@@ -62,7 +79,7 @@ assunto, pule para a próxima.
 | 09 Despesas e avisos | sex 11/12 | publicado |
 | 08 IA para advocacia | seg 14/12 | publicado (saiu da qua 09/12, dia do Reel 3; fica antes do recesso forense de 20/12) |
 | 05 Automação | sex 18/12 | publicado (saiu da qua 02/12, dia do Reel 2) |
-| 03 Quem já confirmou? | seg 04/01 | agendado (saiu de 14/12: repetia o gancho do Reel 1 e caía na semana do Reel 4, Confirmação; também evita as semanas dos Reels 5, Check-in, e 6, Despesas) |
+| 03 Quem já confirmou? | sem data | virou rascunho no Buffer em 30/12 (mesmo assunto do Reel 7; antes, saiu de 14/12: repetia o gancho do Reel 1 e caía na semana do Reel 4, Confirmação; também evita as semanas dos Reels 5, Check-in, e 6, Despesas) |
 
 ### Carrosséis novos (`posts/2026-12/`)
 | Post | Data | Status |
@@ -72,12 +89,11 @@ assunto, pule para a próxima.
 | Custo da desorganização (`custo-da-desorganizacao`) | seg 28/12 | agendado (aprovado em 27/12, PR #22); variação da semana, base Planos do Unnar (checagem de 27/12) |
 | Ano-novo 2027 (`posts/2027-01/ano-novo-2027`) | sex 01/01 | agendado (aprovado em 27/12, PR #22); feriado aprovado em 30/11 |
 
-Dias de carrossel ainda sem post: sex 08/01 em diante (seg 04/01 tem o 03; 28/12 e 01/01 estão em
-"Carrosséis novos"). Feriados: o Matheus aprovou em 30/11 post em 25/12 e 01/01, com tema leve e
+Feriados: o Matheus aprovou em 30/11 post em 25/12 e 01/01, com tema leve e
 ligado à data, sem venda pesada (ex.: em 01/01, organizar a temporada de eventos de 2027). Em
 outros feriados, perguntar antes.
 Agenda das quartas: 02/12 Reel 2 (publicado), 09/12 Reel 3 (publicado), 16/12 Reel 4 (publicado), 23/12 Reel 5 (publicado),
-30/12 Reel 6 (agendado), 06/01 Reel 7.
+30/12 Reel 6 (agendado).
 
 ### Temas ainda não usados (usar com as telas de `assets/unnar/telas/2026-11-30/`, ou de `assets/unnar/gravacoes/` se faltar, e conferir cada frase no `PROJETO.md`)
 - Ficha do cliente: contatos, origem do contato, anotações datadas e histórico de eventos.

@@ -1,0 +1,26 @@
+# Reel 7: véspera do casamento no grupo da equipe (modelo "conversa", aprovado em 30/12/2026)
+tipo: reel-conversa
+gancho: "sexta à noite, véspera\ndo casamento 🫠"
+conversa: {nome: "Equipe | Casamento sábado", sub: 14 participantes, foto: festa, grupo: true}
+mensagens:
+  - {eu: "Pessoal, amanhã a equipe chega às 14h no espaço 🙏", hora: "09:12", antes: true}
+  - {eu: "gente todo mundo confirmado pra amanhã?", hora: "22:04"}
+  - {de: Bia, texto: "eu vouu 🙌", foto: por-do-sol}
+  - {de: Rafa, texto: "que horas mesmo?", hora: "22:05", foto: sem-foto}
+  - {de: Téo Som, texto: "👍", foto: caixa-de-som}
+  - {de: Carla, audio: "4:47", hora: "22:06", foto: flor}
+  - {de: Léo Vídeo, texto: "amanhã??", hora: "22:07", foto: praia}
+  - {de: Léo Vídeo, texto: "n era domingo????", pausa: 0.9}
+  - {aviso: Duda saiu do grupo, participantes: 13 participantes}
+  - {rascunho: socorro}
+fecho:
+  titulo: "Dava pra só abrir\ne *ver* quem confirmou."
+  tela: {arquivo: assets/unnar/recortes/2026-11-30/painel-presenca-equipe.png, corte: [74, 222, 1216, 450], destaque: [913, 268, 362, 46]}
+legenda: |
+  Todo grupo de equipe tem um Rafa e um Léo. 😅
+
+  Manda para quem é o "que horas mesmo?" da sua equipe.
+
+  No Unnar, cada pessoa confirma presença pelo celular e você vê no painel quem confirmou e quem ainda falta.
+
+  #cerimonialista #fotografiadeeventos #produtoradeeventos #bastidoresdeeventos

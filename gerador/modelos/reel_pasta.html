@@ -1,0 +1,54 @@
+<!doctype html><meta charset="utf-8"><style>
+/*FONTES*/
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,"Noto Color Emoji";color:#1d1f27;position:relative;
+ background:radial-gradient(ellipse at 20% 110%,#1f7a72 0 34%,transparent 35%),radial-gradient(ellipse at 95% 108%,#2c9a86 0 40%,transparent 41%),radial-gradient(circle at 74% 34%,#fff2cf 0 7%,transparent 8%),linear-gradient(#5aa7d8,#a9d6e6 55%,#e9efdc)}
+#hook{position:absolute;z-index:8;left:0;right:0;top:268px;text-align:center;font-weight:800;font-size:66px;line-height:1.46;letter-spacing:-2px}
+#hook span{background:#fff;color:#111;padding:9px 26px 13px;border-radius:20px;white-space:nowrap}
+#w{position:absolute;left:36px;right:36px;top:510px;height:1010px;background:#fff;border-radius:22px;box-shadow:0 40px 110px #0006;overflow:hidden}
+#tb{height:84px;background:#e9edf3;display:flex;align-items:center;padding:0 30px;font-size:36px;font-weight:600;gap:18px}
+#tb b{margin-left:auto;display:flex;gap:42px;font-weight:400;font-size:38px;color:#555}
+.pasta{width:44px;height:34px;background:#f3bd45;border-radius:5px;position:relative}.pasta::before{content:'';position:absolute;top:-7px;left:0;width:22px;height:10px;background:#dda32d;border-radius:4px 4px 0 0}
+#cb{display:flex;padding:18px 30px;font-size:27px;color:#6c7280;border-bottom:2px solid #e6e8ee}#cb s{text-decoration:none;margin-left:auto}
+.f{display:flex;align-items:center;gap:22px;height:92px;padding:0 30px;font-size:41px;letter-spacing:-1px;white-space:nowrap}.f.sel{background:#cfe4fb}
+.f svg{flex:none}.f small{margin-left:auto;font-size:28px;letter-spacing:0;color:#7b808d}.f .n{padding:4px 8px;border:3px solid transparent}.f.ed .n{border-color:#3b82d6;background:#fff}
+#dl{position:absolute;z-index:9;left:110px;right:110px;top:820px;background:#fff;border-radius:24px;box-shadow:0 40px 140px #000a;padding:46px 50px}
+#dl h3{font-size:46px;letter-spacing:-1px}#dl p{font-size:38px;line-height:1.35;color:#444955;margin-top:18px;overflow-wrap:anywhere}#dl div{display:flex;gap:22px;margin-top:38px;justify-content:flex-end}
+#dl span{font-size:34px;font-weight:600;padding:20px 32px;border-radius:12px;background:#e8ebf1}#dl span:first-child{background:#2f6fd6;color:#fff}
+#tk{position:absolute;left:0;right:0;bottom:0;height:120px;background:#eef2f7e8;display:flex;align-items:center;gap:34px;padding:0 40px;font-size:32px;color:#333}#tk i{width:62px;height:62px;border-radius:14px}#tk span{margin-left:auto}
+#cur{position:absolute;z-index:15;left:0;top:0;filter:drop-shadow(0 4px 5px #0006)}
+#fim{position:absolute;inset:0;z-index:20;background:#0E0D12;color:#EDE8DF;padding:330px 70px 0}
+#fim h1{font-size:82px;line-height:1.12;font-weight:800;letter-spacing:-2.5px}#fim h1 em{font-family:Gelasio,Georgia,serif;font-style:italic;font-weight:600;color:#E0B84A;letter-spacing:0}
+#t{position:relative;overflow:hidden;margin-top:58px}#t img{position:absolute;max-width:none}#hl{position:absolute;border:5px solid #E0B84A;border-radius:36px}
+#fim.claro{background:#F5EFE3;color:#1A1720}#fim.claro h1 em{color:#94690F}#fim.claro p{color:#6F6777}
+#fim p{font-size:28px;color:#9088A0;margin-top:22px}#logo{height:66px;margin-top:48px;display:block}
+</style><div id="hook"></div>
+<div id="w"><div id="tb"><div class="pasta"></div><span id="pn"></span><b><span>–</span><span>□</span><span>×</span></b></div><div id="cb">Nome<s>Modificado</s></div><div id="fs"></div></div>
+<div id="dl"><h3></h3><p></p><div></div></div>
+<div id="tk"><i style="background:#2f6fd6"></i><i style="background:#f3bd45"></i><i style="background:#2f9e6b"></i><i style="background:#d65a4a"></i><span id="ck"></span></div>
+<svg id="cur" width="62" height="88" viewBox="0 0 31 44"><path d="M2 2v32l8-7 5 13 6-2-5-13h11z" fill="#fff" stroke="#111" stroke-width="2.4"/></svg>
+<div id="fim"><h1></h1><div id="t"><img><div id="hl"></div></div><p></p><img id="logo"></div>
+<script>
+const D=/*DADOS*/;
+const $=i=>document.getElementById(i),q=s=>document.querySelector(s),X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const cl=x=>Math.max(0,Math.min(1,x)),io=x=>{x=cl(x);return x*x*(3-2*x)};
+$('hook').innerHTML=D.gancho.map(l=>`<span>${l}</span>`).join('<br>');$('pn').textContent=D.pasta;
+const ic='<svg width="46" height="54"><path d="M4 2h26l12 12v38H4z" fill="#fff" stroke="#2f9e6b" stroke-width="3"/><path d="M12 24h22M12 32h22M12 40h22M20 20v24" stroke="#2f9e6b" stroke-width="3"/></svg>';
+$('fs').innerHTML=D.itens.map(m=>`<div class="f">${ic}<span class="n"></span><small>${X(m.quando)}</small></div>`).join('');
+const E=[...document.querySelectorAll('.f')],dl=$('dl');q('#dl h3').textContent=D.aviso.titulo;q('#dl p').textContent=D.aviso.texto;q('#dl div').innerHTML=D.aviso.botoes.map(b=>`<span>${X(b)}</span>`).join('');
+$('fim').className=D.fecho.claro?'claro':'';q('#fim h1').innerHTML=D.fecho.titulo;q('#fim p').textContent=D.fecho.nota;$('logo').src=D.logo;const T=q('#t img');T.src=D.fecho.img;
+window.ready=()=>{
+ const c=D.fecho.corte||[0,0,T.naturalWidth,T.naturalHeight];let w=940,s=w/c[2];if(c[3]*s>720){s=720/c[3];w=c[2]*s}
+ Object.assign($('t').style,{width:w+'px',height:c[3]*s+'px',borderRadius:'24px'});Object.assign(T.style,{width:T.naturalWidth*s+'px',left:-c[0]*s+'px',top:-c[1]*s+'px'});
+ const d=D.fecho.destaque;if(d)Object.assign($('hl').style,{left:(d[0]-c[0])*s-5+'px',top:(d[1]-c[1])*s-5+'px',width:d[2]*s+10+'px',height:d[3]*s+10+'px'});else $('hl').style.display='none'};
+const P=D.cursor;
+window.seek=t=>{
+ let h=D.itens[0].hora;
+ E.forEach((e,i)=>{const m=D.itens[i],v=t>=m.t,ed=v&&m.teclas&&t<m.fim;e.style.visibility=v?'visible':'hidden';if(v&&m.hora)h=m.hora;
+  const n=ed?m.teclas.filter(x=>x<=t).length:m.nome.length;e.querySelector('.n').textContent=m.nome.slice(0,n)+(ed&&Math.floor(t*4)%2?'|':'')+(ed&&!n?' ':'');
+  e.className='f'+(ed?' ed':'')+((v&&t<m.t+.5&&m.t>0)||(i==E.length-1&&t>=D.clique-.35)?' sel':'')});
+ $('ck').textContent=h;
+ let x=P[0][1],y=P[0][2];for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];if(t>=a[0]){const k=io((t-a[0])/(b[0]-a[0]));x=a[1]+(b[1]-a[1])*k;y=a[2]+(b[2]-a[2])*k}}
+ $('cur').style.transform=`translate(${x}px,${y}px) scale(${Math.abs(t-D.clique)<.09?.88:1})`;
+ const d=cl((t-D.aviso.t)/.12);dl.style.visibility=d?'visible':'hidden';dl.style.opacity=d;dl.style.transform=`scale(${.94+.06*d})`;
+ $('fim').style.opacity=t>=D.fim?1:0;$('hl').style.opacity=cl((t-D.fim-.5)/.25)};
+</script>
