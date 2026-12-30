@@ -46,7 +46,9 @@ Testes rápidos, sem navegador nem ffmpeg (na raiz do repositório):
 Cada cenário é um tipo; eles se revezam (veja `pautas/fila.md`). Exemplos: `reels/2027-01/*.yaml`. Os
 tempos, o teclado, o cursor e os sons saem sozinhos. Comum aos dois:
 - `gancho`: até 2 linhas (`\n`), inteiro no primeiro quadro; com `?` sai REVISAR;
-- `fecho`: `titulo`, `fundo` (`escuro` ou `claro`) e `tela` (`arquivo`, `corte` e `destaque` em pixels da imagem);
+- `fecho`: a cena da solução (`gerador/solucao.py`), sempre em fundo claro e separada do problema: `titulo` (até 2
+  linhas), `tela: {arquivo, corte}` e `passos`, uma lista de `{texto, area, enquadra, tela}` (frase, o que
+  destacar, onde a câmera para em pixels da imagem e, se mudar, outra imagem). Um ou dois passos;
 - alvo de 12 a 18 s (acima de 22 s sai REVISAR).
 
 **Conversa:** `conversa: {nome, sub, foto, grupo}` e `mensagens`, na ordem. Cada item é um destes:
@@ -59,10 +61,11 @@ tempos, o teclado, o cursor e os sons saem sozinhos. Comum aos dois:
 `pasta` (nome da pasta), `dia` (data no relógio), `arquivos` (4 a 10 itens `{nome, quando: "08/01/2027 17:05"}`;
 os últimos, com `digita: true`, são copiados e renomeados na hora), `aviso: {titulo, texto, botoes}` e
 `toast: {de, texto, foto}`, a mensagem que chega no canto. No fim o notebook
-fecha e entra a cena clara da solução: `fecho.titulo`, `fecho.tela` (com `corte`) e `fecho.passos`, uma lista de
-`{texto, area, enquadra}` (o que destacar e onde a câmera para, em pixels da imagem). Só ícones genéricos: nada de logo de sistema, navegador ou planilha de verdade.
+fecha e entra a solução. Só ícones genéricos: nada de logo de sistema, navegador ou planilha de verdade.
 
-Cenário novo: um módulo com `montar` e um modelo em `modelos/` com `ready()` e `seek(t)`; a prévia, as
+Na conversa, a pessoa bloqueia o celular antes da solução.
+
+Cenário novo: um módulo com `montar` e um modelo em `modelos/` com `ready()`, `seek(t)` e os marcadores de `solucao.py`; a prévia, as
 checagens, o vídeo e os sons vêm de `reel_conversa.gravar`.
 
 ## Reels "Mesa de controle" (`tipo: reel-mesa`)

@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 import wave
 
-from . import comum
+from . import comum, solucao
 from .comum import ErroAmbiente, ErroFicha
 
 FPS = 30
@@ -34,25 +34,6 @@ def _teclas(texto, ini):
         t += .024 + .028 * abs(math.sin(i * 2.3)) + (.02 if c == " " else 0)
         out.append(round(t, 3))
     return out
-
-
-def montar_fecho(ficha, html_dir, textos):
-    """Fecho com a tela real do Unnar (igual em todos os Reels de cena; `fundo: claro` troca a cor)."""
-    f, texto = ficha["fecho"], comum.exigir_texto
-    tela = f.get("tela") if isinstance(f, dict) else None
-    if not (isinstance(f, dict) and f.get("titulo") and isinstance(tela, dict) and tela.get("arquivo")):
-        raise ErroFicha("fecho: {titulo: ..., tela: {arquivo: ..., corte: [x, y, w, h], destaque: [x, y, w, h]}}")
-    for k in ("corte", "destaque"):
-        if tela.get(k) and not (isinstance(tela[k], list) and len(tela[k]) == 4 and all(comum.numero(v) for v in tela[k])):
-            raise ErroFicha(f"fecho.tela.{k}: [x, y, largura, altura] em pixels da imagem")
-    if f.get("fundo", "escuro") not in ("escuro", "claro"):
-        raise ErroFicha("fecho.fundo: escuro ou claro")
-    claro = f.get("fundo") == "claro"
-    nota = f.get("nota", "Tela real do Unnar, com dados de exemplo.")
-    textos += [("fecho", texto(f["titulo"], "fecho.titulo")), ("fecho", texto(nota, "fecho.nota"))]
-    return {"fecho": {"titulo": comum.marcar(f["titulo"].strip(), "<em>", "</em>").replace("\n", "<br>"), "nota": nota, "claro": claro,
-                      "img": comum.rel_de(html_dir, comum.caminho_asset(tela["arquivo"])), "corte": tela.get("corte"), "destaque": tela.get("destaque")},
-            "logo": comum.rel_de(html_dir, comum.ASSETS / "marca" / f"unnar-horizontal-fundo-{'claro' if claro else 'escuro'}.svg")}
 
 
 def montar(ficha, html_dir):
@@ -141,15 +122,17 @@ def montar(ficha, html_dir):
         else:
             raise ErroFicha(f"{onde}: use eu, de, aviso, banner ou rascunho")
 
-    fecho = montar_fecho(ficha, html_dir, textos)
     if ficha.get("legenda"):
         textos.append(("legenda", ficha["legenda"]))
-    fim = round(t + (.9 if campo_txt and campo_txt[-1]["fim"] == 1e6 else 1.6), 2)
-    total = round(fim + 2.9, 2)
+    # a pessoa bloqueia o celular: a tela apaga e entra a cena da solução
+    fecha = round(t + (.9 if campo_txt and campo_txt[-1]["fim"] == 1e6 else 1.6), 2)
+    fim = round(fecha + .3, 2)
+    sons += [(fecha, "bloqueio"), (fim + .25, "chega")]
+    sol, marcos, total = solucao.montar(ficha, html_dir, textos, fim)
     dados = {"gancho": [comum.esc(x) for x in ficha["gancho"].strip().split("\n")],
              "conversa": {"nome": c["nome"], "sub": str(c.get("sub", "online")), "fundo": FUNDOS[c.get("foto", "festa")], "grupo": grupo},
-             "itens": itens, "digitando": digitando, "subs": subs, "campo": campo_txt, "fim": fim, "total": total,
-             **fecho}
+             "itens": itens, "digitando": digitando, "subs": subs, "campo": campo_txt, "fecha": fecha, "fim": fim, "total": total,
+             "marcos": marcos, "solucao": sol}
     return dados, sons, teclas, textos
 
 
@@ -181,6 +164,9 @@ def _audio(arq, total, sons, teclas):
             for d in (0, .07):
                 n = int(sr * .012)
                 por(t + d, rng.normal(0, 1, n) * np.exp(-np.arange(n) / sr * 500) * .4)
+        elif s == "bloqueio":
+            tom(t, 1500, 700, .035, .5, 60)
+            tom(t + .045, 900, 420, .04, .4, 55)
         elif s == "tampa":
             tom(t, 120, 52, .22, .9, 20)
             n = int(sr * .05)
@@ -200,12 +186,10 @@ def _audio(arq, total, sons, teclas):
 
 
 JS_CHECAR = """() => { const p = [], b = e => e.getBoundingClientRect();
-  if (b(document.getElementById('fim')).height && getComputedStyle(document.getElementById('fim')).opacity == '1') {
-    if (b(document.getElementById('logo')).bottom > 1500) p.push('o fecho passou da área segura (1500 px): encurte o título ou o corte');
-    return p; }
   if (document.querySelectorAll('#hook span').length > 2) p.push('gancho com mais de 2 linhas');
   document.querySelectorAll('#hook span').forEach(e => { if (b(e).width > 960) p.push('linha do gancho larga demais: quebre com \\\\n'); });
   if (document.querySelector('#hd h2').scrollWidth > 800) p.push('nome da conversa longo demais');
+  """ + solucao.JS_CHECAR + """
   return p; }"""
 
 
@@ -225,9 +209,10 @@ def gravar(ficha_path, ficha, montar, modelo_html, js_checar, so_previa, quadros
     avisos = comum.conferir_texto(textos, ficha.get("regras_aceitas") or ())
     total = dados["total"]
     marcos = [i["t"] + .45 for i in dados["itens"] if i["t"] > 0] + dados.get("marcos", [])
-    momentos = quadros or [0.0, 1.0] + marcos + [dados["fim"] - .1, total - .5]
+    momentos = quadros or [0.0, 1.0] + marcos + [dados["fecha"] - .1, total - .5]
     momentos = sorted({round(min(max(m, 0), total - .05), 2) for m in momentos})
     modelo = (pathlib.Path(__file__).parent / "modelos" / modelo_html).read_text(encoding="utf-8")
+    modelo = modelo.replace("/*SOLUCAO_CSS*/", solucao.CSS).replace("<!--SOLUCAO-->", solucao.HTML).replace("/*SOLUCAO_JS*/", solucao.JS)
     problemas, mp4 = [], None
     if "?" in ficha["gancho"]:
         problemas.append("gancho em pergunta: troque por uma cena que a pessoa reconhece (decisão de 30/12/2026)")

@@ -12,7 +12,9 @@ mensagens:
   - {rascunho: "então, sobre sábado", pausa: 1.7}
 fecho:
   titulo: "Todas as empresas,\n*uma agenda só*."
-  tela: {arquivo: assets/unnar/telas/2026-11-30/portal-agenda.png, corte: [24, 1005, 1122, 810]}
+  tela: {arquivo: assets/unnar/telas/2026-11-30/portal-agenda.png, corte: [0, 330, 1170, 760]}
+  passos:
+    - {texto: "a empresa, o horário e o local", area: [48, 1114, 1074, 675], enquadra: [10, 1060, 1150, 780]}
 legenda: |
   Trabalhar para várias empresas é ótimo, até as três marcarem o mesmo sábado. 😅
 

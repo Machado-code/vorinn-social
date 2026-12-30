@@ -52,12 +52,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0c0b0d;position:rela
 #hook{position:absolute;z-index:8;left:0;right:0;top:270px;text-align:center;font:750 60px/1.46 Inter,"Noto Color Emoji";letter-spacing:-1.6px}
 #hook span{background:#fff;color:#0d0d0f;padding:8px 26px 12px;border-radius:18px;white-space:nowrap}
 #tampa{position:absolute;left:0;top:0;width:2400px;height:1545px;transform-origin:50% 100%}
-#sol{position:absolute;inset:0;z-index:20;background:radial-gradient(circle at 88% 4%,#ecd9a8,transparent 46%),#F5EFE3;color:#1A1720;font-family:Inter}
-#sol h1{position:absolute;left:70px;top:290px;font-size:88px;line-height:1.1;font-weight:800;letter-spacing:-3px}#sol h1 em{font-family:Gelasio,serif;font-style:italic;font-weight:600;color:#94690F;letter-spacing:-.5px}
-#jan{position:absolute;left:50px;top:560px;width:980px;height:600px;border-radius:30px;overflow:hidden;background:#131218;box-shadow:0 40px 90px #3c280a4d}#jan img{position:absolute;left:0;top:0;transform-origin:0 0}
-#mar{position:absolute;border:6px solid #E0B84A;border-radius:22px;box-shadow:0 0 0 2000px #0b0a0f8c}
-#leg{position:absolute;left:0;right:0;top:1206px;text-align:center;font-size:54px;font-weight:750;letter-spacing:-1.6px;line-height:1.2}
-#rod{position:absolute;left:0;right:0;top:1322px;text-align:center;font-size:26px;color:#6F6777}#rod img{height:62px;display:block;margin:0 auto 14px}
+/*SOLUCAO_CSS*/
 </style>
 <div id="quarto"></div>
 <div id="cam"><div id="base"><div id="tec"></div></div><div id="tampa"><div id="lap"></div><div id="s"><div id="wp"></div>
@@ -72,7 +67,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#0c0b0d;position:rela
  <svg id="cur" width="40" height="60" viewBox="0 0 20 30"><path d="M1.5 1.5v21l5-4.6 3.4 8 3.6-1.5-3.4-7.8h6.8z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
  <div class="tela" id="cor"></div><div class="tela" id="moire"></div><div class="tela" id="px"></div><div class="tela" id="refl"></div></div></div><div id="dob"></div></div>
 <div class="tela" id="foco"></div><div class="tela" id="vig"></div><canvas id="grao" width="850" height="1280"></canvas><div class="tela" id="clar"></div>
-<div id="hook"></div><div id="sol"><h1></h1><div id="jan"><img><div id="mar"></div></div><div id="leg"></div><div id="rod"><img id="logo"><span></span></div></div>
+<div id="hook"></div><!--SOLUCAO-->
 <script>
 const D=/*DADOS*/;
 const $=i=>document.getElementById(i),q=s=>document.querySelector(s),X=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -80,7 +75,7 @@ const cl=x=>Math.max(0,Math.min(1,x)),io=x=>{x=cl(x);return x*x*x*(x*(6*x-15)+10
 const pasta=(w,c1='#ffd96b',c2='#f0b020')=>`<svg width="${w}" height="${w*.82}" viewBox="0 0 40 33"><path d="M2 5a3 3 0 0 1 3-3h9l4 4h17a3 3 0 0 1 3 3v3H2z" fill="${c2}"/><rect x="2" y="9" width="36" height="22" rx="3" fill="${c1}"/></svg>`;
 document.querySelectorAll('.pa').forEach(e=>{e.innerHTML=pasta(e.classList.contains('g')?52:34);e.style.display='grid'});
 const plan='<svg width="38" height="44" viewBox="0 0 38 44"><path d="M4 2h21l9 9v29a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#a9b0ba" stroke-width="1.6"/><path d="M25 2v9h9" fill="#e9edf2" stroke="#a9b0ba" stroke-width="1.6"/><rect x="7" y="17" width="22" height="19" rx="2" fill="#1f8a55"/><path d="M7 23.500h22M7 29.500h22M14.300 17v19M21.600 17v19" stroke="#d9f2e5" stroke-width="1.5"/></svg>';
-$('hook').innerHTML=D.gancho.map(l=>`<span>${l}</span>`).join('<br>');q('#sol h1').innerHTML=D.fecho.titulo;
+$('hook').innerHTML=D.gancho.map(l=>`<span>${l}</span>`).join('<br>');
 $('tec').innerHTML=[['Esc',...'1234567890-=','⌫*1.6'],['Tab*1.5',...'QWERTYUIOP´[','*1.2'],['Caps*1.8',...'ASDFGHJKLÇ~','↵*1.7'],['⇧*1.4','\\',...'ZXCVBNM,.;','/','⇧*2.2'],['Ctrl*1.3','Fn','','Alt','*6.2','Alt Gr','Ctrl','‹','›']].map(l=>'<div>'+l.map(k=>{const [t,w]=k.length>1?k.split('*'):[k];return `<b style="flex:${w||1}">${t}</b>`}).join('')+'</div>').join('');
 $('pn').textContent=D.pasta;$('end').innerHTML=pasta(32)+['Eventos','2027','Janeiro',D.pasta].map(x=>`<i>›</i>${X(x)}`).join('');$('bus').textContent='Pesquisar em '+D.pasta.slice(0,9)+'...';
 $('side').innerHTML=[['Início','#7db7ee','#4a8fd6'],['Galeria','#9fd0c1','#5aa38c'],['',0],['Área de Trabalho','#6fb1ee','#3c84cf'],['Downloads','#8fd3a6','#4aa56c'],['Documentos','#a9b8cc','#7689a3'],['Imagens','#7fc4ea','#4796c6'],['Eventos'],['Contratos'],['Equipe 2026'],['Notas'],['',0],['Este Computador','#a8b4c4','#74839a']].map(a=>a[1]===0?'<div style="height:22px"></div>':`<div class="${a[0]=='Eventos'?'on':''}">${pasta(30,a[1],a[2])}${a[0]}</div>`).join('');
@@ -88,7 +83,7 @@ $('fs').innerHTML=D.itens.map((m,i)=>`<div class="f" style="top:${58+62*i}px">${
 const E=[...document.querySelectorAll('.f')];
 $('dt').textContent=D.aviso.titulo;$('dx').textContent=D.aviso.texto;$('db').innerHTML=D.aviso.botoes.map(b=>`<span>${X(b)}</span>`).join('');
 q('#to b').textContent=D.toast.de;q('#to p').textContent=D.toast.texto;q('#to .av').style.background=D.toast.fundo;
-$('logo').src=D.logo;q('#rod span').textContent=D.fecho.nota;const T=q('#jan img');T.src=D.fecho.img;
+/*SOLUCAO_JS*/
 (()=>{const g=$('grao').getContext('2d'),d=g.createImageData(850,1280);let s=7;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=90+s%130;d.data[i]=v+(s>>8)%16;d.data[i+1]=v;d.data[i+2]=v+(s>>12)%18;d.data[i+3]=255}g.putImageData(d,0,0)})();
 window.ready=()=>{};
 // caminho por pontos-chave [t, ...valores], com chegada suave
@@ -116,12 +111,5 @@ window.seek=t=>{
  const n=Math.round(t*30);$('grao').style.transform=`translate(${(n*137)%290}px,${(n*211)%290}px)`;
  const l=cl((t-D.fecha)/(D.fim-D.fecha));const an=1.5*l*l;$('tampa').style.transform=`scale(${1+.16*Math.sin(an)},${Math.cos(an)})`;$('tampa').style.filter=l?`brightness(${1-.75*l*l})`:'';
  $('clar').style.opacity=.02+.018*Math.sin(t*7.3)+.55*l*l*l*l;$('hook').style.visibility=t>=D.fecha?'hidden':'visible';
- // solução: a tela inteira, depois um trecho de cada vez
- $('sol').style.visibility=f?'visible':'hidden';if(!f)return;
- const c0=D.fecho.corte,enq=a=>{const k=Math.min(980/a[2],600/a[3]);return [a[0]+a[2]/2,a[1]+a[3]/2,k]},P=[[D.fim,...enq(c0)]];
- D.passos.forEach(p=>{P.push([p.t-.45,...P[P.length-1].slice(1)]);P.push([p.t+.1,...enq(p.enquadra)])});
- const [x0,y0,k]=via(P,t);T.style.transform=`translate(${490-x0*k}px,${300-y0*k}px) scale(${k})`;
- const pa=D.passos.filter(p=>t>=p.t).pop(),m=$('mar');m.style.visibility=pa?'inherit':'hidden';$('leg').textContent=pa?pa.texto:'';
- if(pa){const [a,b,w,h]=pa.area,o=cl((t-pa.t)/.18);Object.assign(m.style,{left:490+(a-x0)*k+'px',top:300+(b-y0)*k+'px',width:w*k+'px',height:h*k+'px',opacity:o});$('leg').style.transform=`translateY(${(1-out((t-pa.t)/.25))*18}px)`}
- const e=out((t-D.fim)/.35);q('#sol h1').style.transform=`translateY(${(1-e)*26}px)`;$('jan').style.transform=`translateY(${(1-e)*60}px)`};
+ solucao(t)};
 </script>
