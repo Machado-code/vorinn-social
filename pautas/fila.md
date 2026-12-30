@@ -12,7 +12,7 @@ carrossel. O cenário não se repete na mesma semana nem na seguinte, e só assu
 | seg 04/01 | Reel 7 (`reels/2027-01/reel-07-grupo-da-equipe`) | conversa: o grupo da equipe na véspera | agendado (versão final aprovada em 30/12, PR #25) |
 | qua 06/01 | Carrossel (`posts/2027-01/checklist-da-vespera`) | tema escuro: 12 coisas para conferir na véspera | agendado (aprovado em 30/12, PR #23) |
 | sex 08/01 | Reel 8 (`reels/2027-01/reel-08-escala-final`) | notebook filmado com o celular: a pasta da escala; a solução vem em outra cena | agendado (versão final aprovada em 30/12, PR #24) |
-| seg 11/01 | Reel 9 | tela de bloqueio: o celular de quem organiza, às 6h do sábado do evento | a fazer (cenário novo) |
+| seg 11/01 | Reel 9 (`reels/2027-01/reel-09-seis-da-manha`) | tela de bloqueio: o celular de quem organiza, às 6h do sábado do evento | pronto, aguardando aprovo |
 | qua 13/01 | Carrossel | tema claro, para guardar: o que combinar com o freelancer antes de escalar | a fazer |
 | sex 15/01 | Reel 10 | lado a lado: o que o cliente vê x o que a equipe vê | a fazer (cenário novo) |
 | seg 18/01 | Reel 11 | bloco de notas: tipos de freelancer no grupo | a fazer (cenário novo) |

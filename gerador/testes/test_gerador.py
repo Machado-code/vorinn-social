@@ -22,7 +22,7 @@ sys.path.insert(0, str(RAIZ))
 import yaml  # noqa: E402
 
 from gerador import __main__ as cli  # noqa: E402
-from gerador import comum, reel_conversa, reel_mesa, reel_pasta  # noqa: E402
+from gerador import comum, reel_bloqueio, reel_conversa, reel_mesa, reel_pasta  # noqa: E402
 from gerador.comum import ErroAmbiente, ErroFicha  # noqa: E402
 
 PORTAL = "assets/unnar/gravacoes/portal-05-aviso-de-escala-no-sino.mp4"    # 1080x1920
@@ -664,7 +664,7 @@ class LinhaDeComando(unittest.TestCase):
     def test_erros_de_ficha_dao_2(self):
         casos = [([self.ficha("# nada\n")], "a ficha está vazia"), ([self.ficha("tipo: reel\ngancho: \"x\n")], "YAML inválido"),
                  ([self.ficha("- a\n- b\n")], "a ficha está vazia ou não é uma lista de campos"),
-                 ([str(pasta() / "nao-existe.yaml")], "não consegui abrir a ficha"), ([self.ficha("tipo: post\n")], "tipo: reel-conversa, reel-pasta, reel-mesa ou carrossel"),
+                 ([str(pasta() / "nao-existe.yaml")], "não consegui abrir a ficha"), ([self.ficha("tipo: post\n")], "tipo: reel-conversa, reel-pasta, reel-bloqueio, reel-mesa ou carrossel"),
                  ([self.ficha("tipo: reel-mesa\n"), "--quadros", "a,b"], "--quadros: segundos separados por vírgula"),
                  ([self.ficha("tipo: reel-mesa\ngancho: \"Quem trabalha no *sábado*?\"\n", enc="cp1252")], "precisa estar em UTF-8")]
         for argv, trecho in casos:
@@ -708,7 +708,7 @@ class TestReelsDeCena(unittest.TestCase):
 
     def test_fichas_de_janeiro(self):
         for mod, nome in ((reel_conversa, "reel-07-grupo-da-equipe.yaml"), (reel_conversa, "reserva-freela-no-sabado.yaml"),
-                          (reel_pasta, "reel-08-escala-final.yaml")):
+                          (reel_pasta, "reel-08-escala-final.yaml"), (reel_bloqueio, "reel-09-seis-da-manha.yaml")):
             with self.subTest(nome):
                 dados, sons, teclas, textos = mod.montar(self.ficha(nome), RAIZ / "reels" / "2027-01")
                 tempos = [i["t"] for i in dados["itens"]]

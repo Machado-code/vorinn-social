@@ -167,6 +167,12 @@ def _audio(arq, total, sons, teclas):
         elif s == "bloqueio":
             tom(t, 1500, 700, .035, .5, 60)
             tom(t + .045, 900, 420, .04, .4, 55)
+        elif s == "vibra":
+            for d in (0, .24):   # dois toques do motor, com o ronco da madeira
+                n = int(sr * .17)
+                tt = np.arange(n) / sr
+                env = np.minimum(1, np.minimum(tt / .012, (.17 - tt) / .03))
+                por(t + d, env * (.34 * np.sin(2 * np.pi * 168 * tt) + .2 * np.sin(2 * np.pi * 336 * tt + .5) + .1 * np.sign(np.sin(2 * np.pi * 84 * tt)) + .05 * rng.normal(0, 1, n)))
         elif s == "tampa":
             tom(t, 120, 52, .22, .9, 20)
             n = int(sr * .05)

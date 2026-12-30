@@ -1,0 +1,34 @@
+# Reel 9, seg 11/01/2027: o celular de quem organiza, às 6h do sábado do evento (cenário "bloqueio").
+# Rafa, Léo, Carla, Téo e Duda são os mesmos do Reel 7.
+tipo: reel-bloqueio
+gancho: "6h da manhã.\no evento é hoje 🫠"
+dia: "sábado, 16 de janeiro"
+hora: "06:00"
+bateria: 10
+notificacoes:
+  - {de: Espaço Jardim, texto: "bom dia! já tem alguém aí?", hora: "05:57", foto: flor, antes: true}
+  - {de: Rafa, texto: "onde é mesmo?", hora: "05:59", foto: sem-foto, antes: true}
+  - {de: Téo Som, texto: "chego 14h ou 15h?", hora: "06:00", foto: caixa-de-som}
+  - {de: Léo Vídeo, texto: "mano é HOJE????", hora: "06:01", foto: praia}
+  - {de: Carla, texto: "🎤 Mensagem de voz (4:47)", hora: "06:01", foto: camera}
+  - {de: Noiva 💍, texto: "acordei!! tá tudo certo né?", hora: "06:02", foto: por-do-sol}
+  - {de: Rafa, texto: "e eu faço o que lá?", hora: "06:02", foto: sem-foto}
+  - {de: Duda, texto: "saí do grupo sem querer kkk", hora: "06:03", foto: festa}
+alerta: {titulo: Bateria fraca, texto: "10% restante", botao: OK}
+fecho:
+  titulo: "No Unnar, a equipe\n*abre e confere*."
+  tela: {arquivo: assets/unnar/telas/2026-11-30/portal-agenda.png, corte: [0, 330, 1170, 760]}
+  passos:
+    - {texto: "a hora, o local e a função", area: [280, 1160, 830, 380], enquadra: [30, 1080, 1110, 690]}
+    - texto: "e você vê quem já chegou"
+      tela: assets/unnar/recortes/2026-11-30/painel-presenca-equipe.png
+      area: [186, 384, 1100, 122]
+      enquadra: [176, 100, 1120, 690]
+legenda: |
+  Se o seu celular acorda antes de você em dia de evento, esse vídeo é seu. 😅
+
+  Manda para quem também vive esse sábado.
+
+  No Unnar, cada pessoa da equipe vê no celular a hora, o local e a função dela. E você vê no painel quem já chegou.
+
+  #cerimonialista #produtoradeeventos #fotografiadeeventos #bastidoresdeeventos

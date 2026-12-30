@@ -42,9 +42,9 @@ arquivo **sem extensão**: `--saida /tmp/teste/reel` gera `reel.html`, `reel.mp4
 Testes rápidos, sem navegador nem ffmpeg (na raiz do repositório):
 `python -B -m unittest discover -s gerador/testes`.
 
-## Reels de cena (`tipo: reel-conversa` e `tipo: reel-pasta`)
+## Reels de cena (`tipo: reel-conversa`, `reel-pasta` e `reel-bloqueio`)
 Cada cenário é um tipo; eles se revezam (veja `pautas/fila.md`). Exemplos: `reels/2027-01/*.yaml`. Os
-tempos, o teclado, o cursor e os sons saem sozinhos. Comum aos dois:
+tempos, o teclado, o cursor e os sons saem sozinhos. Comum a todos:
 - `gancho`: até 2 linhas (`\n`), inteiro no primeiro quadro; com `?` sai REVISAR;
 - `fecho`: a cena da solução (`gerador/solucao.py`), sempre em fundo claro e separada do problema: `titulo` (até 2
   linhas), `tela: {arquivo, corte}` e `passos`, uma lista de `{texto, area, enquadra, tela}` (frase, o que
@@ -62,6 +62,10 @@ tempos, o teclado, o cursor e os sons saem sozinhos. Comum aos dois:
 os últimos, com `digita: true`, são copiados e renomeados na hora), `aviso: {titulo, texto, botoes}` e
 `toast: {de, texto, foto}`, a mensagem que chega no canto. No fim o notebook
 fecha e entra a solução. Só ícones genéricos: nada de logo de sistema, navegador ou planilha de verdade.
+
+**Bloqueio:** um celular filmado no criado-mudo, vibrando a cada aviso. `dia`, `hora` (entre aspas), `bateria`,
+`notificacoes` (3 a 10 itens `{de, texto, hora, foto, tipo: mensagem|chamada, antes, pausa}`, a mais nova por
+último) e `alerta: {titulo, texto, botao}`. No fim a pessoa vira o celular para baixo.
 
 Na conversa, a pessoa bloqueia o celular antes da solução.
 
